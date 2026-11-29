@@ -9,8 +9,8 @@ const websiteWork = [
 ];
 
 const logoWork = [
-  { name: "TykeTech", note: "Modern technology brand identity and logo design", image: "/portfolio/tyketech-logo.svg" },
-  { name: "Logo refresh concepts", note: "Modern directions built around brand personality", image: "/portfolio/branding-before-after.svg" }
+  { name: "Olivia Store", note: "Custom mascot logo and playful retail brand identity", image: "/portfolio/olivia-store-logo.png.png" },
+  { name: "TykeTech", note: "Modern technology brand identity and logo design", image: "/portfolio/tyketech-logo.svg" }
 ];
 
 const marketingWork = [
