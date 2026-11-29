@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1241 1241" role="img" aria-label="TykeTech logo">
+<rect width="1241" height="1241" fill="#000"/>
+<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0057ff"/><stop offset=".45" stop-color="#7624ff"/><stop offset=".72" stop-color="#e000ff"/><stop offset="1" stop-color="#8e00e8"/></linearGradient></defs>
+<path d="M271 566 C286 526 311 513 353 511 L430 509 C472 508 493 526 507 564 L534 638 C548 679 535 708 501 730 L446 767 C411 791 383 787 351 760 L294 711 C262 683 253 650 271 612 Z" fill="none" stroke="url(#g)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M281 576 C296 542 318 530 355 529 L428 527 C462 526 479 541 491 574 L517 641 C529 675 518 695 490 714 L440 748 C411 768 390 764 362 741 L308 696 C281 673 273 647 288 615" fill="none" stroke="#8b35ff" stroke-opacity=".3" stroke-width="9" stroke-linecap="round"/>
+<text x="555" y="674" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="300" letter-spacing="-5">TykeTech</text>
+</svg>
