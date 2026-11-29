@@ -19,7 +19,7 @@ function SectionHeading({ number, eyebrow, title, accent, text }: { number: stri
   return (
     <div className="pf-heading">
       <div className="pf-heading-left">
-        <span className="pf-number">{number}</span>
+        {number ? <span className="pf-number">{number}</span> : null}
         <div><div className="pf-eyebrow">{eyebrow}</div><h2>{title} <span>{accent}</span></h2></div>
       </div>
       <p>{text}</p>
@@ -58,7 +58,7 @@ export default function Page() {
 
       <section className="pf-section pf-section-tint" id="logos">
         <div className="pf-wrap">
-          <SectionHeading number="02" eyebrow="MAKE IT RECOGNIZABLE" title="Logo Design &" accent="Brand Identity" text="Memorable visual identities built with purpose—from the first logo concept to a consistent look across every touchpoint." />
+          <SectionHeading number="" eyebrow="MAKE IT RECOGNIZABLE" title="Logo Design &" accent="Brand Identity" text="Memorable visual identities built with purpose—from the first logo concept to a consistent look across every touchpoint." />
           <div className="pf-logo-grid">
             {logoWork.map((item, index) => <article className="pf-work-card pf-logo-card" key={item.name}>
               <div className="pf-card-meta"><span>LOGO & BRANDING</span><b>0{index + 1}</b></div>
