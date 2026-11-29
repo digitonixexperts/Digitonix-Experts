@@ -51,7 +51,7 @@ export default function Page() {
             {logoWork.map((item, index) => <article className="pf-work-card pf-logo-card" key={item.name}>
               <div className="pf-card-meta"><span>LOGO & BRANDING</span><b>0{index + 1}</b></div>
               <div className="pf-art pf-logo-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /></div>
-              <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.note}</p></div><span className="pf-arrow">↗</span></div>
+              <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.note}</p></div></div>
             </article>)}
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function Page() {
         .pf-card-copy{padding:19px 18px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
         .pf-card-copy h3{font-size:16px;color:var(--navy);margin:0 0 7px;font-weight:800}
         .pf-card-copy p{font-size:11px;line-height:1.75;color:#718198;margin:0}
-        .pf-arrow{flex:0 0 29px;height:29px;border:1px solid #d6e6f5;color:var(--blue);display:grid;place-items:center;border-radius:50%;font-size:14px}
+        
         .pf-cta{background:#071d38;color:#fff;padding:65px 0}
         .pf-cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
         .pf-cta .pf-eyebrow{color:#82c4ff}
