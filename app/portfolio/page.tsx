@@ -10,7 +10,8 @@ const websiteWork = [
 
 const logoWork = [
   { name: "Olivia Store", note: "Custom mascot logo and playful retail brand identity", image: "/portfolio/olivia-store-logo.png.png" },
-  { name: "TykeTech", note: "Modern technology brand identity and logo design", image: "/portfolio/tyketech-logo.svg" }
+  { name: "TykeTech", note: "Modern technology brand identity and logo design", image: "/portfolio/tyketech-logo.svg" },
+  { name: "Schumacher", note: "Premium jewelry logo with elegant botanical line art and refined typography", image: "/portfolio/schumacher-logo.svg" }
 ];
 
 
@@ -102,7 +103,7 @@ export default function Page() {
         .pf-heading h2 span{color:var(--blue)}
         .pf-heading>p{max-width:390px;color:#718198;font-size:13px;line-height:1.9;margin:0 0 3px}
         .pf-web-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-        .pf-logo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+        .pf-logo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
         .pf-work-card{background:#fff;border:1px solid #e1eaf3;min-width:0;box-shadow:0 10px 28px #102b5008;transition:transform .25s ease,box-shadow .25s ease}
         .pf-work-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px #102b5014}
         .pf-card-meta{height:42px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eef5;color:#7b8da3;font-size:8px;font-weight:800;letter-spacing:1.3px}
