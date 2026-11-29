@@ -55,7 +55,7 @@ export default function Page() {
             {websiteWork.map((item, index) => <article className="pf-work-card pf-web-card" key={item.name}>
               <div className="pf-card-meta"><span>{item.type}</span><b>0{index + 1}</b></div>
               <div className="pf-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /></div>
-              <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.description}</p></div><span className="pf-arrow">↗</span></div>
+              <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.description}</p></div></div>
             </article>)}
           </div>
         </div>
