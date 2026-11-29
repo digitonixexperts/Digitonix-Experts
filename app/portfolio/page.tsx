@@ -45,7 +45,7 @@ export default function Page() {
 
       <section className="pf-section" id="websites">
         <div className="pf-wrap">
-          <SectionHeading number="01" eyebrow="DIGITAL EXPERIENCES" title="Website" accent="Design & Development" text="Responsive, user-friendly websites that bring a brand's story to life and make every visit feel effortless." />
+          <SectionHeading number="" eyebrow="DIGITAL EXPERIENCES" title="Website" accent="Design & Development" text="Responsive, user-friendly websites that bring a brand's story to life and make every visit feel effortless." />
           <div className="pf-web-grid">
             {websiteWork.map((item, index) => <article className="pf-work-card pf-web-card" key={item.name}>
               <div className="pf-card-meta"><span>{item.type}</span><b>0{index + 1}</b></div>
