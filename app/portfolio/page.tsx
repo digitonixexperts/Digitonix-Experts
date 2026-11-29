@@ -13,11 +13,7 @@ const logoWork = [
   { name: "TykeTech", note: "Modern technology brand identity and logo design", image: "/portfolio/tyketech-logo.svg" }
 ];
 
-const marketingWork = [
-  { name: "Digital growth campaigns", note: "Campaign planning, audience targeting and creative direction", image: "/portfolio/showcase-marketing.svg" },
-  { name: "SEO & content visibility", note: "Search-focused content and stronger online discoverability", image: "/portfolio/seo-before-after.svg" },
-  { name: "Social media creative", note: "Consistent content systems for stronger brand presence", image: "/portfolio/social-before-after.svg" }
-];
+
 
 function SectionHeading({ number, eyebrow, title, accent, text }: { number: string; eyebrow: string; title: string; accent: string; text: string }) {
   return (
@@ -46,7 +42,7 @@ export default function Page() {
         </div>
       </section>
 
-      <nav className="pf-jump"><div className="pf-wrap"><a href="#websites"><b>01</b> Websites <span>↘</span></a><a href="#logos"><b>02</b> Logo Design <span>↘</span></a><a href="#marketing"><b>03</b> Digital Marketing <span>↘</span></a></div></nav>
+      <nav className="pf-jump"><div className="pf-wrap"><a href="#websites"><b>01</b> Websites <span>↘</span></a><a href="#logos"><b>02</b> Logo Design <span>↘</span></a></div></nav>
 
       <section className="pf-section" id="websites">
         <div className="pf-wrap">
@@ -74,18 +70,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="pf-section" id="marketing">
-        <div className="pf-wrap">
-          <SectionHeading number="03" eyebrow="REACH THE RIGHT PEOPLE" title="Digital" accent="Marketing" text="Connected marketing creative and strategy to help businesses build visibility, connect with the right audience and keep growing." />
-          <div className="pf-marketing-grid">
-            {marketingWork.map((item, index) => <article className="pf-work-card pf-marketing-card" key={item.name}>
-              <div className="pf-card-meta"><span>MARKETING & GROWTH</span><b>0{index + 1}</b></div>
-              <div className="pf-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /></div>
-              <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.note}</p></div><span className="pf-arrow">↗</span></div>
-            </article>)}
-          </div>
-        </div>
-      </section>
+
 
       <section className="pf-cta"><div className="pf-wrap pf-cta-inner"><div><div className="pf-eyebrow">HAVE A PROJECT IN MIND?</div><h2>Let's make something<br /><span>worth remembering.</span></h2></div><a href="/#contact">Start a conversation <b>↗</b></a></div></section>
       <style jsx>{`
@@ -122,7 +107,7 @@ export default function Page() {
         .pf-heading h2{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-1.7px;color:var(--navy);margin:0;font-weight:850}
         .pf-heading h2 span{color:var(--blue)}
         .pf-heading>p{max-width:390px;color:#718198;font-size:13px;line-height:1.9;margin:0 0 3px}
-        .pf-web-grid,.pf-marketing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+        .pf-web-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
         .pf-logo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
         .pf-work-card{background:#fff;border:1px solid #e1eaf3;min-width:0;box-shadow:0 10px 28px #102b5008;transition:transform .25s ease,box-shadow .25s ease}
         .pf-work-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px #102b5014}
@@ -142,8 +127,8 @@ export default function Page() {
         .pf-cta h2 span{color:#73bdff}
         .pf-cta a{background:#087fe0;color:#fff;text-decoration:none;padding:16px 20px;border-radius:4px;font-size:12px;font-weight:750;white-space:nowrap}
         .pf-cta a b{margin-left:20px}
-        @media(max-width:850px){.pf-heading{display:block}.pf-heading>p{margin:18px 0 0 45px;max-width:600px}.pf-web-grid,.pf-marketing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-web-card:last-child,.pf-marketing-card:last-child{grid-column:span 2}.pf-art{height:210px}}
-        @media(max-width:600px){.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-stamp{position:relative;right:auto;bottom:auto;margin-top:30px;width:135px;height:65px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-jump .pf-wrap{grid-template-columns:1fr}.pf-jump a,.pf-jump a:first-child{border-left:0;border-right:0;border-bottom:1px solid #e4ebf3;padding:16px 5px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-marketing-grid,.pf-logo-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child,.pf-marketing-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
+        @media(max-width:850px){.pf-heading{display:block}.pf-heading>p{margin:18px 0 0 45px;max-width:600px}.pf-web-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-web-card:last-child{grid-column:span 2}.pf-art{height:210px}}
+        @media(max-width:600px){.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-stamp{position:relative;right:auto;bottom:auto;margin-top:30px;width:135px;height:65px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-jump .pf-wrap{grid-template-columns:1fr}.pf-jump a,.pf-jump a:first-child{border-left:0;border-right:0;border-bottom:1px solid #e4ebf3;padding:16px 5px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
       `}</style>
     </main>
   );
