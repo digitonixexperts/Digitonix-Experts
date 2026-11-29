@@ -43,19 +43,6 @@ export default function Page() {
       </section>
 
 
-      <section className="pf-section" id="websites">
-        <div className="pf-wrap">
-          <SectionHeading number="" eyebrow="DIGITAL EXPERIENCES" title="Website" accent="Design & Development" text="Responsive, user-friendly websites that bring a brand's story to life and make every visit feel effortless." />
-          <div className="pf-web-grid">
-            {websiteWork.map((item, index) => <article className="pf-work-card pf-web-card" key={item.name}>
-              <div className="pf-card-meta"><span>{item.type}</span><b>0{index + 1}</b></div>
-              <div className="pf-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /></div>
-              <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.description}</p></div></div>
-            </article>)}
-          </div>
-        </div>
-      </section>
-
       <section className="pf-section pf-section-tint" id="logos">
         <div className="pf-wrap">
           <SectionHeading number="" eyebrow="MAKE IT RECOGNIZABLE" title="Logo Design &" accent="Brand Identity" text="Memorable visual identities built with purpose—from the first logo concept to a consistent look across every touchpoint." />
@@ -70,6 +57,20 @@ export default function Page() {
       </section>
 
 
+
+
+      <section className="pf-section" id="websites">
+        <div className="pf-wrap">
+          <SectionHeading number="" eyebrow="DIGITAL EXPERIENCES" title="Website" accent="Design & Development" text="Responsive, user-friendly websites that bring a brand's story to life and make every visit feel effortless." />
+          <div className="pf-web-grid">
+            {websiteWork.map((item, index) => <article className="pf-work-card pf-web-card" key={item.name}>
+              <div className="pf-card-meta"><span>{item.type}</span><b>0{index + 1}</b></div>
+              <div className="pf-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /></div>
+              <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.description}</p></div></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
 
       <section className="pf-cta"><div className="pf-wrap pf-cta-inner"><div><div className="pf-eyebrow">HAVE A PROJECT IN MIND?</div><h2>Let's make something<br /><span>worth remembering.</span></h2></div><a href="/#contact">Start a conversation <b>↗</b></a></div></section>
       <style jsx>{`
