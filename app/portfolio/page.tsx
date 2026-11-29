@@ -16,6 +16,12 @@ const logoWork = [
 
 
 
+const digitalMarketingWork = [
+  { name: "SEO Results", type: "ORGANIC SEARCH PERFORMANCE", metrics: [["Total clicks", "1.49K"], ["Total impressions", "262K"], ["Average CTR", "0.6%"], ["Average position", "19.2"]], note: "Google Search Console performance report" },
+  { name: "Meta Ads Results", type: "PAID SOCIAL PERFORMANCE", metrics: [["Reach", "3,376"], ["Impressions", "5,960"], ["Frequency", "1.77"], ["Amount spent", "$281.18"]], note: "Meta Ads campaign report" },
+  { name: "PPC / Google Ads", type: "PAID SEARCH PERFORMANCE", metrics: [], note: "Google Ads report will be added here." }
+];
+
 function SectionHeading({ number, eyebrow, title, accent, text }: { number: string; eyebrow: string; title: string; accent: string; text: string }) {
   return (
     <div className="pf-heading">
@@ -73,6 +79,21 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="pf-section pf-section-tint" id="digital-marketing">
+        <div className="pf-wrap">
+          <SectionHeading number="" eyebrow="GROWTH & PERFORMANCE" title="Digital" accent="Marketing Results" text="A look at campaign performance across organic search, paid social and paid search." />
+          <div className="pf-marketing-grid">
+            {digitalMarketingWork.map((item, index) => <article className="pf-work-card pf-marketing-card" key={item.name}>
+              <div className="pf-card-meta"><span>{item.type}</span><b>0{index + 1}</b></div>
+              <div className="pf-marketing-preview">
+                {item.metrics.length ? <div className="pf-metrics-grid">{item.metrics.map(([label, value]) => <div className="pf-metric" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div> : <div className="pf-ppc-placeholder"><strong>Google Ads Report</strong><span>Screenshot coming soon</span></div>}
+              </div>
+              <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.note}</p></div></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
       <section className="pf-cta"><div className="pf-wrap pf-cta-inner"><div><div className="pf-eyebrow">HAVE A PROJECT IN MIND?</div><h2>Let's make something<br /><span>worth remembering.</span></h2></div><a href="/#contact">Start a conversation <b>↗</b></a></div></section>
       <style jsx>{`
         .pf-page{--navy:#102b50;--blue:#087fe0;--pale:#f2f7fc;--ink:#172b43;color:var(--ink);background:#fff}
@@ -115,6 +136,15 @@ export default function Page() {
         .pf-card-copy h3{font-size:16px;color:var(--navy);margin:0 0 7px;font-weight:800}
         .pf-card-copy p{font-size:11px;line-height:1.75;color:#718198;margin:0}
         
+        .pf-marketing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+        .pf-marketing-preview{min-height:220px;background:#eaf3fc;padding:18px;display:flex;align-items:center;justify-content:center}
+        .pf-metrics-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        .pf-metric{background:#fff;border:1px solid #dce8f4;padding:15px 13px;min-width:0}
+        .pf-metric span{display:block;color:#718198;font-size:10px;line-height:1.4;margin-bottom:8px}
+        .pf-metric strong{display:block;color:var(--navy);font-size:clamp(20px,2.3vw,28px);font-weight:850;letter-spacing:-.7px}
+        .pf-ppc-placeholder{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--navy);text-align:center}
+        .pf-ppc-placeholder strong{font-size:18px}
+        .pf-ppc-placeholder span{font-size:11px;color:#718198}
         .pf-cta{background:#071d38;color:#fff;padding:65px 0}
         .pf-cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
         .pf-cta .pf-eyebrow{color:#82c4ff}
@@ -122,8 +152,8 @@ export default function Page() {
         .pf-cta h2 span{color:#73bdff}
         .pf-cta a{background:#087fe0;color:#fff;text-decoration:none;padding:16px 20px;border-radius:4px;font-size:12px;font-weight:750;white-space:nowrap}
         .pf-cta a b{margin-left:20px}
-        @media(max-width:850px){.pf-heading{display:block}.pf-heading>p{margin:18px 0 0 45px;max-width:600px}.pf-web-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-web-card:last-child{grid-column:span 2}.pf-art{height:210px}}
-        @media(max-width:600px){.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-stamp{position:relative;right:auto;bottom:auto;margin-top:30px;width:135px;height:65px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
+        @media(max-width:850px){.pf-heading{display:block}.pf-heading>p{margin:18px 0 0 45px;max-width:600px}.pf-web-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-marketing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-web-card:last-child{grid-column:span 2}.pf-art{height:210px}}
+        @media(max-width:600px){.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-stamp{position:relative;right:auto;bottom:auto;margin-top:30px;width:135px;height:65px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
       `}</style>
     </main>
   );
