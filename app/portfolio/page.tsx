@@ -9,7 +9,7 @@ const websiteWork = [
 ];
 
 const logoWork = [
-  { name: "Olivia Store", note: "Custom mascot logo and playful retail brand identity", image: "/portfolio/olivia-store-logo.png" },
+  { name: "Olivia Store", note: "Custom mascot logo and playful retail brand identity", image: "/portfolio/olivia-store-logo.png.png" },
   { name: "Logo refresh concepts", note: "Modern directions built around brand personality", image: "/portfolio/branding-before-after.svg" }
 ];
 
