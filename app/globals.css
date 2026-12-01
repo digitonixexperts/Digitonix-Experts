@@ -1551,3 +1551,5 @@ img,video,svg{max-width:100%}
 .result-before-after{margin:14px 14px 0;background:#edf3fa;border:1px solid #e2eaf3;overflow:hidden}
 .result-before-after img{display:block;width:100%;height:auto;aspect-ratio:1200/620;object-fit:cover}
 .result-card .result-visual{margin-top:0}
+/* Remove decorative blue dash accents throughout the site */
+.eyebrow-line,.service-photo-eyebrow span{display:none!important}
