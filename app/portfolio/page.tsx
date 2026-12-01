@@ -79,6 +79,33 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="pf-section pf-case-section" id="case-studies">
+        <div className="pf-wrap">
+          <SectionHeading number="" eyebrow="SELECTED PROJECT STORY" title="Featured" accent="Case Study" text="A closer look at the thinking behind a brand experience—from positioning and visual identity to a responsive digital storefront." />
+          <article className="pf-case-card">
+            <div className="pf-case-visual">
+              <div className="pf-case-topline"><span>CONCEPT PROJECT</span><span>SKINCARE · E-COMMERCE</span></div>
+              <div className="pf-case-brand"><span>✳</span><strong>AURELLE</strong><small>PREMIUM SKINCARE</small></div>
+              <div className="pf-case-device"><div className="pf-case-device-nav"><b>AURELLE</b><span>HOME　 SHOP　 ABOUT</span></div><div className="pf-case-device-copy"><small>THE EVERYDAY RITUAL</small><strong>Natural beauty.<br/>Lasting care.</strong><p>Thoughtful skincare for your daily glow.</p><i>DISCOVER THE COLLECTION　↗</i></div><div className="pf-case-device-photo">PURE<br/>CARE</div></div>
+              <div className="pf-case-products"><div className="pf-case-bottle"><b>AURELLE</b><small>GLOW SERUM</small></div><div className="pf-case-jar"><b>AURELLE</b><small>HYDRATING CREAM</small></div></div>
+              <div className="pf-case-caption">A considered identity. A calmer shopping experience.</div>
+            </div>
+            <div className="pf-case-details">
+              <div className="pf-case-meta"><span>01 / FEATURED CASE STUDY</span><span>BRAND + WEB DESIGN</span></div>
+              <h3>A modern skincare brand for timeless beauty.</h3>
+              <p className="pf-case-intro">Aurelle is a fictional premium skincare brand concept created by Digitonix Experts to demonstrate how strategy, identity and e-commerce design can work together.</p>
+              <div className="pf-case-points">
+                <div><b>THE CHALLENGE</b><p>Create a distinctive premium feel in a crowded skincare market, while keeping the shopping journey clear and approachable.</p></div>
+                <div><b>OUR APPROACH</b><p>Build a calm botanical identity, a warm editorial visual system and a mobile-first storefront with product discovery at its centre.</p></div>
+                <div><b>WHAT WE DESIGNED</b><p>Brand direction, visual identity, homepage concept, product presentation and responsive e-commerce experience.</p></div>
+              </div>
+              <div className="pf-case-tags"><span>BRAND IDENTITY</span><span>UI / UX</span><span>ECOMMERCE</span><span>MOBILE-FIRST</span></div>
+              <p className="pf-case-disclaimer">Independent concept project — not a commissioned client project. No campaign or sales results are claimed.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="pf-section pf-section-tint" id="digital-marketing">
         <div className="pf-wrap">
           <SectionHeading number="" eyebrow="GROWTH & PERFORMANCE" title="Digital" accent="Marketing Results" text="A look at campaign performance across organic search, paid social and paid search." />
@@ -114,6 +141,43 @@ export default function Page() {
         .pf-hero-links>span{font-size:9px;letter-spacing:1.5px;color:#b7cce1}
         
         
+        .pf-case-section{background:#f7f5ef}
+        .pf-case-card{display:grid;grid-template-columns:1.08fr .92fr;background:#fff;border:1px solid #e8e4d9;border-radius:18px;overflow:hidden;box-shadow:0 22px 60px #172b430d}
+        .pf-case-visual{position:relative;min-height:500px;overflow:hidden;padding:28px;background:radial-gradient(ellipse at 78% 18%,#8c9b64 0%,transparent 38%),linear-gradient(135deg,#182519,#35442c 52%,#b8a987);color:#f8f0df}
+        .pf-case-visual:after{content:"";position:absolute;width:620px;height:620px;border:1px solid #f4ead02b;border-radius:50%;right:-280px;top:-270px;box-shadow:0 0 0 50px #f4ead00b,0 0 0 100px #f4ead008}
+        .pf-case-topline,.pf-case-meta{position:relative;z-index:2;display:flex;justify-content:space-between;gap:10px;font-size:8px;letter-spacing:1.5px;font-weight:800}
+        .pf-case-topline{color:#e9dfc9}
+        .pf-case-brand{position:relative;z-index:2;margin-top:55px;display:flex;flex-direction:column;width:max-content}
+        .pf-case-brand>span{font-size:27px;margin-left:48px;color:#d6bd83;line-height:1}
+        .pf-case-brand strong{font-family:Georgia,serif;font-size:clamp(39px,5vw,62px);font-weight:400;letter-spacing:5px;line-height:1.1}
+        .pf-case-brand small{font-size:9px;letter-spacing:4px;text-align:center;margin-top:7px}
+        .pf-case-device{position:absolute;z-index:2;right:5%;top:175px;width:58%;height:250px;border:7px solid #171918;border-bottom-width:12px;border-radius:12px;background:#f6f0e4;color:#273225;box-shadow:0 22px 36px #10170e66;transform:rotate(-3deg);overflow:hidden}
+        .pf-case-device-nav{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid #e3ddce;font-size:7px}
+        .pf-case-device-nav b{font-family:Georgia,serif;letter-spacing:1px}
+        .pf-case-device-copy{padding:24px 12px;width:60%;display:flex;flex-direction:column;gap:9px}
+        .pf-case-device-copy small{font-size:6px;letter-spacing:1.5px}
+        .pf-case-device-copy strong{font-family:Georgia,serif;font-size:clamp(17px,2vw,27px);font-weight:400;line-height:1.08}
+        .pf-case-device-copy p{font-size:7px;margin:0}
+        .pf-case-device-copy i{font-style:normal;font-size:6px;letter-spacing:1px;border-bottom:1px solid #8d9877;width:max-content;padding-bottom:5px}
+        .pf-case-device-photo{position:absolute;right:0;top:32px;width:40%;height:calc(100% - 32px);background:linear-gradient(145deg,#c5b49a,#e7d8c1 55%,#8c9871);display:grid;place-content:center;color:#fff;font-family:Georgia,serif;font-size:22px;text-align:center;letter-spacing:3px}
+        .pf-case-products{position:absolute;z-index:3;left:8%;bottom:38px;display:flex;align-items:flex-end;gap:13px}
+        .pf-case-bottle{width:76px;height:145px;border-radius:14px 14px 10px 10px;background:linear-gradient(90deg,#7c421f,#bd8950 28%,#6e391e 75%,#d2a36a);box-shadow:10px 15px 22px #10170e66;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f5e7cc}
+        .pf-case-bottle:before{content:"";position:absolute;width:25px;height:22px;background:#d6b77d;top:-22px;border-radius:5px 5px 2px 2px}
+        .pf-case-bottle b,.pf-case-jar b{font-family:Georgia,serif;font-size:10px;letter-spacing:1px}
+        .pf-case-bottle small,.pf-case-jar small{font-size:6px;letter-spacing:1px;margin-top:6px}
+        .pf-case-jar{width:112px;height:88px;border-radius:10px 10px 18px 18px;background:linear-gradient(100deg,#d7c6a6,#f4ead7 45%,#c5b18e);box-shadow:10px 15px 22px #10170e55;color:#5a4d38;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+        .pf-case-jar:before{content:"";position:absolute;top:-11px;width:120px;height:15px;border-radius:5px;background:linear-gradient(#d7bd80,#9c7841)}
+        .pf-case-caption{position:absolute;bottom:15px;right:20px;font-family:Georgia,serif;font-size:10px;font-style:italic;color:#eee4d0;z-index:2}
+        .pf-case-details{padding:34px 30px;display:flex;flex-direction:column;justify-content:center}
+        .pf-case-meta{color:#71816b;font-size:8px}
+        .pf-case-details h3{font-size:clamp(25px,3vw,35px);line-height:1.14;letter-spacing:-1px;color:#203125;margin:23px 0 12px}
+        .pf-case-intro{font-size:12px;line-height:1.8;color:#667064;margin:0 0 20px}
+        .pf-case-points{display:grid;gap:14px}
+        .pf-case-points b{font-size:9px;letter-spacing:1.3px;color:#7b885f}
+        .pf-case-points p{font-size:11px;line-height:1.7;color:#596457;margin:4px 0 0}
+        .pf-case-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+        .pf-case-tags span{font-size:7px;letter-spacing:1px;padding:7px 8px;border:1px solid #dfe3d7;border-radius:30px;color:#52614a}
+        .pf-case-disclaimer{font-size:9px;line-height:1.6;color:#8a8f84;margin:14px 0 0}
         .pf-section{padding:88px 0;scroll-margin-top:85px}
         .pf-section-tint{background:#f4f8fd}
         .pf-heading{display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:34px}
@@ -149,8 +213,9 @@ export default function Page() {
         .pf-cta h2 span{color:#73bdff}
         .pf-cta a{background:#087fe0;color:#fff;text-decoration:none;padding:16px 20px;border-radius:4px;font-size:12px;font-weight:750;white-space:nowrap}
         .pf-cta a b{margin-left:20px}
+        @media(max-width:900px){.pf-case-card{grid-template-columns:1fr}.pf-case-visual{min-height:480px}.pf-case-details{padding:30px 25px}}
         @media(max-width:850px){.pf-heading{display:block}.pf-heading>p{margin:18px 0 0 45px;max-width:600px}.pf-web-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-marketing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-web-card:last-child{grid-column:span 2}.pf-art{height:210px}}
-        @media(max-width:600px){.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
+        @media(max-width:600px){.pf-case-visual{min-height:410px;padding:20px}.pf-case-brand{margin-top:42px}.pf-case-products{left:6%;bottom:35px;gap:8px}.pf-case-bottle{width:59px;height:128px}.pf-case-jar{width:88px;height:75px}.pf-case-device{right:3%;top:175px;width:58%;height:205px}.pf-case-caption{font-size:8px;right:12px;max-width:48%;text-align:right}.pf-case-details{padding:25px 19px}.pf-case-meta{font-size:7px}.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
       `}</style>
     </main>
   );
