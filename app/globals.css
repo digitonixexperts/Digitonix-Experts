@@ -1854,3 +1854,40 @@ button,a{touch-action:manipulation}
 .project-image-overlay>strong{display:block!important;max-width:300px!important;font-size:clamp(26px,2.7vw,36px)!important;line-height:1.04!important;letter-spacing:-1.1px!important;text-transform:uppercase!important;text-shadow:0 2px 16px rgba(0,0,0,.25)!important}
 .project-image-overlay>small{font-size:9px!important;letter-spacing:1.5px!important;text-transform:uppercase!important;color:#d7e4f5!important}
 @media(max-width:680px){.projects-grid .project-real-art{height:300px!important}.project-image-overlay{padding:18px!important}.project-image-overlay>strong{font-size:29px!important;max-width:260px!important}}
+
+
+/* Site-wide content alignment pass: consistent reading widths, headings and section rhythm */
+:root{--content-max:1180px;--content-gutter:clamp(18px,3.2vw,48px)}
+.container{width:min(var(--content-max),calc(100% - (var(--content-gutter)*2)));margin-left:auto;margin-right:auto}
+main{min-width:0}
+main section{scroll-margin-top:100px}
+main p{overflow-wrap:break-word}
+.section-heading,.landing-section-heading,.pricing-section-heading,.about-section-heading{align-items:flex-end}
+.section-heading>p,.landing-section-heading>p,.pricing-section-heading>p,.about-section-heading>p{max-width:420px;line-height:1.85}
+.section-heading h2,.landing-section-heading h2,.pricing-section-heading h2,.about-section-heading h2{max-width:720px;text-wrap:balance}
+.inner-hero-grid,.inner-story-grid,.about-purpose-grid,.about-approach-grid,.contact-page-grid,.service-hero-grid,.section-landing-grid,.pricing-process-inner{min-width:0}
+.inner-hero-grid>*,.inner-story-grid>*,.about-purpose-grid>*,.about-approach-grid>*,.contact-page-grid>*,.service-hero-grid>*,.section-landing-grid>*,.pricing-process-inner>*{min-width:0}
+.inner-story-grid>div>p,.about-approach-grid>div>p,.contact-page-grid>div>p,.service-overview p,.service-deliverables p,.service-process p,.privacy-copy p{max-width:680px;line-height:1.85}
+.inner-hero-grid>div:first-child,.section-landing-grid>div:first-child,.service-hero-grid>div:first-child{max-width:690px}
+.service-hero-photo .service-photo-container{width:min(var(--content-max),calc(100% - (var(--content-gutter)*2)));margin-inline:auto}
+.pf-wrap{width:min(var(--content-max),calc(100% - (var(--content-gutter)*2)))!important;margin-inline:auto!important}
+.pricing-hero .container{max-width:var(--content-max)}
+.contact-form-wrap,.contact-page-form,.contact-page-grid>form{min-width:0}
+.site-footer .footer-main,.site-footer .footer-bottom{width:min(var(--content-max),calc(100% - (var(--content-gutter)*2)));margin-inline:auto}
+@media(max-width:760px){
+ :root{--content-gutter:18px}
+ main section{scroll-margin-top:82px}
+ .section-heading,.landing-section-heading,.pricing-section-heading,.about-section-heading{display:block!important}
+ .section-heading>p,.landing-section-heading>p,.pricing-section-heading>p,.about-section-heading>p{max-width:620px;margin:15px 0 0!important}
+ .inner-hero-grid,.inner-story-grid,.about-purpose-grid,.about-approach-grid,.contact-page-grid,.service-hero-grid,.section-landing-grid,.pricing-process-inner{gap:26px}
+ .inner-hero-grid>div,.inner-story-grid>div,.about-approach-grid>div,.contact-page-grid>div,.service-hero-grid>div,.section-landing-grid>div{width:100%;max-width:none}
+ .inner-story-grid>div>p,.about-approach-grid>div>p,.contact-page-grid>div>p,.service-overview p,.service-deliverables p,.service-process p,.privacy-copy p{font-size:14px;line-height:1.8}
+ .site-footer .footer-main,.site-footer .footer-bottom{width:calc(100% - 36px)}
+ .pf-wrap{width:calc(100% - 36px)!important}
+}
+@media(max-width:420px){
+ :root{--content-gutter:16px}
+ .section-heading h2,.landing-section-heading h2,.pricing-section-heading h2,.about-section-heading h2{overflow-wrap:normal}
+ .site-footer .footer-main,.site-footer .footer-bottom{width:calc(100% - 32px)}
+ .pf-wrap{width:calc(100% - 32px)!important}
+}
