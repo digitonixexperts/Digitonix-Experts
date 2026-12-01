@@ -1553,3 +1553,7 @@ img,video,svg{max-width:100%}
 .result-card .result-visual{margin-top:0}
 /* Remove decorative blue dash accents throughout the site */
 .eyebrow-line,.service-photo-eyebrow span{display:none!important}
+/* Keep the homepage hero secondary CTA highlighted even before hover */
+.hero .hero-actions .text-link{color:var(--blue)}
+.hero .hero-actions .text-link:hover{color:var(--blue)}
+.hero .hero-actions .text-link span{color:var(--blue)}
