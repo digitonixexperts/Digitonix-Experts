@@ -1842,3 +1842,15 @@ button,a{touch-action:manipulation}
 .project-real-art{height:285px;padding:0!important;background:#eef4fa!important;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .project-real-image{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:#fff}
 @media(max-width:680px){.project-real-art{height:260px}.project-real-image{object-fit:contain}}
+
+
+/* Premium portfolio visuals: distinct photography, dark editorial overlays */
+.projects-grid .project-real-art{height:340px!important;position:relative!important;padding:0!important;border-radius:16px!important;background:#0b1727!important;isolation:isolate!important}
+.projects-grid .project-real-art:after{content:""!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;right:0!important;top:0!important;border:0!important;border-radius:inherit!important;background:linear-gradient(180deg,rgba(5,14,27,.48) 0%,rgba(5,14,27,.06) 38%,rgba(5,14,27,.82) 100%)!important;opacity:1!important;box-shadow:none!important;z-index:1!important}
+.projects-grid .project-real-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;background:#0b1727!important;transition:transform .55s ease!important}
+.project-card:hover .project-real-image{transform:scale(1.045)!important}
+.project-image-overlay{position:absolute!important;z-index:2!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;padding:22px!important;color:#fff!important;pointer-events:none!important}
+.project-image-overlay>span{font-size:9px!important;letter-spacing:1.7px!important;font-weight:800!important;color:#e4efff!important}
+.project-image-overlay>strong{display:block!important;max-width:300px!important;font-size:clamp(26px,2.7vw,36px)!important;line-height:1.04!important;letter-spacing:-1.1px!important;text-transform:uppercase!important;text-shadow:0 2px 16px rgba(0,0,0,.25)!important}
+.project-image-overlay>small{font-size:9px!important;letter-spacing:1.5px!important;text-transform:uppercase!important;color:#d7e4f5!important}
+@media(max-width:680px){.projects-grid .project-real-art{height:300px!important}.project-image-overlay{padding:18px!important}.project-image-overlay>strong{font-size:29px!important;max-width:260px!important}}
