@@ -1632,3 +1632,26 @@ img,video,svg{max-width:100%}
     color: #fff !important;
   }
 }
+
+
+/* Desktop Services dropdown: contain the full list inside its dark panel */
+@media (min-width: 761px) {
+  .site-header .nav-dropdown { position: relative !important; }
+  .site-header .nav-dropdown-menu,
+  .site-header .nav-dropdown:hover > .nav-dropdown-menu,
+  .site-header .nav-dropdown:focus-within > .nav-dropdown-menu {
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: min(78vh, 620px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px !important;
+    background: #20262c !important;
+    border: 1px solid #39434d !important;
+    border-radius: 9px !important;
+  }
+  .site-header .nav-dropdown-menu > .service-menu-group:last-child {
+    margin-bottom: 0 !important;
+  }
+}
