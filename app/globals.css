@@ -1557,3 +1557,78 @@ img,video,svg{max-width:100%}
 .hero .hero-actions .text-link{color:var(--blue)}
 .hero .hero-actions .text-link:hover{color:var(--blue)}
 .hero .hero-actions .text-link span{color:var(--blue)}
+
+
+/* Fix mobile Services dropdown: keep every service row inside one continuous panel */
+@media (max-width: 760px) {
+  .site-header .nav-dropdown-menu,
+  .site-header .nav-dropdown-menu.menu-visible {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: min(72vh, 620px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px !important;
+    background: #22272c !important;
+    border: 1px solid #39434d !important;
+    border-radius: 9px !important;
+  }
+  .site-header .service-menu-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 34px !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: 42px !important;
+    position: relative !important;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255,255,255,.07) !important;
+  }
+  .site-header .service-category-link {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    padding: 10px 12px !important;
+    color: #f2f6fa !important;
+    background: transparent !important;
+    white-space: normal !important;
+  }
+  .site-header .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    display: none !important;
+    position: static !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 0 8px !important;
+    padding: 5px 8px 8px 14px !important;
+    background: #191d21 !important;
+    border: 0 !important;
+    border-left: 2px solid #168cf0 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .site-header .service-menu-group.category-active > .service-submenu {
+    display: block !important;
+  }
+  .site-header .service-submenu a,
+  .site-header .nav-dropdown-menu > a {
+    display: flex !important;
+    min-height: 38px !important;
+    align-items: center !important;
+    padding: 9px 12px !important;
+    color: #eaf0f6 !important;
+    background: transparent !important;
+    white-space: normal !important;
+  }
+  .site-header .service-submenu a:hover,
+  .site-header .nav-dropdown-menu > a:hover {
+    background: #303a44 !important;
+    color: #fff !important;
+  }
+}
