@@ -137,8 +137,8 @@ export default function Page() {
         .pf-card-copy p{font-size:11px;line-height:1.75;color:#718198;margin:0}
         
         .pf-marketing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-        .pf-marketing-preview{min-height:220px;background:#eaf3fc;padding:18px;display:flex;align-items:center;justify-content:center}
-        .pf-report-image{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;background:#fff}
+        .pf-marketing-preview{width:100%;min-height:260px;background:#eaf3fc;padding:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        .pf-marketing-preview .pf-report-image{display:block;flex:0 1 auto;width:100%;max-width:100%;height:auto;max-height:260px;object-fit:contain;object-position:center;background:#fff;visibility:visible;opacity:1}
         .pf-ppc-placeholder{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--navy);text-align:center}
         .pf-ppc-placeholder strong{font-size:18px}
         .pf-ppc-placeholder span{font-size:11px;color:#718198}
