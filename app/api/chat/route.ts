@@ -1,3 +1,5 @@
+import { NextResponse } from "next/server";
+
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const assistantInstructions = `You are DX AI Assistant, the website assistant for Digitonix Experts, a digital agency serving businesses across the United States.
@@ -31,7 +33,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.OPENAI_API_KEY;
 
   if (!apiKey) {
-    return Response.json(
+    return NextResponse.json(
       { error: "The AI assistant has not been configured yet." },
       { status: 503 }
     );
@@ -53,7 +55,7 @@ export async function POST(request: Request) {
       .map((item: ChatMessage) => ({ role: item.role, content: item.content.slice(0, 1200) }));
 
     if (!messages.length || messages[messages.length - 1].role !== "user") {
-      return Response.json({ error: "Please enter a message to continue." }, { status: 400 });
+      return NextResponse.json({ error: "Please enter a message to continue." }, { status: 400 });
     }
 
     const upstream = await fetch("https://api.openai.com/v1/responses", {
@@ -76,7 +78,7 @@ export async function POST(request: Request) {
 
     if (!upstream.ok) {
       console.error("DX chatbot provider error:", result?.error?.type || upstream.status);
-      return Response.json({ error: "The assistant is temporarily unavailable." }, { status: 502 });
+      return NextResponse.json({ error: "The assistant is temporarily unavailable." }, { status: 502 });
     }
 
     const reply =
@@ -90,12 +92,12 @@ export async function POST(request: Request) {
             .trim();
 
     if (!reply) {
-      return Response.json({ error: "The assistant could not prepare a reply." }, { status: 502 });
+      return NextResponse.json({ error: "The assistant could not prepare a reply." }, { status: 502 });
     }
 
-    return Response.json({ reply });
+    return NextResponse.json({ reply });
   } catch (error) {
     console.error("DX chatbot request failed:", error);
-    return Response.json({ error: "Unable to process this message right now." }, { status: 500 });
+    return NextResponse.json({ error: "Unable to process this message right now." }, { status: 500 });
   }
 }
