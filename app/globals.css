@@ -2360,3 +2360,30 @@ main p{overflow-wrap:break-word}
     color: #fff !important;
   }
 }
+
+
+/* Services flyout: reliable hover access from blue arrow to right-side branches */
+@media (min-width: 761px) {
+  .site-header .nav-dropdown-menu {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  .site-header .service-menu-group { position: relative !important; }
+  .site-header .service-category-toggle {
+    color: #1688ff !important;
+    cursor: pointer !important;
+  }
+  .site-header .service-submenu {
+    left: calc(100% - 2px) !important;
+    top: 0 !important;
+    z-index: 10020 !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+  }
+}
