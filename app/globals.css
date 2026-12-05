@@ -2086,3 +2086,14 @@ main p{overflow-wrap:break-word}
 .footer-bottom .footer-copyright{text-align:center;width:100%;display:block}
 .footer-bottom>a{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 @media(max-width:560px){.footer-bottom{justify-content:center;padding:22px 0 48px}.footer-bottom .footer-copyright{width:100%;text-align:center}.footer-bottom>a{top:auto;bottom:15px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}}
+
+/* Contact details: lighter single-line presentation */
+.footer-contact .footer-contact-line{font-weight:400;display:flex;align-items:center;gap:11px;white-space:nowrap}
+.footer-contact .footer-contact-line span{font-weight:400}
+.footer-contact .footer-contact-line b{font-weight:400;font-size:18px;flex:0 0 18px}
+.footer-contact .phone-line b{color:#22c55e}
+.footer-contact .email-line b{color:#ef4444}
+.footer-contact .footer-address{display:flex;align-items:flex-start;gap:10px;white-space:normal;max-width:100%;font-size:11px;line-height:1.65;color:#aabbd2}
+.footer-contact .footer-address b{color:#ef4444;font-size:16px;line-height:1.3;flex:0 0 auto}
+.footer-contact .footer-address span{display:block}
+@media(max-width:560px){.footer-contact .footer-contact-line{white-space:normal;overflow-wrap:anywhere}.footer-contact .footer-address{max-width:100%}}
