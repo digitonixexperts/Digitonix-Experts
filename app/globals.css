@@ -2200,3 +2200,81 @@ main p{overflow-wrap:break-word}
   .site-header .service-menu-group:focus-within>.service-submenu,
   .site-header .service-menu-group.category-active>.service-submenu{pointer-events:auto}
 }
+
+
+/* Final service mega-menu interaction fix: one blue arrow control only */
+@media (min-width: 681px) {
+  .site-header .nav-dropdown-menu { overflow: visible !important; }
+  .site-header .service-menu-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 34px !important;
+    align-items: center !important;
+    overflow: visible !important;
+  }
+  .site-header .service-category-link {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+  .site-header .service-category-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #168cf0 !important;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .site-header .service-submenu {
+    left: calc(100% - 1px) !important;
+    top: 0 !important;
+    z-index: 300 !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+  }
+}
+@media (max-width: 680px) {
+  .site-header .service-menu-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 38px !important;
+    align-items: center !important;
+  }
+  .site-header .service-category-link {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .site-header .service-category-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: #168cf0 !important;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .site-header .service-menu-group.category-active > .service-submenu {
+    display: block !important;
+  }
+}
