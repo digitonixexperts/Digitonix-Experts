@@ -2183,3 +2183,20 @@ main p{overflow-wrap:break-word}
     transform: translateY(0) !important;
   }
 }
+
+
+/* Service mega-menu interaction fix: keep nested branches reachable on desktop */
+@media (min-width:681px){
+  .site-header,.site-header .nav-wrap,.site-header .nav-links,.site-header .nav-dropdown{overflow:visible!important}
+  .site-header .nav-dropdown-menu{z-index:9999!important}
+  .site-header .service-menu-group{position:relative!important;display:flex!important}
+  .site-header .service-menu-group>.service-category-link{flex:1;min-width:0}
+  .site-header .service-menu-group>.service-category-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:32px;border:0;background:transparent;color:#d5d9dc;font-size:20px;cursor:pointer}
+  .site-header .service-menu-group:hover>.service-submenu,
+  .site-header .service-menu-group:focus-within>.service-submenu,
+  .site-header .service-menu-group.category-active>.service-submenu{opacity:1!important;visibility:visible!important;transform:translateX(0)!important;pointer-events:auto!important}
+  .site-header .service-submenu{z-index:10000!important;pointer-events:none}
+  .site-header .service-menu-group:hover>.service-submenu,
+  .site-header .service-menu-group:focus-within>.service-submenu,
+  .site-header .service-menu-group.category-active>.service-submenu{pointer-events:auto}
+}
