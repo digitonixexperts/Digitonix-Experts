@@ -2008,3 +2008,17 @@ main p{overflow-wrap:break-word}
 .dx-chat-launcher:hover .dx-robot-mark{filter:drop-shadow(0 0 8px rgba(100,220,255,.9))}
 @media(max-width:760px){.dx-chat-launcher-icon{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.dx-chat-launcher-icon,.dx-robot-mark{animation:none!important}}
+
+
+/* DX animated robot launcher refinement */
+.dx-chat-launcher-icon{background:transparent!important;box-shadow:none!important;animation:dxRobotFloat 2.8s ease-in-out infinite}
+.dx-chat-launcher-icon:after{right:-5px!important;top:-4px!important;width:10px!important;height:10px!important}
+.dx-chat-launcher .dx-robot-mark{width:62px;height:62px;filter:drop-shadow(0 4px 5px rgba(0,25,65,.38));transform-origin:50% 75%}
+.dx-chat-avatar .dx-robot-mark{width:46px;height:46px}
+.dx-robot-antenna{transform-origin:50% 18%;animation:dxAntennaWiggle 2.8s ease-in-out infinite}
+.dx-robot-eyes{transform-origin:50% 48%;animation:dxRobotBlink 5s infinite}
+@keyframes dxAntennaWiggle{0%,100%{transform:rotate(0)}35%{transform:rotate(-9deg)}70%{transform:rotate(7deg)}}
+@keyframes dxRobotBlink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
+.dx-chat-launcher:hover .dx-robot-mark{filter:drop-shadow(0 0 10px rgba(103,225,255,.95))}
+@media(max-width:760px){.dx-chat-launcher .dx-robot-mark{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.dx-robot-antenna,.dx-robot-eyes{animation:none!important}}
