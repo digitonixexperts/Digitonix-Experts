@@ -1944,8 +1944,8 @@ main p{overflow-wrap:break-word}
 .dx-chat-form button{width:43px;height:43px;border:0;border-radius:10px;background:#0879dc;color:#fff;font-size:18px;cursor:pointer}
 .dx-chat-form button:disabled{opacity:.45;cursor:not-allowed}
 .dx-chat-note{padding:0 14px 10px;background:#fff;color:#8392a5;font-size:9px;text-align:center}
-@media(max-width:760px){.automation-grid{grid-template-columns:1fr;gap:13px}.automation-card{min-height:0;padding:24px}.automation-bottom{align-items:flex-start;flex-direction:column}.hero-3d-stage{right:-3%;top:auto;bottom:1%;width:230px;transform:none;opacity:.68}.hero-3d-orb{width:53%}.dx-chatbot{right:14px;bottom:14px}.dx-chat-panel{bottom:70px;height:min(590px,calc(100dvh - 96px))}.dx-chat-launcher{min-height:54px;padding:0 15px}}
-@media(prefers-reduced-motion:reduce){.hero-3d-orb,.hero-3d-orbit-a,.hero-3d-orbit-b,.dx-chat-panel{animation:none!important}.service-card,.service-symbol,.automation-card,.dx-chat-launcher{transition:none!important}}
+@media(max-width:760px){.automation-grid{grid-template-columns:1fr;gap:13px}.automation-card{min-height:0;padding:24px}.automation-bottom{align-items:flex-start;flex-direction:column}dx-chatbot{right:14px;bottom:14px}.dx-chat-panel{bottom:70px;height:min(590px,calc(100dvh - 96px))}.dx-chat-launcher{min-height:54px;padding:0 15px}}
+@media(prefers-reduced-motion:reduce){.dx-chat-panel{animation:none!important}.service-card,.service-symbol,.automation-card,.dx-chat-launcher{transition:none!important}}
 
 
 /* Subtle futuristic depth lives in the About section, not the homepage hero */
