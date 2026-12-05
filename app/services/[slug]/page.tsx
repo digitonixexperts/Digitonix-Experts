@@ -103,7 +103,6 @@ const servicePackageCategory: Record<string, string> = {
   "wordpress-development": "WordPress Development",
   "shopify-development": "Shopify Development",
   "seo": "SEO",
-  "digital-marketing": "Social Media Marketing",
   "social-media-marketing": "Social Media Marketing",
   "branding": "Branding",
   "logo-design": "Branding",
