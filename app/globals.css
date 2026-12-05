@@ -2128,3 +2128,23 @@ main p{overflow-wrap:break-word}
 .site-footer .footer-logo{display:inline-flex!important;align-items:center!important;padding:8px 12px!important;background:#fff!important;border-radius:8px!important;overflow:visible!important}
 .site-footer .footer-logo img.brand-logo{display:block!important;width:260px!important;height:76px!important;max-height:none!important;object-fit:contain!important;object-position:left center!important;filter:none!important;mix-blend-mode:normal!important;background:#fff!important;opacity:1!important}
 @media(max-width:560px){.site-footer .footer-logo img.brand-logo{width:230px!important;height:68px!important}}
+
+
+/* Desktop services navigation: open each branch on mouse hover. */
+@media (min-width: 681px) {
+  .site-header .nav-dropdown:hover > .nav-dropdown-menu,
+  .site-header .nav-dropdown:focus-within > .nav-dropdown-menu {
+    display: grid !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(0) !important;
+  }
+  .site-header .service-category-toggle { display: none !important; }
+}
