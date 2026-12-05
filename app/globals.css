@@ -2118,3 +2118,7 @@ main p{overflow-wrap:break-word}
 /* Footer: use the exact full header logo; visually remove its white canvas */
 .site-footer .footer-logo img.brand-logo{display:block;width:260px!important;height:76px!important;max-height:none!important;object-fit:contain!important;object-position:left center!important;filter:invert(1)!important;mix-blend-mode:screen!important;background:transparent!important}
 @media(max-width:560px){.site-footer .footer-logo img.brand-logo{width:230px!important;height:68px!important}}
+
+
+/* Preserve the original Digitonix logo colors in the footer; blend away its white canvas */
+.site-footer .footer-logo img.brand-logo{filter:none!important;mix-blend-mode:multiply!important;background:transparent!important}
