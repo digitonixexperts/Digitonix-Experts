@@ -2080,3 +2080,9 @@ main p{overflow-wrap:break-word}
 .footer-bottom a:hover{color:#fff}
 @media(max-width:900px){.footer-main{grid-template-columns:1.2fr 1fr;gap:42px 34px}.footer-brand{max-width:100%}.footer-bottom{flex-wrap:wrap;padding:20px 0;justify-content:flex-start;gap:14px 24px}}
 @media(max-width:560px){.site-footer{padding-top:52px}.footer-main{grid-template-columns:1fr 1fr;gap:34px 20px;padding-bottom:42px}.footer-brand{grid-column:1/-1}.footer-logo img{width:174px}.footer-tagline{font-size:18px}.footer-links a,.footer-contact-line{font-size:12px}.footer-contact .footer-talk{font-size:22px}.footer-bottom{font-size:9px;gap:12px 18px}.footer-bottom span:first-child{width:100%}}
+
+/* Footer refinements requested */
+.footer-bottom{position:relative;justify-content:center}
+.footer-bottom .footer-copyright{text-align:center;width:100%;display:block}
+.footer-bottom>a{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+@media(max-width:560px){.footer-bottom{justify-content:center;padding:22px 0 48px}.footer-bottom .footer-copyright{width:100%;text-align:center}.footer-bottom>a{top:auto;bottom:15px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}}
