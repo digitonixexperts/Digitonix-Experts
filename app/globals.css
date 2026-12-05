@@ -2857,3 +2857,50 @@ main p{overflow-wrap:break-word}
     right: auto !important;
   }
 }
+
+
+/* Desktop Services menu: anchor the category list to the trigger's right edge,
+   leaving the full 285px branch panel room to open on its right. */
+@media (min-width: 761px) {
+  .site-header .nav-dropdown {
+    position: relative !important;
+    overflow: visible !important;
+  }
+  .site-header .nav-dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 285px !important;
+    min-width: 285px !important;
+    max-width: 285px !important;
+    overflow: visible !important;
+    max-height: none !important;
+    z-index: 99999 !important;
+    transition: none !important;
+  }
+  .site-header .service-menu-group {
+    position: relative !important;
+    overflow: visible !important;
+  }
+  .site-header .service-submenu {
+    left: calc(100% - 1px) !important;
+    right: auto !important;
+    top: 0 !important;
+    width: 285px !important;
+    min-width: 285px !important;
+    max-width: 285px !important;
+    display: block !important;
+    transform: none !important;
+    transition: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
