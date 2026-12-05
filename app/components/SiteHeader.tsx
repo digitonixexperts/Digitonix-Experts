@@ -12,7 +12,7 @@ const serviceGroups = [
   { title: "Digital Marketing", slug: "digital-marketing", children: [
     ["SEO","seo"],["Google Ads / PPC","google-ads"],["Social Media Marketing","social-media-marketing"],["Social Media Management","social-media-management"]
   ]},
-  { title: "Custom Development", slug: "frontend-development", children: [
+  { title: "Custom Development", slug: "custom-development", children: [
     ["Frontend Development","frontend-development"],["Backend Development","backend-development"],["AI Integration","ai-integration"],["MERN Stack Development","mern-stack-development"],["LAMP Stack Development","lamp-stack-development"]
   ]},
   { title: "App Development", slug: "app-development", children: [
