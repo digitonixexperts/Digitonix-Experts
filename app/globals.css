@@ -2040,3 +2040,15 @@ main p{overflow-wrap:break-word}
 .automation-card-link{margin-top:auto;padding-top:17px;font-size:10px;letter-spacing:1.25px;color:#9cddff;border-color:rgba(204,229,251,.22)}
 .automation-card-link b{font-size:22px}
 @media(max-width:760px){.automation-card{min-height:360px;padding:27px 24px 23px}.automation-icon{width:64px;height:64px;margin-bottom:23px}.automation-card h3{font-size:22px}}
+
+
+/* Realistic, subtle photo treatment for the three automation cards */
+.automation-card{position:relative;isolation:isolate;overflow:hidden;background:#08294d;border:1px solid rgba(174,216,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.automation-card:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center 42%;transform:scale(1.02);opacity:.78;filter:saturate(.82) contrast(1.04);transition:transform .7s ease,opacity .5s ease}
+.automation-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1714079761488-e0c9b9ac4138?auto=format&fit=crop&w=1800&q=85")}
+.automation-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1758873271749-430bcd8b9009?auto=format&fit=crop&w=1800&q=85")}
+.automation-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1759159091682-3b98f4759367?auto=format&fit=crop&w=1800&q=85")}
+.automation-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(4,25,49,.86) 0%,rgba(5,35,68,.72) 52%,rgba(5,35,68,.57) 100%),linear-gradient(0deg,rgba(3,22,44,.65),rgba(3,22,44,.06) 78%);pointer-events:none}
+.automation-card:hover:before{transform:scale(1.075);opacity:.9}
+.automation-card h3,.automation-card p,.automation-card .automation-kicker,.automation-card .automation-card-link{position:relative;text-shadow:0 1px 10px rgba(0,0,0,.28)}
+.automation-card p{color:#e4f0fc}
