@@ -10,7 +10,7 @@ const serviceGroups = [
     ["Ecommerce Development","ecommerce-development"],["WordPress Development","wordpress-development"],["Shopify Development","shopify-development"],["Wix Development","wix-development"],["Squarespace Development","squarespace-development"],["Website Redesign","website-redesign"],["Website Maintenance","website-maintenance"],["Webflow Development","webflow-development"]
   ]},
   { title: "Digital Marketing", slug: "digital-marketing", children: [
-    ["Social Media Marketing","social-media-marketing"],["SEO","seo"]
+    ["SEO","seo"],["Social Media Marketing","social-media-marketing"],["Social Media Management","social-media-management"]
   ]},
   { title: "Custom Development", slug: "frontend-development", children: [
     ["Frontend Development","frontend-development"],["Backend Development","backend-development"],["AI Integration","ai-integration"],["MERN Stack Development","mern-stack-development"],["LAMP Stack Development","lamp-stack-development"]
