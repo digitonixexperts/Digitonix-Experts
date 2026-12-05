@@ -12,7 +12,10 @@ const services = [
   { slug: "digital-marketing", number: "05", title: "Digital Marketing", text: "Connected campaigns that build awareness, generate leads, and support growth.", tag: "Performance", symbol: "◉" },
   { slug: "graphic-design", number: "06", title: "Graphic Design", text: "Purposeful visual assets that make your brand easier to recognize and remember.", tag: "Creative studio", symbol: "✳" },
   { slug: "branding", number: "07", title: "Branding", text: "A distinct brand identity, voice, and visual system built around your business.", tag: "Brand identity", symbol: "✦" },
-  { slug: "app-development", number: "08", title: "App Development", text: "Thoughtful mobile and web applications that solve real customer problems.", tag: "Digital products", symbol: "▣" }
+  { slug: "app-development", number: "08", title: "App Development", text: "Thoughtful mobile and web applications that solve real customer problems.", tag: "Digital products", symbol: "▣" },
+  { slug: "ai-integration", number: "09", title: "AI Automation & Integration", text: "Smarter workflows and connected AI tools that reduce repetitive work and help your business move faster.", tag: "Intelligent workflows", symbol: "✧" },
+  { slug: "social-media-marketing", number: "10", title: "Social Media Marketing", text: "Creative social campaigns that grow brand awareness, reach the right audience, and turn attention into action.", tag: "Social growth", symbol: "◎" },
+  { slug: "video-editing", number: "11", title: "Video Editing", text: "Polished, engaging video content for your brand, campaigns, and social platforms.", tag: "Visual storytelling", symbol: "▶" }
 ];
 
 const projects = [
