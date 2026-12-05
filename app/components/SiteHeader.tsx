@@ -57,18 +57,18 @@ export default function SiteHeader() {
             <div className={servicesOpen ? "nav-dropdown-menu dropdown-open" : "nav-dropdown-menu"}>
               {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => setActiveCategory(group.children.length ? group.slug : null)} onFocus={() => setActiveCategory(group.children.length ? group.slug : null)}>
                 <Link className="service-category-link" href={"/services/" + group.slug} onClick={close}><span>{group.title}</span></Link>
-                {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} aria-expanded={activeCategory === group.slug} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
+                {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} aria-expanded={activeCategory === group.slug} onMouseEnter={() => setActiveCategory(group.slug)} onFocus={() => setActiveCategory(group.slug)} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
+                {group.children.length > 0 && (
+                  <div className="service-submenu" aria-label={group.title + " services"} onMouseEnter={() => setActiveCategory(group.slug)}>
+                    <div className="service-flyout-heading">{group.title}</div>
+                    {group.children.map(([title, slug], childIndex) => (
+                      <Link href={"/services/" + slug} onClick={close} key={group.slug + "-" + childIndex}>
+                        <span>{title}</span><span aria-hidden="true">↗</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>)}
-              {activeGroup && activeGroup.children.length > 0 && (
-                <div className="service-flyout-panel" onMouseEnter={() => setActiveCategory(activeGroup.slug)} onFocus={() => setActiveCategory(activeGroup.slug)}>
-                  <div className="service-flyout-heading">{activeGroup.title}</div>
-                  {activeGroup.children.map(([title, slug], index) => (
-                    <Link href={"/services/" + slug} onClick={close} key={activeGroup.slug + "-" + index}>
-                      <span>{title}</span><span aria-hidden="true">↗</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
             </div>
           </div>
           <Link href="/packages" onClick={close}>Packages</Link>
