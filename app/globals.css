@@ -2148,3 +2148,38 @@ main p{overflow-wrap:break-word}
   }
   .site-header .service-category-toggle { display: none !important; }
 }
+
+
+/* Reliable two-level Services navigation: keep flyouts outside the scroll container. */
+@media (min-width: 681px) {
+  .site-header .nav-dropdown-menu {
+    overflow: visible !important;
+    max-height: none !important;
+    display: block !important;
+  }
+  .site-header .service-menu-group { position: relative !important; }
+  .site-header .service-submenu {
+    display: none !important;
+    position: absolute !important;
+    left: calc(100% + 5px) !important;
+    top: 0 !important;
+    width: 270px !important;
+    max-height: min(72vh, 540px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    z-index: 2000 !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(0) !important;
+  }
+  .site-header .nav-dropdown:hover > .nav-dropdown-menu,
+  .site-header .nav-dropdown:focus-within > .nav-dropdown-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+  }
+}
