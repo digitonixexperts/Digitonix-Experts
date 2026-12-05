@@ -55,8 +55,8 @@ export default function SiteHeader() {
             <button className="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded={servicesOpen} onClick={() => { setServicesOpen(!servicesOpen); setActiveCategory(null); }}>Services <span aria-hidden="true">⌄</span></button>
             <div className={servicesOpen ? "nav-dropdown-menu dropdown-open" : "nav-dropdown-menu"}>
               {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug}>
-                <Link className="service-category-link" href={"/services/" + group.slug} onClick={close}><span>{group.title}</span>{group.children.length > 0 && <span className="dropdown-arrow">›</span>}</Link>
-                {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
+                <Link className="service-category-link" href={"/services/" + group.slug} onClick={close}><span>{group.title}</span></Link>
+                {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} aria-expanded={activeCategory === group.slug} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
                 {group.children.length > 0 && <div className="service-submenu">{group.children.map(([title, slug]) => <Link href={"/services/" + slug} onClick={close} key={slug}>{title}<span>↗</span></Link>)}</div>}
               </div>)}
             </div>
