@@ -2565,3 +2565,74 @@ main p{overflow-wrap:break-word}
   .site-header .nav-dropdown-menu { overflow: visible !important; }
   .site-header .service-menu-group.category-active > .service-submenu { display: block !important; }
 }
+
+
+/* Final visibility/stacking fix: Services navigation must sit above floating chatbot. */
+@media (min-width: 761px) {
+  .site-header {
+    position: sticky !important;
+    z-index: 5000 !important;
+    isolation: auto !important;
+  }
+  .site-header .nav-wrap,
+  .site-header .nav-links,
+  .site-header .nav-dropdown {
+    position: relative !important;
+    z-index: 5001 !important;
+    overflow: visible !important;
+  }
+  .site-header .nav-dropdown-menu {
+    position: absolute !important;
+    z-index: 5002 !important;
+    overflow: visible !important;
+    min-width: 285px !important;
+    background: #20262c !important;
+    border: 1px solid #536170 !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.48) !important;
+  }
+  .site-header .service-menu-group {
+    position: relative !important;
+    overflow: visible !important;
+  }
+  .site-header .service-submenu {
+    position: absolute !important;
+    left: calc(100% + 4px) !important;
+    top: 0 !important;
+    width: 285px !important;
+    min-width: 285px !important;
+    min-height: 0 !important;
+    padding: 9px !important;
+    background: #20262c !important;
+    border: 1px solid #536170 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.5) !important;
+    z-index: 5003 !important;
+  }
+  .site-header .service-submenu a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 42px !important;
+    padding: 10px 13px !important;
+    color: #f4f7fb !important;
+    background: transparent !important;
+    border-radius: 5px !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    white-space: normal !important;
+  }
+  .site-header .service-submenu a:hover {
+    background: #303d49 !important;
+    color: #fff !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
