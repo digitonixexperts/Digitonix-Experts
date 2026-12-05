@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
 import { notFound } from "next/navigation";
+import { categories } from "../../packages/data";
 
 const serviceHeroImages: Record<string, string> = {
   "website-development": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=85",
@@ -96,6 +97,23 @@ const services = [
   { slug: "video-editing", number: "44", title: "Video Editing", intro: "Turn raw footage into engaging videos that hold attention and communicate your message. We edit content for social media, YouTube, marketing campaigns, presentations, and business communication.", summary: "Professional video editing that combines clear storytelling, polished pacing, and platform-ready delivery.", outcomes: ["A coherent story shaped around your audience and objective","Cleaner pacing, transitions, audio, and visual consistency","Captions and platform-specific formatting where required","Exported videos prepared for the channels you use"], steps: ["Review your footage, references, and intended platform","Plan the edit structure, pacing, and visual direction","Edit footage, refine audio, add titles and captions as scoped","Share a review version, apply agreed revisions, and export final files"], deliverables: ["YouTube and long-form video editing","Reels, Shorts, and social media video edits","Captions, titles, transitions, and basic motion graphics","Audio cleanup, color correction, and final exports"], faqs: [["Can you edit videos for Instagram Reels and YouTube Shorts?","Yes. We can create vertical short-form edits and adapt the pacing and layout for the target platform."],["Can you add subtitles, titles, and transitions?","Yes. Captions, titles, transitions, and basic motion graphics can be included according to the project scope."],["Do I need to provide the raw footage?","You can provide footage, audio, logos, and any references. We will confirm the required assets before editing begins."]] },
 ].filter((service) => service.slug !== "graphic-design");
 
+const servicePackageCategory: Record<string, string> = {
+  "website-development": "Website Development",
+  "web-design": "Website Development",
+  "wordpress-development": "WordPress Development",
+  "shopify-development": "Shopify Development",
+  "seo": "SEO",
+  "digital-marketing": "Social Media Marketing",
+  "social-media-marketing": "Social Media Marketing",
+  "branding": "Branding",
+  "logo-design": "Branding",
+  "app-development": "App Development",
+  "ebook-writing": "eBook Writing",
+  "grant-writing": "Grant Writing",
+  "video-editing": "Video Editing",
+  "content-writing": "Content Writing"
+};
+
 function Brand() {
   return <Link className="brand" href="/" aria-label="Digitonix Experts home"><img className="brand-logo" src="/de-logo.webp?v=2" alt="Digitonix Experts" /></Link>;
 }
@@ -114,6 +132,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const service = services.find((item) => item.slug === params.slug);
   if (!service) notFound();
   const others = services.filter((item) => item.slug !== service.slug).slice(0, 3);
+  const packageCategory = categories.find((item) => item.name === servicePackageCategory[service.slug]);
 
   return <main className="service-page">
     <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
@@ -122,6 +141,25 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
     <section className="section service-overview"><div className="container service-two-col"><div><div className="eyebrow"><span className="eyebrow-line" /> THE RIGHT FOUNDATION</div><h2>Make every digital detail<br /><span>work harder for you.</span></h2></div><p>{service.summary} We shape the work around your priorities, keeping the experience useful for your customers and manageable for your team.</p></div><div className="container service-outcomes">{service.outcomes.map((item, index) => <article key={item}><span>0{index + 1}</span><p>{item}</p></article>)}</div></section>
     <section className="section service-process"><div className="container"><div className="eyebrow"><span className="eyebrow-line" /> HOW WE APPROACH IT</div><h2>A thoughtful process.<br /><span>A clearer way forward.</span></h2><div className="service-steps">{service.steps.map((item, index) => <article key={item}><span>0{index + 1}</span><h3>{["Discover","Plan","Create","Refine"][index]}</h3><p>{item}</p></article>)}</div></div></section>
     <section className="section service-deliverables"><div className="container service-two-col"><div><div className="eyebrow"><span className="eyebrow-line" /> WHAT'S INCLUDED</div><h2>Focused on the things<br /><span>that matter.</span></h2></div><ul>{service.deliverables.map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul></div></section>
+    {packageCategory && <section className="section service-packages">
+      <div className="container">
+        <div className="pricing-section-heading">
+          <div><div className="eyebrow"><span className="eyebrow-line" /> PACKAGES FOR THIS SERVICE</div><h2>Choose your <span>{packageCategory.name} package.</span></h2></div>
+          <p>Explore the same packages and deliverables listed in our Packages section. Choose the option that best fits your goals.</p>
+        </div>
+        <div className="pricing-cards">
+          {packageCategory.plans.map((plan) => <article className={"pricing-card" + (plan.featured ? " pricing-featured" : "")} key={plan.name}>
+            <div className="pricing-card-top"><span className="pricing-plan-name">{plan.name}</span>{plan.featured && <span className="pricing-popular">POPULAR CHOICE</span>}</div>
+            <div className="pricing-price">{plan.price}<small>{plan.cadence || (plan.price === "Custom" ? "scope based" : "one-time")}</small></div>
+            <div className="pricing-rule" />
+            <div className="pricing-card-scroll"><ul>{plan.features.map((feature) => <li key={feature}><span>✓</span>{feature}</li>)}</ul></div>
+            <Link className="pricing-cta" href={"/contact?service=" + encodeURIComponent(packageCategory.name + " - " + plan.name)}>Get Started <span>→</span></Link>
+          </article>)}
+        </div>
+        <p className="pricing-footnote">Prices are starting estimates in USD. Final scope and timelines are confirmed in a written proposal before work begins.</p>
+        <div className="service-packages-all"><Link className="text-link" href="/packages">View all service packages <span aria-hidden="true">→</span></Link></div>
+      </div>
+    </section>}
     <section className="section service-faq"><div className="container service-two-col"><div><div className="eyebrow"><span className="eyebrow-line" /> COMMON QUESTIONS</div><h2>Good to know<br /><span>before we begin.</span></h2></div><div className="service-faq-list">{service.faqs.map(([q, a]) => <article key={q}><h3>{q}</h3><p>{a}</p></article>)}</div></div></section>
     <section className="service-cta"><div className="container service-cta-inner"><div><div className="eyebrow eyebrow-light"><span className="eyebrow-line" /> READY TO GET STARTED?</div><h2>Let's make your next<br /><em>move a strong one.</em></h2><p>Tell us what you're looking to achieve. We'll help you map out a practical next step.</p></div><Link className="button button-white" href="/#contact">Start a conversation <span aria-hidden="true">↗</span></Link></div></section>
     <section className="section more-services"><div className="container"><div className="eyebrow"><span className="eyebrow-line" /> MORE FROM OUR TEAM</div><h2>Explore related services.</h2><div className="more-service-grid">{others.map((item) => <Link href={"/services/" + item.slug} key={item.slug}><span>{item.number}</span><b>{item.title}</b><i>↗</i></Link>)}</div><Link className="text-link" href="/#services">View all services <span aria-hidden="true">→</span></Link></div></section>
