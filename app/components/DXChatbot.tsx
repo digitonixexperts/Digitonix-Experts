@@ -12,6 +12,7 @@ const quickPrompts = [
 
 export default function DXChatbot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -27,7 +28,7 @@ export default function DXChatbot() {
   }, [messages, isLoading, isOpen]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsOpen(true), 7500);
+    const timer = window.setTimeout(() => setShowWelcome(true), 2200);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -73,6 +74,15 @@ export default function DXChatbot() {
 
   return (
     <div className="dx-chatbot">
+      {!isOpen && showWelcome && (
+        <div className="dx-chat-welcome" role="region" aria-label="Quick help from DX">
+          <div className="dx-chat-welcome-bubble"><span className="dx-chat-wave">👋</span><span><strong>Hi! How can we help?</strong><small>Ask us about growing your business.</small></span><button type="button" onClick={() => setShowWelcome(false)} aria-label="Dismiss welcome">×</button></div>
+          <div className="dx-chat-welcome-actions">
+            <button type="button" onClick={() => { setIsOpen(true); void sendMessage("What services do you offer?"); }}>I have a question</button>
+            <button type="button" onClick={() => { setIsOpen(true); void sendMessage("Tell me more about Digitonix Experts"); }}>Tell me more</button>
+          </div>
+        </div>
+      )}
       {isOpen && (
         <section className="dx-chat-panel" role="dialog" aria-label="DX AI Assistant">
           <header className="dx-chat-header">
@@ -101,8 +111,8 @@ export default function DXChatbot() {
           <div className="dx-chat-note">For project inquiries, you can also use our <a href="#contact" onClick={() => setIsOpen(false)}>contact form</a>.</div>
         </section>
       )}
-      <button className="dx-chat-launcher" type="button" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} aria-label={isOpen ? "Close DX AI Assistant" : "Open DX AI Assistant"}>
-        <span className="dx-chat-launcher-icon">✦</span><span>{isOpen ? "Close chat" : "Chat with DX"}</span>
+      <button className="dx-chat-launcher" type="button" onClick={() => { setIsOpen((open) => !open); setShowWelcome(false); }} aria-expanded={isOpen} aria-label={isOpen ? "Close DX AI Assistant" : "Open DX AI Assistant"}>
+        <span className="dx-chat-launcher-icon">✦</span>
       </button>
     </div>
   );
