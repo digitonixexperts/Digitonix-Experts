@@ -55,12 +55,12 @@ export default function SiteHeader() {
           <div className="nav-dropdown">
             <button className="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded={servicesOpen} onClick={() => { setServicesOpen(!servicesOpen); setActiveCategory(null); }}>Services <span aria-hidden="true">⌄</span></button>
             <div className={servicesOpen ? "nav-dropdown-menu dropdown-open" : "nav-dropdown-menu"}>
-              {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => setActiveCategory(group.slug)}>
+              {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => setActiveCategory(group.children.length ? group.slug : null)} onFocus={() => setActiveCategory(group.children.length ? group.slug : null)}>
                 <Link className="service-category-link" href={"/services/" + group.slug} onClick={close}><span>{group.title}</span></Link>
                 {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} aria-expanded={activeCategory === group.slug} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
               </div>)}
               {activeGroup && activeGroup.children.length > 0 && (
-                <div className="service-flyout-panel" onMouseEnter={() => setActiveCategory(activeGroup.slug)}>
+                <div className="service-flyout-panel" onMouseEnter={() => setActiveCategory(activeGroup.slug)} onFocus={() => setActiveCategory(activeGroup.slug)}>
                   <div className="service-flyout-heading">{activeGroup.title}</div>
                   {activeGroup.children.map(([title, slug], index) => (
                     <Link href={"/services/" + slug} onClick={close} key={activeGroup.slug + "-" + index}>
