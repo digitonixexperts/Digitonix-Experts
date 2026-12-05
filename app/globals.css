@@ -2516,3 +2516,52 @@ main p{overflow-wrap:break-word}
     display: block !important;
   }
 }
+
+
+/* Stable Services flyout: no parent clipping, hover opens branch, arrow remains usable. */
+@media (min-width: 681px) {
+  .site-header .nav-dropdown,
+  .site-header .nav-dropdown-menu,
+  .site-header .service-menu-group {
+    overflow: visible !important;
+  }
+  .site-header .nav-dropdown-menu {
+    display: block !important;
+    max-height: none !important;
+    z-index: 9999 !important;
+  }
+  .site-header .service-menu-group {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 34px !important;
+    align-items: center !important;
+  }
+  .site-header .service-submenu {
+    position: absolute !important;
+    top: 0 !important;
+    left: calc(100% - 1px) !important;
+    width: 270px !important;
+    max-height: min(72vh, 560px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateX(4px) !important;
+    z-index: 10030 !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+  }
+}
+@media (max-width: 680px) {
+  .site-header .nav-dropdown-menu { overflow: visible !important; }
+  .site-header .service-menu-group.category-active > .service-submenu { display: block !important; }
+}
