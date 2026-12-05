@@ -2845,3 +2845,15 @@ main p{overflow-wrap:break-word}
     display: block !important;
   }
 }
+
+
+/* Keep the Services list and its right-hand branch panel inside the viewport. */
+@media (min-width: 761px) {
+  .site-header .nav-dropdown-menu {
+    transform: translateX(-285px) !important;
+  }
+  .site-header .service-submenu {
+    left: 100% !important;
+    right: auto !important;
+  }
+}
