@@ -1974,3 +1974,24 @@ main p{overflow-wrap:break-word}
 @keyframes dxLauncherPulse{0%{opacity:.75;transform:scale(.98)}75%,100%{opacity:0;transform:scale(1.12)}}
 @media(max-width:760px){.about-visual:before{inset:1% -2% 3% 1%;background-size:auto,22px 22px,22px 22px}.about-visual:after{right:-1%;top:5%;width:40%;height:28%}}
 @media(prefers-reduced-motion:reduce){.about-visual:before,.dx-chat-launcher:before{animation:none!important}}
+
+
+/* Blue floating welcome prompt inspired by the supplied chatbot reference */
+.dx-chatbot{right:24px;bottom:24px}
+.dx-chat-launcher{width:68px;height:68px;min-height:68px;padding:0;justify-content:center;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:linear-gradient(145deg,#1598f4 0%,#0874d5 58%,#0752a8 100%);box-shadow:0 12px 32px rgba(3,81,158,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+.dx-chat-launcher:hover{transform:translateY(-3px) scale(1.03)}
+.dx-chat-launcher-icon{width:42px;height:42px;background:rgba(255,255,255,.18);font-size:24px}
+.dx-chat-launcher-icon:after{right:-10px;top:-8px;width:11px;height:11px;border:2px solid #0874d5}
+.dx-chat-welcome{position:absolute;right:0;bottom:84px;width:min(360px,calc(100vw - 32px));display:flex;flex-direction:column;gap:12px;animation:dxChatIn .3s cubic-bezier(.2,.8,.2,1);transform-origin:bottom right}
+.dx-chat-welcome-bubble{display:flex;align-items:center;gap:12px;min-height:76px;padding:15px 16px;border-radius:17px 17px 3px 17px;background:#fff;color:#142b49;box-shadow:0 12px 38px rgba(4,27,58,.2);border:1px solid #e5eef8}
+.dx-chat-wave{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#edf7ff;font-size:20px}
+.dx-chat-welcome-bubble strong,.dx-chat-welcome-bubble small{display:block}
+.dx-chat-welcome-bubble strong{font-size:15px;letter-spacing:-.2px}
+.dx-chat-welcome-bubble small{margin-top:4px;color:#73849a;font-size:11px}
+.dx-chat-welcome-bubble>button{align-self:flex-start;margin-left:auto;border:0;background:transparent;color:#8293a7;font-size:19px;cursor:pointer}
+.dx-chat-welcome-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dx-chat-welcome-actions button{max-width:100%;padding:10px 17px;border:1px solid #8dc9fa;border-radius:13px;background:#fff;color:#0879cf;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(4,27,58,.12);cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.dx-chat-welcome-actions button:hover{transform:translateY(-2px);background:#f1f8ff;box-shadow:0 9px 24px rgba(4,27,58,.16)}
+.dx-chat-welcome-actions button:first-child{border-color:#168be8}
+@media(max-width:760px){.dx-chatbot{right:14px;bottom:14px}.dx-chat-launcher{width:60px;height:60px;min-height:60px}.dx-chat-welcome{bottom:74px;width:min(340px,calc(100vw - 28px))}.dx-chat-welcome-bubble{min-height:68px;padding:12px 13px}.dx-chat-welcome-bubble strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.dx-chat-welcome,.dx-chat-welcome-actions button{animation:none!important;transition:none!important}}
