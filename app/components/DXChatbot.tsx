@@ -73,7 +73,7 @@ export default function DXChatbot() {
           <header className="dx-chat-header">
             <div className="dx-chat-brand">
               <span className="dx-chat-avatar">DX</span>
-              <div><strong>DX AI Assistant</strong><small>Digitonix Experts · Here to help</small></div>
+              <div><strong>DX AI Assistant</strong><small>Online now · Here to help</small></div>
             </div>
             <button className="dx-chat-close" type="button" onClick={() => setIsOpen(false)} aria-label="Close chat">×</button>
           </header>
