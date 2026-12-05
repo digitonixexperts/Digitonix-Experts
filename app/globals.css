@@ -2278,3 +2278,85 @@ main p{overflow-wrap:break-word}
     display: block !important;
   }
 }
+
+
+/* Restore the original desktop hover-first Services mega-menu behavior */
+@media (min-width: 761px) {
+  .site-header,
+  .site-header .nav-wrap,
+  .site-header .nav-links,
+  .site-header .nav-dropdown,
+  .site-header .nav-dropdown-menu,
+  .site-header .service-menu-group { overflow: visible !important; }
+
+  .site-header .nav-dropdown-menu {
+    z-index: 9999 !important;
+    max-height: min(78vh, 620px) !important;
+    overflow-y: auto !important;
+    overflow-x: visible !important;
+  }
+
+  .site-header .service-menu-group {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 30px !important;
+    align-items: center !important;
+    min-height: 42px !important;
+  }
+
+  .site-header .service-category-link {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 10px 12px !important;
+  }
+
+  .site-header .service-category-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: inline-flex !important;
+    width: 28px !important;
+    height: 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #168cf0 !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+  }
+
+  .site-header .service-submenu {
+    position: absolute !important;
+    top: 0 !important;
+    left: 100% !important;
+    z-index: 10001 !important;
+    display: block !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateX(4px) !important;
+    transition: opacity .14s ease, transform .14s ease, visibility .14s ease !important;
+  }
+
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+  }
+
+  .site-header .service-menu-group:hover > .service-category-link,
+  .site-header .service-menu-group:focus-within > .service-category-link {
+    background: #111 !important;
+    color: #fff !important;
+  }
+}
