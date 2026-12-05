@@ -2122,3 +2122,9 @@ main p{overflow-wrap:break-word}
 
 /* Preserve the original Digitonix logo colors in the footer; blend away its white canvas */
 .site-footer .footer-logo img.brand-logo{filter:none!important;mix-blend-mode:multiply!important;background:transparent!important}
+
+
+/* Footer logo visibility fallback: preserve exact original brand artwork and colors on white */
+.site-footer .footer-logo{display:inline-flex!important;align-items:center!important;padding:8px 12px!important;background:#fff!important;border-radius:8px!important;overflow:visible!important}
+.site-footer .footer-logo img.brand-logo{display:block!important;width:260px!important;height:76px!important;max-height:none!important;object-fit:contain!important;object-position:left center!important;filter:none!important;mix-blend-mode:normal!important;background:#fff!important;opacity:1!important}
+@media(max-width:560px){.site-footer .footer-logo img.brand-logo{width:230px!important;height:68px!important}}
