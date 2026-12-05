@@ -1995,3 +1995,16 @@ main p{overflow-wrap:break-word}
 .dx-chat-welcome-actions button:first-child{border-color:#168be8}
 @media(max-width:760px){.dx-chatbot{right:14px;bottom:14px}.dx-chat-launcher{width:60px;height:60px;min-height:60px}.dx-chat-welcome{bottom:74px;width:min(340px,calc(100vw - 28px))}.dx-chat-welcome-bubble{min-height:68px;padding:12px 13px}.dx-chat-welcome-bubble strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.dx-chat-welcome,.dx-chat-welcome-actions button{animation:none!important;transition:none!important}}
+
+
+/* Animated DX robot mascot replaces the sparkle launcher icon */
+.dx-chat-launcher-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.34),rgba(255,255,255,.08) 65%,rgba(4,53,112,.18));overflow:visible;animation:dxRobotFloat 3.2s ease-in-out infinite}
+.dx-chat-launcher-icon:after{right:-8px;top:-7px;width:10px;height:10px}
+.dx-robot-mark{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 5px rgba(0,24,62,.28));animation:dxRobotTilt 4.6s ease-in-out infinite}
+.dx-chat-avatar .dx-robot-mark{width:43px;height:43px}
+.dx-chat-avatar{display:grid;place-items:center;overflow:visible}
+@keyframes dxRobotFloat{0%,100%{transform:translateY(1px)}50%{transform:translateY(-4px)}}
+@keyframes dxRobotTilt{0%,100%{rotate:0deg}25%{rotate:-5deg}60%{rotate:4deg}}
+.dx-chat-launcher:hover .dx-robot-mark{filter:drop-shadow(0 0 8px rgba(100,220,255,.9))}
+@media(max-width:760px){.dx-chat-launcher-icon{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.dx-chat-launcher-icon,.dx-robot-mark{animation:none!important}}
