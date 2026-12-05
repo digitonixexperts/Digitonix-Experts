@@ -26,6 +26,11 @@ export default function DXChatbot() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, isLoading, isOpen]);
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsOpen(true), 7500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   async function sendMessage(value: string) {
     const trimmed = value.trim();
     if (!trimmed || isLoading) return;
