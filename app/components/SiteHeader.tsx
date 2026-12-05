@@ -38,6 +38,7 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const activeGroup = serviceGroups.find((group) => group.slug === activeCategory);
   const close = () => { setMenuOpen(false); setActiveCategory(null); setServicesOpen(false); };
   return (
     <header className="site-header">
@@ -57,8 +58,17 @@ export default function SiteHeader() {
               {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => setActiveCategory(group.slug)}>
                 <Link className="service-category-link" href={"/services/" + group.slug} onClick={close}><span>{group.title}</span></Link>
                 {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} aria-expanded={activeCategory === group.slug} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
-                {group.children.length > 0 && <div className="service-submenu">{group.children.map(([title, slug]) => <Link href={"/services/" + slug} onClick={close} key={slug}>{title}<span>↗</span></Link>)}</div>}
               </div>)}
+              {activeGroup && activeGroup.children.length > 0 && (
+                <div className="service-flyout-panel" onMouseEnter={() => setActiveCategory(activeGroup.slug)}>
+                  <div className="service-flyout-heading">{activeGroup.title}</div>
+                  {activeGroup.children.map(([title, slug], index) => (
+                    <Link href={"/services/" + slug} onClick={close} key={activeGroup.slug + "-" + index}>
+                      <span>{title}</span><span aria-hidden="true">↗</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           <Link href="/packages" onClick={close}>Packages</Link>
