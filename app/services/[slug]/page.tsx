@@ -112,6 +112,7 @@ const servicePackageCategory: Record<string, string> = {
   "social-media-marketing": "Social Media Marketing",
   "social-media-management": "Social Media Management",
   "cms-development": "CMS Development",
+  "hosting-domain-services": "Hosting & Domain Services",
   "ecommerce-development": "Shopify Development",
   "wix-development": "Website Development",
   "squarespace-development": "Website Development",
