@@ -87,7 +87,24 @@ export default function DXChatbot() {
         <section className="dx-chat-panel" role="dialog" aria-label="DX AI Assistant">
           <header className="dx-chat-header">
             <div className="dx-chat-brand">
-              <span className="dx-chat-avatar">DX</span>
+              <span className="dx-chat-avatar"><svg className="dx-robot-mark" viewBox="0 0 100 100" role="img" aria-label="DX AI robot">
+  <defs>
+    <linearGradient id="dxBotShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff"/><stop offset=".55" stopColor="#b9d8f7"/><stop offset="1" stopColor="#5d91c8"/></linearGradient>
+    <linearGradient id="dxBotFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#102e55"/><stop offset="1" stopColor="#06162d"/></linearGradient>
+    <linearGradient id="dxBotBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6de5ff"/><stop offset="1" stopColor="#0879ed"/></linearGradient>
+  </defs>
+  <ellipse cx="50" cy="91" rx="27" ry="5" fill="#062d59" opacity=".22"/>
+  <path d="M49 17V8" stroke="#b9eaff" strokeWidth="4" strokeLinecap="round"/><circle cx="50" cy="7" r="5" fill="#63e6ff" stroke="#fff" strokeWidth="1.5"/>
+  <rect x="8" y="31" width="12" height="28" rx="6" fill="#167fd0"/><rect x="80" y="31" width="12" height="28" rx="6" fill="#167fd0"/>
+  <rect x="17" y="19" width="66" height="57" rx="21" fill="url(#dxBotShell)" stroke="#f4fbff" strokeWidth="2"/>
+  <rect x="23" y="26" width="54" height="42" rx="15" fill="url(#dxBotFace)" stroke="#5da9e8" strokeWidth="1.5"/>
+  <path d="M35 44q5-6 10 0" stroke="#55dfff" strokeWidth="2.5" fill="none" strokeLinecap="round"/><path d="M55 44q5-6 10 0" stroke="#55dfff" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+  <ellipse cx="40" cy="49" rx="4" ry="6" fill="url(#dxBotBlue)"/><ellipse cx="60" cy="49" rx="4" ry="6" fill="url(#dxBotBlue)"/>
+  <path d="M43 58q7 7 14 0" stroke="#60e7ff" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+  <path d="M35 76v6q0 5 5 5h20q5 0 5-5v-6" fill="url(#dxBotShell)" stroke="#a9d8fa" strokeWidth="1.5"/>
+  <circle cx="50" cy="82" r="4" fill="#168cf0" stroke="#d9f7ff" strokeWidth="1.5"/>
+  <path d="M20 37h-4M84 37h-4" stroke="#a8edff" strokeWidth="2" strokeLinecap="round"/>
+</svg></span>
               <div><strong>DX AI Assistant</strong><small>Online now · Here to help</small></div>
             </div>
             <button className="dx-chat-close" type="button" onClick={() => setIsOpen(false)} aria-label="Close chat">×</button>
@@ -112,7 +129,24 @@ export default function DXChatbot() {
         </section>
       )}
       <button className="dx-chat-launcher" type="button" onClick={() => { setIsOpen((open) => !open); setShowWelcome(false); }} aria-expanded={isOpen} aria-label={isOpen ? "Close DX AI Assistant" : "Open DX AI Assistant"}>
-        <span className="dx-chat-launcher-icon">✦</span>
+        <span className="dx-chat-launcher-icon"><svg className="dx-robot-mark" viewBox="0 0 100 100" role="img" aria-label="DX AI robot">
+  <defs>
+    <linearGradient id="dxBotShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff"/><stop offset=".55" stopColor="#b9d8f7"/><stop offset="1" stopColor="#5d91c8"/></linearGradient>
+    <linearGradient id="dxBotFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#102e55"/><stop offset="1" stopColor="#06162d"/></linearGradient>
+    <linearGradient id="dxBotBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6de5ff"/><stop offset="1" stopColor="#0879ed"/></linearGradient>
+  </defs>
+  <ellipse cx="50" cy="91" rx="27" ry="5" fill="#062d59" opacity=".22"/>
+  <path d="M49 17V8" stroke="#b9eaff" strokeWidth="4" strokeLinecap="round"/><circle cx="50" cy="7" r="5" fill="#63e6ff" stroke="#fff" strokeWidth="1.5"/>
+  <rect x="8" y="31" width="12" height="28" rx="6" fill="#167fd0"/><rect x="80" y="31" width="12" height="28" rx="6" fill="#167fd0"/>
+  <rect x="17" y="19" width="66" height="57" rx="21" fill="url(#dxBotShell)" stroke="#f4fbff" strokeWidth="2"/>
+  <rect x="23" y="26" width="54" height="42" rx="15" fill="url(#dxBotFace)" stroke="#5da9e8" strokeWidth="1.5"/>
+  <path d="M35 44q5-6 10 0" stroke="#55dfff" strokeWidth="2.5" fill="none" strokeLinecap="round"/><path d="M55 44q5-6 10 0" stroke="#55dfff" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+  <ellipse cx="40" cy="49" rx="4" ry="6" fill="url(#dxBotBlue)"/><ellipse cx="60" cy="49" rx="4" ry="6" fill="url(#dxBotBlue)"/>
+  <path d="M43 58q7 7 14 0" stroke="#60e7ff" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+  <path d="M35 76v6q0 5 5 5h20q5 0 5-5v-6" fill="url(#dxBotShell)" stroke="#a9d8fa" strokeWidth="1.5"/>
+  <circle cx="50" cy="82" r="4" fill="#168cf0" stroke="#d9f7ff" strokeWidth="1.5"/>
+  <path d="M20 37h-4M84 37h-4" stroke="#a8edff" strokeWidth="2" strokeLinecap="round"/>
+</svg></span>
       </button>
     </div>
   );
