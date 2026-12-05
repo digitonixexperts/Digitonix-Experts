@@ -2113,3 +2113,8 @@ main p{overflow-wrap:break-word}
 .footer-logo.footer-dx-logo{display:inline-flex;align-items:center;justify-content:flex-start;width:112px;height:76px;margin-bottom:22px;background:transparent;text-decoration:none}
 .footer-logo.footer-dx-logo span{display:inline-block;font-size:68px;line-height:.95;font-weight:900;font-style:italic;letter-spacing:-.105em;padding-right:.12em;color:#1689ed;background:linear-gradient(135deg,#55c8ff 4%,#1689ed 48%,#0750b8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 8px 22px rgba(18,119,220,.14)}
 @media(max-width:560px){.footer-logo.footer-dx-logo{width:96px;height:66px}.footer-logo.footer-dx-logo span{font-size:60px}}
+
+
+/* Footer: use the exact full header logo; visually remove its white canvas */
+.site-footer .footer-logo img.brand-logo{display:block;width:260px!important;height:76px!important;max-height:none!important;object-fit:contain!important;object-position:left center!important;filter:invert(1)!important;mix-blend-mode:screen!important;background:transparent!important}
+@media(max-width:560px){.site-footer .footer-logo img.brand-logo{width:230px!important;height:68px!important}}
