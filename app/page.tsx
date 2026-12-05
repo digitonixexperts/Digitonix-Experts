@@ -69,7 +69,7 @@ export default function Home() {
               <source src="https://cdn.pixabay.com/video/2025/04/23/273921_large.mp4" type="video/mp4" />
             </video>
             <div className="hero-video-shade" />
-            <div className="hero-3d-stage" aria-hidden="true"><div className="hero-3d-orbit hero-3d-orbit-a" /><div className="hero-3d-orbit hero-3d-orbit-b" /><div className="hero-3d-orb" /><span className="hero-3d-node hero-3d-node-one" /><span className="hero-3d-node hero-3d-node-two" /><span className="hero-3d-node hero-3d-node-three" /></div>
+            
             <div className="hero-image-caption"><span className="image-live-dot" /> DIGITAL IDEAS. CONNECTED.</div>
           </div>
         </div>
