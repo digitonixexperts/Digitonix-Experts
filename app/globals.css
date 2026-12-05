@@ -2636,3 +2636,16 @@ main p{overflow-wrap:break-word}
     pointer-events: auto !important;
   }
 }
+
+/* Definitive desktop flyout panel: a sibling of the category list, not nested inside rows. */
+@media (min-width: 761px) {
+.site-header { z-index: 5000 !important; }
+.site-header .nav-dropdown, .site-header .nav-dropdown-menu { overflow: visible !important; }
+.site-header .nav-dropdown-menu { position: absolute !important; isolation: isolate !important; min-width: 285px !important; }
+.site-header .service-menu-group { position: static !important; }
+.site-header .service-flyout-panel { position: absolute !important; top: 0 !important; left: calc(100% + 8px) !important; width: 285px !important; min-width: 285px !important; max-height: min(72vh, 560px) !important; overflow-y: auto !important; overflow-x: hidden !important; padding: 12px !important; display: flex !important; flex-direction: column !important; gap: 3px !important; background: #20262c !important; border: 1px solid #536170 !important; border-radius: 9px !important; box-shadow: 0 18px 44px rgba(0,0,0,.5) !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; z-index: 6000 !important; }
+.site-header .service-flyout-heading { padding: 8px 12px 11px !important; margin-bottom: 3px !important; color: #8fc8ff !important; font-size: 11px !important; font-weight: 800 !important; letter-spacing: 1px !important; text-transform: uppercase !important; border-bottom: 1px solid #46515c !important; }
+.site-header .service-flyout-panel a { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; min-height: 43px !important; padding: 10px 12px !important; color: #f4f7fb !important; background: transparent !important; border-radius: 6px !important; font-size: 13px !important; line-height: 1.35 !important; white-space: normal !important; opacity: 1 !important; visibility: visible !important; }
+.site-header .service-flyout-panel a:hover { background: #303d49 !important; color: #fff !important; }
+}
+@media (max-width: 760px) { .site-header .service-flyout-panel { display: none !important; } }
