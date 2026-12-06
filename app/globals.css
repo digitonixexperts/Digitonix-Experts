@@ -3369,3 +3369,88 @@ main p{overflow-wrap:break-word}
   .site-header .service-submenu::-webkit-scrollbar { display: none !important; }
   .site-header .service-submenu { scrollbar-width: none !important; }
 }
+
+
+/* Tablet/compact desktop: preserve the reference two-column hover flyout.
+   Narrow phones keep the contained overlay panel defined above. */
+@media (min-width: 621px) and (max-width: 760px) {
+  .site-header .nav-dropdown,
+  .site-header .nav-dropdown-menu,
+  .site-header .service-menu-group { overflow: visible !important; }
+  .site-header .nav-dropdown { position: relative !important; }
+  .site-header .nav-dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 315px !important;
+    min-width: 315px !important;
+    max-width: 315px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 9px !important;
+    z-index: 99999 !important;
+  }
+  .site-header .service-menu-group {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 38px !important;
+    align-items: center !important;
+    overflow: visible !important;
+  }
+  .site-header .service-category-link { grid-column: 1 !important; min-width: 0 !important; }
+  .site-header .service-category-toggle {
+    display: inline-flex !important;
+    grid-column: 2 !important;
+    width: 38px !important;
+    height: 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #168cf0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    cursor: pointer !important;
+    font-size: 23px !important;
+  }
+  .site-header .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    position: absolute !important;
+    top: 0 !important;
+    left: calc(100% - 1px) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 285px !important;
+    min-width: 285px !important;
+    max-width: 285px !important;
+    max-height: min(72vh, 590px) !important;
+    overflow: visible !important;
+    display: block !important;
+    padding: 10px !important;
+    background: #20262c !important;
+    border: 1px solid #46515c !important;
+    border-radius: 9px !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.48) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: none !important;
+    z-index: 100000 !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .site-header .service-submenu::before {
+    content: "" !important;
+    position: absolute !important;
+    left: -12px !important;
+    top: 0 !important;
+    width: 13px !important;
+    height: 100% !important;
+  }
+  .site-header .service-flyout-heading { display: block !important; }
+  .site-header .service-flyout-back { display: none !important; }
+}
