@@ -56,9 +56,9 @@ export default function SiteHeader() {
             <div className={servicesOpen ? "nav-dropdown-menu dropdown-open" : "nav-dropdown-menu"}>
               {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => { if (group.children.length) setActiveCategory(group.slug); }} onFocus={() => { if (group.children.length) setActiveCategory(group.slug); }}>
                 <Link className="service-category-link" href={"/services/" + group.slug} onClick={close}><span>{group.title}</span></Link>
-                {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} aria-expanded={activeCategory === group.slug} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
+                {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={(activeCategory === group.slug ? "Hide " : "Show ") + group.title + " services"} aria-controls={"service-submenu-" + group.slug} aria-expanded={activeCategory === group.slug} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setActiveCategory(activeCategory === group.slug ? null : group.slug); }}>›</button>}
                 {group.children.length > 0 && (
-                  <div className="service-submenu" aria-label={group.title + " services"} onMouseEnter={() => setActiveCategory(group.slug)}>
+                  <div id={"service-submenu-" + group.slug} className="service-submenu" aria-label={group.title + " services"} onMouseEnter={() => setActiveCategory(group.slug)}>
                     <div className="service-flyout-heading">{group.title}</div>
                     {group.children.map(([title, slug], childIndex) => (
                       <Link href={"/services/" + slug} onClick={close} key={group.slug + "-" + childIndex}>
