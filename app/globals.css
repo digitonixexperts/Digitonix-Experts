@@ -3710,3 +3710,18 @@ main p{overflow-wrap:break-word}
   }
   .site-header .service-flyout-heading { display: none !important; }
 }
+
+
+/* Open desktop service flyouts to the LEFT of the category list */
+@media (min-width: 681px) {
+  .site-header .service-menu-group > .service-submenu {
+    left: auto !important;
+    right: calc(100% - 1px) !important;
+    border-radius: 7px !important;
+  }
+  .site-header .service-submenu::before {
+    left: auto !important;
+    right: -13px !important;
+    width: 14px !important;
+  }
+}
