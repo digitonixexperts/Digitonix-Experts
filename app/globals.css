@@ -3207,3 +3207,67 @@ main p{overflow-wrap:break-word}
   .site-header .nav-dropdown-menu.dropdown-open { display:block!important; }
   .site-header .service-category-toggle { display:inline-flex!important; }
 }
+
+
+/* Services menu final interaction override */
+@media (min-width: 761px) {
+  .site-header .nav-dropdown { position: relative !important; overflow: visible !important; }
+  .site-header .nav-dropdown-menu {
+    position: absolute !important; top: 100% !important; left: 0 !important;
+    width: 315px !important; min-width: 315px !important; max-width: 315px !important;
+    display: block !important; overflow: visible !important; z-index: 99999 !important;
+  }
+  .site-header .service-menu-group {
+    position: relative !important; display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 38px !important;
+    align-items: center !important; overflow: visible !important;
+  }
+  .site-header .service-category-link { grid-column: 1 !important; min-width: 0 !important; }
+  .site-header .service-category-toggle {
+    grid-column: 2 !important; display: inline-flex !important;
+    width: 38px !important; height: 40px !important;
+    align-items: center !important; justify-content: center !important;
+    color: #168cf0 !important; background: transparent !important;
+    border: 0 !important; cursor: pointer !important; font-size: 23px !important;
+    position: relative !important; z-index: 5 !important;
+  }
+  .site-header .service-submenu {
+    position: absolute !important; top: 0 !important; left: calc(100% - 1px) !important;
+    width: 285px !important; min-width: 245px !important; max-width: 285px !important;
+    max-height: min(72vh, 590px) !important; overflow-y: auto !important;
+    display: block !important; opacity: 0 !important; visibility: hidden !important;
+    pointer-events: none !important; transform: none !important; z-index: 100000 !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
+  }
+  .site-header .service-submenu::before {
+    content: "" !important; position: absolute !important; left: -12px !important;
+    top: 0 !important; width: 13px !important; height: 100% !important;
+  }
+}
+@media (max-width: 760px) {
+  .site-header .nav-dropdown-menu.dropdown-open { display: block !important; }
+  .site-header .service-menu-group {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) 44px !important;
+    align-items: center !important;
+  }
+  .site-header .service-category-toggle {
+    display: inline-flex !important; grid-column: 2 !important;
+    width: 44px !important; height: 44px !important;
+    align-items: center !important; justify-content: center !important;
+    color: #168cf0 !important; background: transparent !important;
+    border: 0 !important; cursor: pointer !important; font-size: 23px !important;
+  }
+  .site-header .service-submenu {
+    display: none !important; position: static !important; grid-column: 1 / -1 !important;
+    width: 100% !important; max-width: none !important; max-height: none !important;
+    opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
+    transform: none !important;
+  }
+  .site-header .service-menu-group.category-active > .service-submenu {
+    display: block !important;
+  }
+}
