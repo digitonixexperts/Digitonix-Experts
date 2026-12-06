@@ -1703,3 +1703,44 @@ main p{overflow-wrap:break-word}
   .site-header .service-submenu::before { display: none; }
   .site-header .service-submenu a { min-height: 32px; padding: 7px 10px; font-size: 11px; }
 }
+
+
+/* Header visibility fix: dark navigation text on the white header */
+.site-header {
+  background: #ffffff !important;
+  color: #24364d !important;
+}
+.site-header .nav-links {
+  color: #24364d !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.site-header .nav-links > a,
+.site-header .nav-dropdown-trigger {
+  color: #24364d !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: none !important;
+}
+.site-header .nav-dropdown-trigger {
+  background: transparent !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+.site-header .nav-links > a:hover,
+.site-header .nav-dropdown-trigger:hover {
+  color: #0879dc !important;
+}
+.site-header .nav-dropdown-trigger span {
+  color: #24364d !important;
+}
+.site-header .nav-cta {
+  color: #ffffff !important;
+}
+@media (max-width: 760px) {
+  .site-header .nav-links > a,
+  .site-header .nav-dropdown-trigger {
+    color: #f4f7fb !important;
+  }
+  .site-header .nav-dropdown-trigger span { color: #f4f7fb !important; }
+}
