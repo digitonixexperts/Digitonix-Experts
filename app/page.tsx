@@ -69,6 +69,7 @@ export default function Home() {
           </div>
           <div className="hero-art hero-video-art" aria-label="Technology and laptop video">
             <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/digitonix-hero.svg" aria-label="Technology, laptop and work video">
+              <source src="https://cdn.pixabay.com/video/2025/04/23/273929_large.mp4" type="video/mp4" media="(max-width: 760px)" />
               <source src="https://cdn.pixabay.com/video/2025/04/23/273921_large.mp4" type="video/mp4" />
             </video>
             <div className="hero-video-shade" />
