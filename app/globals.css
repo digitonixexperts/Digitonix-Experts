@@ -3725,3 +3725,32 @@ main p{overflow-wrap:break-word}
     width: 14px !important;
   }
 }
+
+
+/* Viewport-aware flyout direction: never clip the submenu off-screen */
+@media (min-width: 681px) {
+  .site-header .service-menu-group > .service-submenu {
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: min(250px, calc(100vw - 24px)) !important;
+    left: auto !important;
+    right: calc(100% - 1px) !important;
+    border-radius: 7px !important;
+  }
+  .site-header .service-menu-group[data-flyout-side="left"] > .service-submenu {
+    left: auto !important;
+    right: calc(100% - 1px) !important;
+  }
+  .site-header .service-menu-group[data-flyout-side="right"] > .service-submenu {
+    left: calc(100% - 1px) !important;
+    right: auto !important;
+  }
+  .site-header .service-menu-group[data-flyout-side="left"] > .service-submenu::before {
+    left: auto !important;
+    right: -13px !important;
+  }
+  .site-header .service-menu-group[data-flyout-side="right"] > .service-submenu::before {
+    left: -13px !important;
+    right: auto !important;
+  }
+}
