@@ -2009,3 +2009,42 @@ main p{overflow-wrap:break-word}
  .dx-blog-callout { padding: 22px; }
  .dx-blog-callout h3 { font-size: 22px; }
 }
+
+
+/* Logo design article banner and FAQ */
+.dx-blog-cover-logo {
+  background:
+    radial-gradient(circle at 78% 34%, rgba(27,145,244,.34), transparent 30%),
+    linear-gradient(112deg, rgba(5,18,42,.97), rgba(9,43,79,.91) 55%, rgba(7,25,51,.84));
+}
+.dx-logo-banner-art {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 18px;
+  width: fit-content; max-width: 100%; padding: 18px 24px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 18px;
+  background: rgba(255,255,255,.08); backdrop-filter: blur(8px);
+  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+}
+.dx-logo-banner-art > span {
+  display: grid; place-items: center; width: 88px; height: 88px;
+  border-radius: 22px; background: linear-gradient(145deg,#fff,#dcecff);
+  color: #0b2d55; font-size: 60px; line-height: 1; font-weight: 900;
+  font-family: Georgia,serif;
+}
+.dx-logo-banner-art i { color: #fff; font-size: 14px; line-height: 1.35; font-style: normal; font-weight: 800; letter-spacing: .22em; }
+.dx-logo-banner-art b { margin-left: 18px; padding-left: 22px; border-left: 1px solid rgba(255,255,255,.25); color: #49adff; font-size: 34px; letter-spacing: -.08em; }
+.dx-blog-faqs { display: grid; gap: 10px; margin: 20px 0 36px; }
+.dx-blog-faqs details { border: 1px solid #dfe7f0; border-radius: 12px; background: #fff; padding: 17px 20px; }
+.dx-blog-faqs summary { color: #172c48; font-size: 15px; font-weight: 750; cursor: pointer; list-style: none; position: relative; padding-right: 28px; }
+.dx-blog-faqs summary::-webkit-details-marker { display: none; }
+.dx-blog-faqs summary:after { content: "+"; position: absolute; right: 0; top: -3px; color: #087fd8; font-size: 22px; }
+.dx-blog-faqs details[open] summary:after { content: "−"; }
+.dx-blog-faqs details p { margin: 12px 0 0; color: #53647a; font-size: 14px; line-height: 1.75; }
+.dx-blog-copy a { color: #087fd8; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .dx-logo-banner-art { gap: 12px; padding: 14px; }
+  .dx-logo-banner-art > span { width: 64px; height: 64px; border-radius: 15px; font-size: 43px; }
+  .dx-logo-banner-art i { font-size: 10px; }
+  .dx-logo-banner-art b { margin-left: 4px; padding-left: 12px; font-size: 25px; }
+  .dx-blog-faqs details { padding: 15px; }
+  .dx-blog-faqs summary { font-size: 14px; }
+}
