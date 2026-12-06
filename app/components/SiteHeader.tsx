@@ -38,7 +38,6 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const activeGroup = serviceGroups.find((group) => group.slug === activeCategory);
   const close = () => { setMenuOpen(false); setActiveCategory(null); setServicesOpen(false); };
   return (
     <header className="site-header">
@@ -55,9 +54,9 @@ export default function SiteHeader() {
           <div className="nav-dropdown">
             <button className="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded={servicesOpen} onClick={() => { setServicesOpen(!servicesOpen); setActiveCategory(null); }}>Services <span aria-hidden="true">⌄</span></button>
             <div className={servicesOpen ? "nav-dropdown-menu dropdown-open" : "nav-dropdown-menu"}>
-              {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => setActiveCategory(group.children.length ? group.slug : null)} onFocus={() => setActiveCategory(group.children.length ? group.slug : null)}>
+              {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => { if (group.children.length) setActiveCategory(group.slug); }} onFocus={() => { if (group.children.length) setActiveCategory(group.slug); }}>
                 <Link className="service-category-link" href={"/services/" + group.slug} onClick={close}><span>{group.title}</span></Link>
-                {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} aria-expanded={activeCategory === group.slug} onMouseEnter={() => setActiveCategory(group.slug)} onFocus={() => setActiveCategory(group.slug)} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
+                {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={"Show " + group.title + " services"} aria-expanded={activeCategory === group.slug} onClick={() => setActiveCategory(activeCategory === group.slug ? null : group.slug)}>›</button>}
                 {group.children.length > 0 && (
                   <div className="service-submenu" aria-label={group.title + " services"} onMouseEnter={() => setActiveCategory(group.slug)}>
                     <div className="service-flyout-heading">{group.title}</div>
