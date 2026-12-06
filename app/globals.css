@@ -2904,3 +2904,259 @@ main p{overflow-wrap:break-word}
     pointer-events: auto !important;
   }
 }
+
+
+/* Digitonix Experts — final Services mega-menu layout (single source of truth). */
+@media (min-width: 761px) {
+  .site-header,
+  .site-header .nav-wrap,
+  .site-header .nav-links,
+  .site-header .nav-dropdown,
+  .site-header .nav-dropdown-menu,
+  .site-header .service-menu-group {
+    overflow: visible !important;
+  }
+  .site-header { position: sticky !important; top: 0; z-index: 5000 !important; }
+  .site-header .nav-dropdown { position: relative !important; isolation: isolate; }
+  .site-header .nav-dropdown-menu {
+    position: absolute !important;
+    top: calc(100% - 1px) !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 315px !important;
+    min-width: 315px !important;
+    max-width: 315px !important;
+    max-height: min(78vh, 650px) !important;
+    overflow: visible !important;
+    display: block !important;
+    padding: 9px !important;
+    margin: 0 !important;
+    background: #20262c !important;
+    border: 1px solid #46515c !important;
+    border-radius: 9px !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.48) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(5px) !important;
+    transition: opacity .16s ease, transform .16s ease, visibility .16s ease !important;
+    z-index: 5002 !important;
+  }
+  .site-header .nav-dropdown:hover > .nav-dropdown-menu,
+  .site-header .nav-dropdown:focus-within > .nav-dropdown-menu,
+  .site-header .nav-dropdown-menu.dropdown-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+  .site-header .service-menu-group {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 34px !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    overflow: visible !important;
+    border-radius: 5px !important;
+  }
+  .site-header .service-category-link {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 8px 11px !important;
+    color: #f4f7fb !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    border-radius: 5px !important;
+    background: transparent !important;
+  }
+  .site-header .service-category-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #168cf0 !important;
+    font-size: 21px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    z-index: 2 !important;
+  }
+  .site-header .service-menu-group:hover > .service-category-link,
+  .site-header .service-menu-group:focus-within > .service-category-link,
+  .site-header .service-menu-group.category-active > .service-category-link {
+    background: #303d49 !important;
+    color: #fff !important;
+  }
+  .site-header .service-category-toggle:hover,
+  .site-header .service-menu-group.category-active > .service-category-toggle {
+    color: #58b4ff !important;
+  }
+  .site-header .service-submenu {
+    position: absolute !important;
+    top: -1px !important;
+    left: calc(100% - 1px) !important;
+    right: auto !important;
+    width: clamp(245px, 23vw, 290px) !important;
+    min-width: 245px !important;
+    max-width: 290px !important;
+    max-height: min(72vh, 590px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    display: block !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    background: #20262c !important;
+    border: 1px solid #46515c !important;
+    border-radius: 9px !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.48) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateX(4px) !important;
+    transition: opacity .14s ease, transform .14s ease, visibility .14s ease !important;
+    z-index: 5003 !important;
+  }
+  .site-header .service-submenu::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -12px !important;
+    width: 13px !important;
+    height: 100% !important;
+  }
+  .site-header .service-menu-group:hover > .service-submenu,
+  .site-header .service-menu-group:focus-within > .service-submenu,
+  .site-header .service-menu-group.category-active > .service-submenu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+  }
+  .site-header .service-flyout-heading {
+    padding: 8px 11px 11px !important;
+    margin: 0 0 4px !important;
+    color: #8fc8ff !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    border-bottom: 1px solid #46515c !important;
+  }
+  .site-header .service-submenu a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 9px 11px !important;
+    color: #f4f7fb !important;
+    background: transparent !important;
+    border-radius: 5px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .site-header .service-submenu a:hover,
+  .site-header .service-submenu a:focus-visible {
+    background: #303d49 !important;
+    color: #fff !important;
+    outline: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .site-header .nav-dropdown-menu {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: min(58vh, 430px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 7px !important;
+    background: #20262c !important;
+    border: 1px solid #46515c !important;
+    border-radius: 8px !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,.22) !important;
+  }
+  .site-header .nav-dropdown-menu.dropdown-open,
+  .site-header .nav-dropdown:focus-within > .nav-dropdown-menu {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .site-header .service-menu-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 42px !important;
+    align-items: center !important;
+    min-height: 42px !important;
+    border-bottom: 1px solid rgba(255,255,255,.06) !important;
+  }
+  .site-header .service-category-link {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    padding: 10px 11px !important;
+    color: #f4f7fb !important;
+    font-size: 14px !important;
+  }
+  .site-header .service-category-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #168cf0 !important;
+    font-size: 21px !important;
+    cursor: pointer !important;
+  }
+  .site-header .service-submenu {
+    grid-column: 1 / -1 !important;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    display: none !important;
+    padding: 6px 8px 8px 15px !important;
+    background: #171d22 !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+  .site-header .service-menu-group.category-active > .service-submenu {
+    display: block !important;
+  }
+  .site-header .service-submenu a {
+    display: flex !important;
+    justify-content: space-between !important;
+    min-height: 40px !important;
+    padding: 9px 10px !important;
+    color: #f4f7fb !important;
+    font-size: 13px !important;
+  }
+  .site-header .service-flyout-heading { display: none !important; }
+}
