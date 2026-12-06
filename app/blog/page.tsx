@@ -64,6 +64,7 @@ export default function BlogPage() {
               <p>At Digitonix Experts, we bring website strategy, design, and development together with the wider digital experience. Our aim is to create websites that represent your brand clearly, make it easier for customers to take action, and give your business a practical foundation to build on.</p>
               <p>Every project starts with understanding what you need the website to achieve. From there, we shape the structure, design, and functionality around your audience and goals—whether you are launching a new business, refreshing an existing website, or building an online store.</p>
               <div className="dx-blog-callout"><span>READY TO IMPROVE YOUR WEBSITE?</span><h3>Let’s build a digital experience that moves your business forward.</h3><Link className="button button-blue" href="/contact">Talk to our team ↗</Link></div>
+              <div className="dx-blog-callout"><span>MORE DESIGN INSIGHTS</span><h3>Building a recognizable brand starts with the right identity.</h3><Link className="button button-blue" href="/blog/best-logo-design-agency-in-us">Read: Best Logo Design Agency in the US ↗</Link></div>
               <p className="dx-blog-note">The best web design agency for your business is the one whose approach, experience, communication, and services match your goals. Take time to compare your options and choose a partner you can grow with.</p>
             </div>
           </div>
