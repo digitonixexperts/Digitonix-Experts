@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 
 const serviceGroups = [
@@ -38,7 +38,16 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const close = () => { setMenuOpen(false); setActiveCategory(null); setServicesOpen(false); };
+  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelHoverClose = () => {
+    if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
+    hoverCloseTimer.current = null;
+  };
+  const scheduleHoverClose = () => {
+    cancelHoverClose();
+    hoverCloseTimer.current = setTimeout(() => setActiveCategory(null), 220);
+  };
+  const close = () => { cancelHoverClose(); setMenuOpen(false); setActiveCategory(null); setServicesOpen(false); };
   return (
     <header className="site-header">
       <div className="container nav-wrap">
@@ -54,11 +63,11 @@ export default function SiteHeader() {
           <div className="nav-dropdown">
             <button className="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded={servicesOpen} onClick={() => { setServicesOpen(!servicesOpen); setActiveCategory(null); }}>Services <span aria-hidden="true">⌄</span></button>
             <div className={servicesOpen ? "nav-dropdown-menu dropdown-open" : "nav-dropdown-menu"}>
-              {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => { if (group.children.length) setActiveCategory(group.slug); }} onFocus={() => { if (group.children.length) setActiveCategory(group.slug); }}>
+              {serviceGroups.map((group, index) => <div className={"service-menu-group" + (activeCategory === group.slug ? " category-active" : "")} key={group.slug} onMouseEnter={() => { cancelHoverClose(); setActiveCategory(group.children.length ? group.slug : null); }} onMouseLeave={scheduleHoverClose} onFocus={() => { if (group.children.length) setActiveCategory(group.slug); }}>
                 <Link className="service-category-link" href={"/services/" + group.slug} onClick={close}><span>{group.title}</span></Link>
                 {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={(activeCategory === group.slug ? "Hide " : "Show ") + group.title + " services"} aria-controls={"service-submenu-" + group.slug} aria-expanded={activeCategory === group.slug} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setActiveCategory(activeCategory === group.slug ? null : group.slug); }}>›</button>}
                 {group.children.length > 0 && (
-                  <div id={"service-submenu-" + group.slug} className="service-submenu" aria-label={group.title + " services"} onMouseEnter={() => setActiveCategory(group.slug)}>
+                  <div id={"service-submenu-" + group.slug} className="service-submenu" aria-label={group.title + " services"} onMouseEnter={() => { cancelHoverClose(); setActiveCategory(group.slug); }} onMouseLeave={scheduleHoverClose}>
                     <div className="service-flyout-heading"><span>{group.title}</span><button className="service-flyout-back" type="button" onClick={() => setActiveCategory(null)}>‹ Back</button></div>
                     {group.children.map(([title, slug], childIndex) => (
                       <Link href={"/services/" + slug} onClick={close} key={group.slug + "-" + childIndex}>
