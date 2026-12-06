@@ -3304,3 +3304,68 @@ main p{overflow-wrap:break-word}
     overflow: visible !important;
   }
 }
+
+
+/* Mobile Services flyout: show sub-services in a dedicated side panel */
+.site-header .service-flyout-back { display: none !important; }
+@media (max-width: 760px) {
+  .site-header .service-menu-group.category-active > .service-submenu {
+    position: fixed !important;
+    top: 88px !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: min(320px, calc(100vw - 24px)) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 108px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    display: block !important;
+    padding: 12px !important;
+    background: #20262c !important;
+    border: 1px solid #46515c !important;
+    border-radius: 9px !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.55) !important;
+    z-index: 100000 !important;
+  }
+  .site-header .service-flyout-heading {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 7px 5px 12px !important;
+    margin: 0 0 5px !important;
+    color: #8fc8ff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: .8px !important;
+    text-transform: uppercase !important;
+    border-bottom: 1px solid #46515c !important;
+  }
+  .site-header .service-flyout-back {
+    display: inline-flex !important;
+    align-items: center !important;
+    border: 0 !important;
+    padding: 5px 8px !important;
+    border-radius: 5px !important;
+    background: #303d49 !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+  }
+  .site-header .service-submenu a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 42px !important;
+    padding: 10px 9px !important;
+    color: #f4f7fb !important;
+    font-size: 13px !important;
+    border-bottom: 1px solid rgba(255,255,255,.06) !important;
+  }
+  .site-header .service-submenu::-webkit-scrollbar { display: none !important; }
+  .site-header .service-submenu { scrollbar-width: none !important; }
+}
