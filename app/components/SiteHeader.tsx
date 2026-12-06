@@ -59,7 +59,7 @@ export default function SiteHeader() {
                 {group.children.length > 0 && <button className="service-category-toggle" type="button" aria-label={(activeCategory === group.slug ? "Hide " : "Show ") + group.title + " services"} aria-controls={"service-submenu-" + group.slug} aria-expanded={activeCategory === group.slug} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setActiveCategory(activeCategory === group.slug ? null : group.slug); }}>›</button>}
                 {group.children.length > 0 && (
                   <div id={"service-submenu-" + group.slug} className="service-submenu" aria-label={group.title + " services"} onMouseEnter={() => setActiveCategory(group.slug)}>
-                    <div className="service-flyout-heading">{group.title}</div>
+                    <div className="service-flyout-heading"><span>{group.title}</span><button className="service-flyout-back" type="button" onClick={() => setActiveCategory(null)}>‹ Back</button></div>
                     {group.children.map(([title, slug], childIndex) => (
                       <Link href={"/services/" + slug} onClick={close} key={group.slug + "-" + childIndex}>
                         <span>{title}</span><span aria-hidden="true">↗</span>
