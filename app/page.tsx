@@ -5,17 +5,17 @@ import SiteHeader from "./components/SiteHeader";
 import DXChatbot from "./components/DXChatbot";
 
 const services = [
-  { slug: "website-development", number: "01", title: "Website Development", text: "Fast, responsive websites designed to turn visitors into customers.", tag: "Web experiences", symbol: "⌘" },
-  { slug: "wordpress-development", number: "02", title: "WordPress Development", text: "Flexible WordPress websites that are easy to manage and built to grow.", tag: "Content platforms", symbol: "W" },
-  { slug: "shopify-development", number: "03", title: "Shopify Development", text: "Conversion-focused online stores made for smoother shopping experiences.", tag: "E-commerce", symbol: "◇" },
-  { slug: "seo", number: "04", title: "Search Engine Optimization", text: "Practical SEO strategies that help the right customers find your business.", tag: "Organic growth", symbol: "↗" },
-  { slug: "digital-marketing", number: "05", title: "Digital Marketing", text: "Connected campaigns that build awareness, generate leads, and support growth.", tag: "Performance", symbol: "◉" },
-  { slug: "graphic-design", number: "06", title: "Graphic Design", text: "Purposeful visual assets that make your brand easier to recognize and remember.", tag: "Creative studio", symbol: "✳" },
-  { slug: "branding", number: "07", title: "Branding", text: "A distinct brand identity, voice, and visual system built around your business.", tag: "Brand identity", symbol: "✦" },
-  { slug: "app-development", number: "08", title: "App Development", text: "Thoughtful mobile and web applications that solve real customer problems.", tag: "Digital products", symbol: "▣" },
-  { slug: "ai-integration", number: "09", title: "AI Automation & Integration", text: "Smarter workflows and connected AI tools that reduce repetitive work and help your business move faster.", tag: "Intelligent workflows", symbol: "✧" },
-  { slug: "social-media-marketing", number: "10", title: "Social Media Marketing", text: "Creative social campaigns that grow brand awareness, reach the right audience, and turn attention into action.", tag: "Social growth", symbol: "◎" },
-  { slug: "video-editing", number: "11", title: "Video Editing", text: "Polished, engaging video content for your brand, campaigns, and social platforms.", tag: "Visual storytelling", symbol: "▶" }
+  { slug: "website-development", number: "01", title: "Website Development", text: "Fast, responsive websites designed to turn visitors into customers.", tag: "Web experiences", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" },
+  { slug: "wordpress-development", number: "02", title: "WordPress Development", text: "Flexible WordPress websites that are easy to manage and built to grow.", tag: "Content platforms", image: "https://images.unsplash.com/photo-1547656798-9c7e09f8c8a4?auto=format&fit=crop&w=900&q=85" },
+  { slug: "shopify-development", number: "03", title: "Shopify Development", text: "Conversion-focused online stores made for smoother shopping experiences.", tag: "E-commerce", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85" },
+  { slug: "seo", number: "04", title: "Search Engine Optimization", text: "Practical SEO strategies that help the right customers find your business.", tag: "Organic growth", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" },
+  { slug: "digital-marketing", number: "05", title: "Digital Marketing", text: "Connected campaigns that build awareness, generate leads, and support growth.", tag: "Performance", image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=85" },
+  { slug: "graphic-design", number: "06", title: "Graphic Design", text: "Purposeful visual assets that make your brand easier to recognize and remember.", tag: "Creative studio", image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85" },
+  { slug: "branding", number: "07", title: "Branding", text: "A distinct brand identity, voice, and visual system built around your business.", tag: "Brand identity", image: "https://images.unsplash.com/photo-1634942536790-253d6e7b5e7b?auto=format&fit=crop&w=900&q=85" },
+  { slug: "app-development", number: "08", title: "App Development", text: "Thoughtful mobile and web applications that solve real customer problems.", tag: "Digital products", image: "https://images.unsplash.com/photo-151s" },
+  { slug: "ai-integration", number: "09", title: "AI Automation & Integration", text: "Smarter workflows and connected AI tools that reduce repetitive work and help your business move faster.", tag: "Intelligent workflows", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" },
+  { slug: "social-media-marketing", number: "10", title: "Social Media Marketing", text: "Creative social campaigns that grow brand awareness, reach the right audience, and turn attention into action.", tag: "Social growth", image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=85" },
+  { slug: "video-editing", number: "11", title: "Video Editing", text: "Polished, engaging video content for your brand, campaigns, and social platforms.", tag: "Visual storytelling", image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85" }
 ];
 
 const projects = [
@@ -84,7 +84,7 @@ export default function Home() {
       <section className="section services-section" id="services">
         <div className="container">
           <div className="section-heading split-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> WHAT WE DO</div><h2>Everything you need<br />to <span>stand out online.</span></h2></div><p>From the first spark of an idea to the next stage of growth, we bring the right mix of creative and technical expertise to your corner.</p></div>
-          <div className="services-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number}</span><span className="service-arrow"><Arrow diagonal /></span></div><div className="service-tag">{service.tag}</div><div className="service-symbol" aria-hidden="true">{service.symbol}</div><h3>{service.title}</h3><p>{service.text}</p><a href={"/services/" + service.slug} className="service-link">Explore service <Arrow /></a></article>)}</div>
+          <div className="services-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number}</span><span className="service-arrow"><Arrow diagonal /></span></div><div className="service-tag">{service.tag}</div><div className="service-image-wrap"><img className="service-image" src={service.image} alt={service.title + " service"} loading="lazy" /></div><h3>{service.title}</h3><p>{service.text}</p><a href={"/services/" + service.slug} className="service-link">Explore service <Arrow /></a></article>)}</div>
           <div className="services-bottom"><span>NOT SURE WHERE TO START?</span><a href="#contact">Tell us what you’re working on <Arrow diagonal /></a></div>
         </div>
       </section>
