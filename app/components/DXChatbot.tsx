@@ -28,6 +28,28 @@ export default function DXChatbot() {
   }, [messages, isLoading, isOpen]);
 
   useEffect(() => {
+    // Track the sticky navigation's real viewport bottom. It changes when the
+    // announcement bar scrolls away, so a fixed pixel offset is not reliable.
+    const syncChatTop = () => {
+      const header = document.querySelector<HTMLElement>(".site-header");
+      if (!header) return;
+      const headerBottom = Math.max(0, header.getBoundingClientRect().bottom);
+      document.documentElement.style.setProperty("--dx-chat-top", `${Math.ceil(headerBottom + 12)}px`);
+    };
+    syncChatTop();
+    window.addEventListener("scroll", syncChatTop, { passive: true });
+    window.addEventListener("resize", syncChatTop);
+    const observer = new ResizeObserver(syncChatTop);
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (header) observer.observe(header);
+    return () => {
+      window.removeEventListener("scroll", syncChatTop);
+      window.removeEventListener("resize", syncChatTop);
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
     const timer = window.setTimeout(() => setShowWelcome(true), 2200);
     return () => window.clearTimeout(timer);
   }, []);
