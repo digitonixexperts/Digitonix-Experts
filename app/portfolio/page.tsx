@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import SiteHeader from "../components/SiteHeader";
 
 const websiteWork = [
@@ -35,6 +36,7 @@ function SectionHeading({ number, eyebrow, title, accent, text }: { number: stri
 }
 
 export default function Page() {
+  const [preview, setPreview] = useState<{ src: string; title: string } | null>(null);
   return (
     <main className="pf-page">
       <SiteHeader />
@@ -49,6 +51,11 @@ export default function Page() {
         </div>
       </section>
 
+      <nav className="pf-category-nav pf-wrap" aria-label="Portfolio categories">
+        <a href="#websites">Website Design <span>↗</span></a>
+        <a href="#logos">Logo Design <span>↗</span></a>
+        <a href="#digital-marketing">Digital Marketing <span>↗</span></a>
+      </nav>
 
       <section className="pf-section pf-section-tint" id="logos">
         <div className="pf-wrap">
@@ -56,7 +63,7 @@ export default function Page() {
           <div className="pf-logo-grid">
             {logoWork.map((item, index) => <article className="pf-work-card pf-logo-card" key={item.name}>
               <div className="pf-card-meta"><span>LOGO & BRANDING</span><b>0{index + 1}</b></div>
-              <div className="pf-art pf-logo-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /></div>
+              <button type="button" className="pf-art pf-logo-art pf-preview-trigger" onClick={() => setPreview({ src: item.image, title: item.name })} aria-label={"View " + item.name + " logo in full size"}><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /><span className="pf-view-label">View full image <b>↗</b></span></button>
               <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.note}</p></div></div>
             </article>)}
           </div>
@@ -72,7 +79,7 @@ export default function Page() {
           <div className="pf-web-grid">
             {websiteWork.map((item, index) => <article className="pf-work-card pf-web-card" key={item.name}>
               <div className="pf-card-meta"><span>{item.type}</span><b>0{index + 1}</b></div>
-              <div className="pf-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /></div>
+              <button type="button" className="pf-art pf-preview-trigger" onClick={() => setPreview({ src: item.image, title: item.name })} aria-label={"View " + item.name + " website screenshot in full size"}><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /><span className="pf-view-label">View full website <b>↗</b></span></button>
               <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.description}</p></div></div>
             </article>)}
           </div>
@@ -86,13 +93,21 @@ export default function Page() {
             {digitalMarketingWork.map((item, index) => <article className="pf-work-card pf-marketing-card" key={item.name}>
               <div className="pf-card-meta"><span>{item.type}</span><b>0{index + 1}</b></div>
               <div className="pf-marketing-preview">
-                {item.image ? <img className="pf-report-image" src={item.image} alt={item.name + " original report screenshot"} /> : <div className="pf-ppc-placeholder"><strong>Google Ads Report</strong><span>Screenshot coming soon</span></div>}
+                {item.image ? <button type="button" className="pf-report-trigger" onClick={() => setPreview({ src: item.image, title: item.name })} aria-label={"View " + item.name + " report in full size"}><img className="pf-report-image" src={item.image} alt={item.name + " original report screenshot"} /><span className="pf-view-label">View HD report <b>↗</b></span></button> : <div className="pf-ppc-placeholder"><strong>Google Ads Report</strong><span>Screenshot coming soon</span></div>}
               </div>
               <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.note}</p></div></div>
             </article>)}
           </div>
         </div>
       </section>
+
+      {preview && <div className="pf-lightbox" role="dialog" aria-modal="true" aria-label={preview.title + " full-size preview"} onClick={() => setPreview(null)}>
+        <button type="button" className="pf-lightbox-close" onClick={() => setPreview(null)} aria-label="Close full-size preview">×</button>
+        <div className="pf-lightbox-content" onClick={(event) => event.stopPropagation()}>
+          <div className="pf-lightbox-title">{preview.title}</div>
+          <img src={preview.src} alt={preview.title + " full-size portfolio preview"} />
+        </div>
+      </div>}
 
       <section className="pf-cta"><div className="pf-wrap pf-cta-inner"><div><div className="pf-eyebrow">HAVE A PROJECT IN MIND?</div><h2>Let's make something<br /><span>worth remembering.</span></h2></div><a href="/#contact">Start a conversation <b>↗</b></a></div></section>
       <style jsx>{`
@@ -114,6 +129,11 @@ export default function Page() {
         .pf-hero-links>span{font-size:9px;letter-spacing:1.5px;color:#b7cce1}
         
         
+        .pf-category-nav{display:flex;gap:12px;flex-wrap:wrap;padding-top:28px;padding-bottom:0}
+        .pf-category-nav a{display:inline-flex;align-items:center;gap:18px;padding:12px 17px;border:1px solid #dce7f2;background:#fff;color:#17365b;font-size:11px;font-weight:800;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+        .pf-category-nav a span{color:var(--blue);font-size:15px}
+        .pf-category-nav a:hover{background:#087fe0;color:#fff;border-color:#087fe0;transform:translateY(-3px)}
+        .pf-category-nav a:hover span{color:#fff}
         .pf-section{padding:88px 0;scroll-margin-top:85px}
         .pf-section-tint{background:#f4f8fd}
         .pf-heading{display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:34px}
@@ -130,7 +150,12 @@ export default function Page() {
         .pf-card-meta{height:42px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eef5;color:#7b8da3;font-size:8px;font-weight:800;letter-spacing:1.3px}
         .pf-card-meta b{color:var(--blue);font-size:10px}
         .pf-art{height:220px;background:#eaf3fc;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:10px}
-        .pf-art img{width:100%;height:100%;object-fit:contain;display:block}
+        .pf-art img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .35s ease}
+        .pf-preview-trigger{position:relative;width:100%;border:0;cursor:zoom-in;text-align:inherit}
+        .pf-preview-trigger:hover img{transform:scale(1.055);filter:saturate(1.08)}
+        .pf-view-label{position:absolute;right:13px;bottom:13px;display:flex;align-items:center;gap:15px;padding:10px 13px;background:#071d38ed;color:#fff;font-size:9px;font-weight:800;letter-spacing:.4px;opacity:0;transform:translateY(7px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+        .pf-view-label b{font-size:14px;color:#73bdff}
+        .pf-work-card:hover .pf-view-label,.pf-preview-trigger:focus-visible .pf-view-label,.pf-report-trigger:focus-visible .pf-view-label{opacity:1;transform:translateY(0)}
         .pf-logo-art{height:260px;background:#eaf3fc}
         .pf-card-copy{padding:19px 18px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
         .pf-card-copy h3{font-size:16px;color:var(--navy);margin:0 0 7px;font-weight:800}
@@ -138,7 +163,15 @@ export default function Page() {
         
         .pf-marketing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
         .pf-marketing-preview{width:100%;min-height:260px;background:#eaf3fc;padding:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-        .pf-marketing-preview .pf-report-image{display:block;flex:0 1 auto;width:100%;max-width:100%;height:auto;max-height:260px;object-fit:contain;object-position:center;background:#fff;visibility:visible;opacity:1}
+        .pf-report-trigger{position:relative;display:block;width:100%;border:0;padding:0;background:#fff;cursor:zoom-in}
+        .pf-marketing-preview .pf-report-image{display:block;flex:0 1 auto;width:100%;max-width:100%;height:auto;max-height:260px;object-fit:contain;object-position:center;background:#fff;visibility:visible;opacity:1;transition:transform .45s ease}
+        .pf-report-trigger:hover .pf-report-image{transform:scale(1.035)}
+        .pf-lightbox{position:fixed;inset:0;z-index:10000;background:#020b18ed;display:flex;align-items:center;justify-content:center;padding:35px}
+        .pf-lightbox-content{width:min(1200px,94vw);height:min(88vh,900px);display:flex;flex-direction:column;gap:12px}
+        .pf-lightbox-title{color:#fff;font-size:13px;font-weight:800;letter-spacing:.6px}
+        .pf-lightbox-content img{width:100%;height:100%;min-height:0;object-fit:contain;background:#071d38}
+        .pf-lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid #ffffff70;border-radius:50%;background:#ffffff12;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+        .pf-lightbox-close:hover{background:#087fe0;border-color:#087fe0}
         .pf-ppc-placeholder{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--navy);text-align:center}
         .pf-ppc-placeholder strong{font-size:18px}
         .pf-ppc-placeholder span{font-size:11px;color:#718198}
@@ -151,7 +184,7 @@ export default function Page() {
         .pf-cta a b{margin-left:20px}
         @media(max-width:900px){.pf-case-card{grid-template-columns:1fr}.pf-case-visual{min-height:480px}.pf-case-details{padding:30px 25px}}
         @media(max-width:850px){.pf-heading{display:block}.pf-heading>p{margin:18px 0 0 45px;max-width:600px}.pf-web-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-marketing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-web-card:last-child{grid-column:span 2}.pf-art{height:210px}}
-        @media(max-width:600px){.pf-case-visual{min-height:410px;padding:20px}.pf-case-brand{margin-top:42px}.pf-case-products{left:6%;bottom:35px;gap:8px}.pf-case-bottle{width:59px;height:128px}.pf-case-jar{width:88px;height:75px}.pf-case-device{right:3%;top:175px;width:58%;height:205px}.pf-case-caption{font-size:8px;right:12px;max-width:48%;text-align:right}.pf-case-details{padding:25px 19px}.pf-case-meta{font-size:7px}.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
+        @media(max-width:600px){.pf-case-visual{min-height:410px;padding:20px}.pf-case-brand{margin-top:42px}.pf-case-products{left:6%;bottom:35px;gap:8px}.pf-case-bottle{width:59px;height:128px}.pf-case-jar{width:88px;height:75px}.pf-case-device{right:3%;top:175px;width:58%;height:205px}.pf-case-caption{font-size:8px;right:12px;max-width:48%;text-align:right}.pf-case-details{padding:25px 19px}.pf-case-meta{font-size:7px}.pf-wrap{width:min(100% - 32px,500px)}.pf-category-nav{padding-top:20px;gap:8px}.pf-category-nav a{flex:1;justify-content:space-between;padding:11px 10px;font-size:10px;gap:7px}.pf-lightbox{padding:16px}.pf-lightbox-content{width:100%;height:86vh}.pf-lightbox-close{top:8px;right:8px;width:38px;height:38px}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
       `}</style>
     </main>
   );
