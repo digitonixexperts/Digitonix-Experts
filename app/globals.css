@@ -2117,3 +2117,34 @@ main p{overflow-wrap:break-word}
   .dx-chat-message{font-size:11px}
   .dx-chat-quick button{font-size:9px;padding:6px 8px}
 }
+
+
+/* Compact mobile chatbot: keep it fully below the sticky header */
+@media (max-width: 760px) {
+  .dx-chat-panel {
+    top: calc(var(--dx-chat-top, 110px) + 6px) !important;
+    bottom: 84px !important;
+    height: min(460px, calc(100dvh - var(--dx-chat-top, 110px) - 100px)) !important;
+    max-height: min(460px, calc(100dvh - var(--dx-chat-top, 110px) - 100px)) !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  .dx-chat-header { padding: 9px 12px !important; }
+  .dx-chat-messages { flex: 1 1 auto !important; min-height: 0 !important; padding: 10px !important; }
+  .dx-chat-quick { flex: 0 0 auto !important; max-height: 76px !important; overflow-y: auto !important; padding: 0 10px 7px !important; }
+  .dx-chat-form { padding: 8px !important; }
+  .dx-chat-form input { height: 38px !important; }
+  .dx-chat-form button { width: 38px !important; height: 38px !important; }
+  .dx-chat-note { padding: 0 8px 7px !important; }
+}
+@media (max-width: 420px) {
+  .dx-chat-panel {
+    top: calc(var(--dx-chat-top, 110px) + 6px) !important;
+    bottom: 80px !important;
+    width: calc(100vw - 16px) !important;
+    height: min(430px, calc(100dvh - var(--dx-chat-top, 110px) - 96px)) !important;
+    max-height: min(430px, calc(100dvh - var(--dx-chat-top, 110px) - 96px)) !important;
+  }
+}
