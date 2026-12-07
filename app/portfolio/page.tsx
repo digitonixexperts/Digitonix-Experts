@@ -45,7 +45,6 @@ export default function Page() {
           <h1>Ideas into impact.<br /><span>Work that moves brands.</span></h1>
           <p>A look at the creative thinking, digital experiences and growth-focused work we bring together for ambitious businesses.</p>
           <div className="pf-hero-links"><a href="#websites">Explore our work <b>↓</b></a><span>DESIGN · DEVELOPMENT · DIGITAL GROWTH</span></div>
-          <div className="pf-hero-stamp"><img src="/digitonix-logo.svg" alt="Digitonix Experts" /></div>
         </div>
       </section>
 
@@ -112,8 +111,6 @@ export default function Page() {
         .pf-hero-links a{background:#087fe0;color:#fff;text-decoration:none;padding:13px 19px;border-radius:4px;font-size:12px;font-weight:750}
         .pf-hero-links a b{margin-left:18px}
         .pf-hero-links>span{font-size:9px;letter-spacing:1.5px;color:#b7cce1}
-        .pf-hero-stamp{position:absolute;right:0;bottom:0;width:150px;height:75px;background:#fff;border-radius:7px 7px 0 0;display:grid;place-items:center;padding:12px}
-        .pf-hero-stamp img{width:100%;max-height:52px;object-fit:contain}
         .pf-section{padding:88px 0;scroll-margin-top:85px}
         .pf-section-tint{background:#f4f8fd}
         .pf-heading{display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:34px}
@@ -150,7 +147,7 @@ export default function Page() {
         .pf-cta a{background:#087fe0;color:#fff;text-decoration:none;padding:16px 20px;border-radius:4px;font-size:12px;font-weight:750;white-space:nowrap}
         .pf-cta a b{margin-left:20px}
         @media(max-width:850px){.pf-heading{display:block}.pf-heading>p{margin:18px 0 0 45px;max-width:600px}.pf-web-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-marketing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-web-card:last-child{grid-column:span 2}.pf-art{height:210px}}
-        @media(max-width:600px){.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-stamp{position:relative;right:auto;bottom:auto;margin-top:30px;width:135px;height:65px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
+        @media(max-width:600px){.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
       `}</style>
     </main>
   );
