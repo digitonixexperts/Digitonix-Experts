@@ -37,6 +37,5 @@ export default function SeoAgencyBlogPage() {
     <div className="dx-blog-callout"><span>READY TO GROW YOUR SEARCH VISIBILITY?</span><h3>Build a practical SEO strategy around your business goals.</h3><Link className="button button-blue" href="/contact">Talk to our team ↗</Link></div>
    </div></div>
   </div></article>
-  <footer className="site-footer"><div className="container footer-main"><div><p className="footer-tagline">Digital solutions that move<br/>your business forward.</p></div><div className="footer-links"><span>EXPLORE</span><Link href="/">Home</Link><Link href="/services">Services</Link><Link href="/contact">Contact Us</Link><Link href="/blog">All Blogs</Link></div><div className="footer-contact"><span>HAVE A PROJECT?</span><Link href="/contact">Let’s talk ↗</Link><small>Serving ambitious businesses across the United States.</small></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Digitonix Experts. All rights reserved.</span><Link href="/privacy-policy">PRIVACY POLICY</Link></div></footer>
- </main>;
+</main>;
 }
