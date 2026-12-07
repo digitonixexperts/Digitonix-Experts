@@ -149,10 +149,10 @@ export default function Page() {
         .pf-work-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px #102b5014}
         .pf-card-meta{height:42px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eef5;color:#7b8da3;font-size:8px;font-weight:800;letter-spacing:1.3px}
         .pf-card-meta b{color:var(--blue);font-size:10px}
-        .pf-art{height:220px;background:#eaf3fc;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:10px}
-        .pf-art img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .35s ease}
+        .pf-art{height:220px;background:#eaf3fc;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:10px;position:relative}
+        .pf-art img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .35s ease}\n        .pf-web-card .pf-art{display:block;padding:0;align-items:initial}\n        .pf-web-card .pf-art img{width:100%;height:auto;min-height:100%;object-fit:initial;object-position:top;transform:translateY(0);transition:transform 7s linear}\n        .pf-web-card:hover .pf-art img{transform:translateY(calc(-100% + 220px))}\n        .pf-web-card .pf-art:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #102b5008}
         .pf-preview-trigger{position:relative;width:100%;border:0;cursor:zoom-in;text-align:inherit}
-        .pf-preview-trigger:hover img{transform:scale(1.055);filter:saturate(1.08)}
+        .pf-preview-trigger:hover img{filter:saturate(1.08)}\n        .pf-logo-card .pf-preview-trigger:hover img{transform:scale(1.055)}\n        .pf-web-card:hover .pf-art img{transform:translateY(calc(-100% + 220px));}
         .pf-view-label{position:absolute;right:13px;bottom:13px;display:flex;align-items:center;gap:15px;padding:10px 13px;background:#071d38ed;color:#fff;font-size:9px;font-weight:800;letter-spacing:.4px;opacity:0;transform:translateY(7px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
         .pf-view-label b{font-size:14px;color:#73bdff}
         .pf-work-card:hover .pf-view-label,.pf-preview-trigger:focus-visible .pf-view-label,.pf-report-trigger:focus-visible .pf-view-label{opacity:1;transform:translateY(0)}
