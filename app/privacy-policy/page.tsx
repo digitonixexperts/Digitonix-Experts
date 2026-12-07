@@ -38,6 +38,5 @@ export default function PrivacyPolicyPage() {
       <div className="privacy-disclaimer"><strong>Setup note:</strong> Before launching a live lead form, connect an email or CRM service and revise this policy to reflect the actual data collected, recipients, retention periods, and applicable privacy rights.</div>
       <Link className="button button-blue" href="/contact">Go to Contact Us <span aria-hidden="true">↗</span></Link>
     </div></section>
-    <footer className="site-footer"><div className="container footer-bottom"><span>© {new Date().getFullYear()} Digitonix Experts. All rights reserved.</span><Link href="/contact">Contact Us</Link><Link href="/">Back to home ↑</Link></div></footer>
-  </main>;
+</main>;
 }
