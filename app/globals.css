@@ -2148,3 +2148,40 @@ main p{overflow-wrap:break-word}
     max-height: min(430px, calc(100dvh - var(--dx-chat-top, 110px) - 96px)) !important;
   }
 }
+
+
+/* Open the chat panel to the LEFT of its floating launcher */
+.dx-chatbot { z-index: 2200; }
+.dx-chat-panel {
+  position: fixed !important;
+  right: 104px !important;
+  bottom: 24px !important;
+  top: auto !important;
+  left: auto !important;
+  width: min(430px, calc(100vw - 128px)) !important;
+  height: min(520px, calc(100dvh - 48px)) !important;
+  max-height: calc(100dvh - 48px) !important;
+  min-height: 0 !important;
+  transform-origin: bottom right;
+}
+@media (max-width: 760px) {
+  .dx-chat-panel {
+    position: fixed !important;
+    right: 82px !important;
+    bottom: 12px !important;
+    top: auto !important;
+    left: auto !important;
+    width: min(430px, calc(100vw - 104px)) !important;
+    height: min(460px, calc(100dvh - 24px)) !important;
+    max-height: calc(100dvh - 24px) !important;
+  }
+}
+@media (max-width: 420px) {
+  .dx-chat-panel {
+    right: 78px !important;
+    bottom: 10px !important;
+    width: calc(100vw - 92px) !important;
+    height: min(430px, calc(100dvh - 20px)) !important;
+    max-height: calc(100dvh - 20px) !important;
+  }
+}
