@@ -2075,30 +2075,30 @@ main p{overflow-wrap:break-word}
 @media(max-width:600px) { .dx-blog-listing { padding:52px 0 70px; } .dx-blog-listing-head { display:block; margin:18px 0 24px; } .dx-blog-listing-count { display:block; margin-top:14px; } .dx-blog-card-grid { grid-template-columns:1fr; gap:16px; } .dx-blog-card-content h2 { font-size:19px; } }
 
 
-/* Mobile DX chatbot: keep the conversation clear of the sticky navigation */
-.dx-chatbot{z-index:6001}
-.dx-chat-panel{z-index:6002}
+/* Mobile DX chatbot: keep the panel fully below the sticky header, including while scrolling */
+.dx-chatbot{z-index:19}
+.dx-chat-panel{z-index:19}
 .dx-chat-messages{min-height:0}
 @media(max-width:760px){
-  .dx-chatbot{right:12px;bottom:12px;z-index:6001}
+  .dx-chatbot{right:12px;bottom:12px;z-index:19}
   .dx-chat-panel{
     position:fixed!important;
-    top:max(124px,calc(env(safe-area-inset-top) + 124px))!important;
+    top:calc(env(safe-area-inset-top) + 122px)!important;
     right:12px!important;
-    bottom:82px!important;
+    bottom:76px!important;
     left:auto!important;
     width:min(430px,calc(100vw - 24px))!important;
     height:auto!important;
-    max-height:calc(100dvh - 206px)!important;
-    min-height:340px;
-    z-index:6002!important;
+    max-height:calc(100dvh - env(safe-area-inset-top) - 198px)!important;
+    min-height:0!important;
+    z-index:19!important;
     border-radius:16px;
   }
   .dx-chat-header{padding:12px 14px;flex:0 0 auto}
   .dx-chat-avatar{width:34px;height:34px}
   .dx-chat-avatar .dx-robot-mark{width:38px;height:38px}
-  .dx-chat-messages{min-height:0;overflow-y:auto;padding:12px}
-  .dx-chat-quick{flex:0 0 auto;max-height:112px;overflow-y:auto;padding:0 12px 9px}
+  .dx-chat-messages{min-height:0;overflow-y:auto;padding:12px;flex:1 1 auto}
+  .dx-chat-quick{flex:0 1 auto;max-height:96px;overflow-y:auto;padding:0 12px 9px}
   .dx-chat-form{flex:0 0 auto;padding:9px}
   .dx-chat-form input{height:40px}
   .dx-chat-form button{width:40px;height:40px}
@@ -2106,12 +2106,12 @@ main p{overflow-wrap:break-word}
 }
 @media(max-width:420px){
   .dx-chat-panel{
-    top:max(108px,calc(env(safe-area-inset-top) + 108px))!important;
+    top:calc(env(safe-area-inset-top) + 122px)!important;
     right:8px!important;
-    bottom:76px!important;
+    bottom:72px!important;
     width:calc(100vw - 16px)!important;
-    max-height:calc(100dvh - 184px)!important;
-    min-height:300px;
+    max-height:calc(100dvh - env(safe-area-inset-top) - 194px)!important;
+    min-height:0!important;
   }
   .dx-chatbot{right:10px;bottom:10px}
   .dx-chat-message{font-size:11px}
