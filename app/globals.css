@@ -2421,3 +2421,32 @@ main p{overflow-wrap:break-word}
   100%{transform:translate3d(-1%,3%,0) rotate(-4deg) scale(1.02)}
 }
 @media(prefers-reduced-motion:reduce){.about-purpose-card:before{animation:none}}
+
+
+/* Stronger, clearly visible animated gradient on About Mission / Vision */
+.about-purpose-dark{
+  background:linear-gradient(115deg,#0b2344 0%,#14518a 28%,#0879c8 52%,#123d70 76%,#0b2344 100%)!important;
+  background-size:260% 260%!important;
+  animation:aboutPurposeCardFlow 9s ease-in-out infinite!important;
+}
+.about-purpose-light{
+  background:linear-gradient(115deg,#ffffff 0%,#e7f3ff 27%,#cfe6ff 50%,#f7fbff 74%,#ffffff 100%)!important;
+  background-size:260% 260%!important;
+  animation:aboutPurposeCardFlow 10s ease-in-out infinite reverse!important;
+}
+.about-purpose-card:before{opacity:.72!important;filter:blur(18px)!important}
+.about-purpose-dark:before{
+  background:radial-gradient(ellipse at 24% 40%,rgba(91,190,255,.5),transparent 38%),radial-gradient(ellipse at 78% 65%,rgba(0,112,220,.42),transparent 42%)!important;
+}
+.about-purpose-light:before{
+  background:radial-gradient(ellipse at 22% 38%,rgba(73,160,245,.34),transparent 38%),radial-gradient(ellipse at 78% 65%,rgba(113,177,242,.27),transparent 42%)!important;
+}
+@keyframes aboutPurposeCardFlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+  .about-purpose-dark,.about-purpose-light{animation:none!important}
+  .about-purpose-card:before{animation:none!important}
+}
