@@ -82,7 +82,7 @@ export default function PackagesPage() {
       <h1>Service packages<br /><span>built for your next move.</span></h1>
       <p>Straightforward packages from Digitonix Experts, with clear deliverables and room to scale as your business grows.</p>
       <div className="pricing-meta"><span><b>{categories.length}</b> service categories</span><i /> <span>USD packages</span><i /> <span>Clear package details</span></div></div>
-      <div className="pricing-hero-photo"><img src="/images/packages-approved.jpg" alt="Business team discussing a project and reviewing plans around a laptop" /></div>
+      <div className="pricing-hero-photo"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=90" alt="Professional business team collaborating around a laptop in a bright modern office" fetchPriority="high" /></div>
     </div></section>
     <section className="pricing-catalog"><div className="container">
       <div className="pricing-section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> EXPLORE ALL PACKAGES</div><h2>Find the right <span>package for you.</span></h2></div><p>Choose a service to compare three carefully scoped options. Select the package that best matches your goals and we’ll confirm the project details with you.</p></div>
