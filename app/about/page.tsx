@@ -36,8 +36,8 @@ export default function AboutPage() {
             <div className="about-why-orbit about-why-orbit-one"/>
             <div className="about-why-orbit about-why-orbit-two"/>
             <div className="about-why-core">
-              <span className="about-why-core-mark">DX</span>
-              <small>DIGITAL<br/>GROWTH</small>
+              <img className="about-why-core-logo" src="/icon.svg" alt="Digitonix Experts brand mark"/>
+            
             </div>
             <div className="about-float-panel about-float-panel-chart">
               <span>PERFORMANCE OVERVIEW</span>
@@ -49,6 +49,10 @@ export default function AboutPage() {
               <span className="about-float-icon">↗</span>
               <div><strong>Built around you</strong><small>Purposeful digital solutions</small></div>
             </div>
+            <div className="about-why-bubble about-why-bubble-one"/>
+            <div className="about-why-bubble about-why-bubble-two"/>
+            <div className="about-why-bubble about-why-bubble-three"/>
+            <div className="about-why-bubble about-why-bubble-four"/>
             <div className="about-float-dot about-float-dot-one"/>
             <div className="about-float-dot about-float-dot-two"/>
           </div>
