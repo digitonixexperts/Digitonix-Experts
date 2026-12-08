@@ -2232,33 +2232,125 @@ main p{overflow-wrap:break-word}
 @media(max-width:600px){.pricing-popular-ribbon{top:15px;right:-43px;width:144px;font-size:9px}}
 
 
-/* About section: stronger Get to know us CTA with a gentle idle float */
+/* Premium Digitonix Experts "Get to know us" CTA */
 .about-copy .button-outline {
+  position: relative;
+  isolation: isolate;
+  width: 230px;
+  min-height: 60px;
+  padding: 7px 7px 7px 26px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: #0b2342;
-  border: 1px solid #0b2342;
-  color: #fff;
-  font-weight: 800;
-  box-shadow: 0 10px 24px rgba(7, 27, 60, 0.2);
-  animation: getToKnowFloat 2.6s ease-in-out infinite;
-  will-change: transform;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: visible;
+  border: 1px solid #071D49;
+  border-radius: 50px;
+  background: #071D49;
+  color: #FFFFFF;
+  font-family: Inter, Poppins, var(--font), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  box-shadow: 0 9px 22px rgba(8, 102, 198, .20);
+  transition: transform 300ms ease, background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.about-copy .button-outline::before,
+.about-copy .button-outline::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #267FD5;
+  opacity: .2;
+  animation: getToKnowBubble 5.8s ease-in-out infinite;
+}
+.about-copy .button-outline::before {
+  width: 12px;
+  height: 12px;
+  left: 12px;
+  top: -8px;
+  box-shadow: 34px 44px 0 4px rgba(220, 235, 250, .16);
+}
+.about-copy .button-outline::after {
+  width: 30px;
+  height: 30px;
+  right: 22px;
+  bottom: -14px;
+  background: #DCEBFA;
+  opacity: .17;
+  animation-delay: -2.2s;
+}
+.about-copy .button-outline > span {
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0866C6;
+  color: #FFFFFF;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+  transition: transform 300ms ease, background 300ms ease, box-shadow 300ms ease;
+  animation: getToKnowArrowFloat 3.2s ease-in-out infinite;
+}
+.about-copy .button-outline > span::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(220, 235, 250, .65);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(.82);
+  transition: opacity 300ms ease, transform 300ms ease;
 }
 .about-copy .button-outline:hover {
-  background: #123d73;
-  border-color: #123d73;
-  color: #fff;
-  animation-play-state: paused;
+  background: linear-gradient(110deg, #071D49 0%, #0866C6 100%);
+  border-color: rgba(38, 127, 213, .9);
+  color: #FFFFFF;
   transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(8, 11, 16, 0.22);
+  box-shadow: 0 12px 30px rgba(8, 102, 198, .27), 0 0 0 3px rgba(38, 127, 213, .10);
 }
-.about-copy .button-outline span { color: #fff; }
-@keyframes getToKnowFloat {
+.about-copy .button-outline:hover > span {
+  transform: translate(5px, -5px) scale(1.08);
+  background: #267FD5;
+  box-shadow: 0 0 18px rgba(38, 127, 213, .38);
+}
+.about-copy .button-outline:hover > span::after {
+  opacity: .8;
+  transform: scale(1);
+}
+.about-copy .button-outline:active { transform: translateY(-1px) scale(.98); }
+.about-copy .button-outline:focus-visible {
+  outline: 3px solid #267FD5;
+  outline-offset: 4px;
+}
+@keyframes getToKnowArrowFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes getToKnowBubble {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@media (max-width: 900px) {
+  .about-copy .button-outline { min-height: 56px; width: auto; }
+  .about-copy .button-outline > span { flex-basis: 42px; width: 42px; height: 42px; }
+}
+@media (max-width: 680px) {
+  .about-copy .button-outline { min-width: 210px; min-height: 54px; padding-left: 22px; }
+  .about-copy .button-outline > span { flex-basis: 40px; width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-copy .button-outline { animation: none; }
+  .about-copy .button-outline,
+  .about-copy .button-outline::before,
+  .about-copy .button-outline::after,
+  .about-copy .button-outline > span { animation: none; transition: none; }
 }
