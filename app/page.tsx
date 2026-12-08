@@ -141,7 +141,6 @@ export default function Home() {
               <article className="review-card review-slide review-slide-copy"><div className="review-card-top"><img className="review-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80" alt="Illustrative profile portrait" loading="lazy" aria-hidden="true" /><div><strong>Startup website</strong><small>Illustrative client profile</small></div></div><div className="review-stars" aria-label="Illustrative five star rating">★★★★★</div><p>“As an early-stage business, we needed someone to help separate the must-haves from the nice-to-haves. The team broke the project into manageable steps, answered our questions, and kept the scope focused.”</p><div className="review-card-foot"><span>SAMPLE REVIEW</span><span>5.0 ★</span></div></article>
             </div>
           </div>
-          <p className="reviews-disclaimer">ILLUSTRATIVE SAMPLE REVIEWS — fictional draft copy and portrait imagery for layout preview only. Replace with genuine, permission-approved customer feedback before publication as testimonials.</p>
         </div>
       </section>
 
