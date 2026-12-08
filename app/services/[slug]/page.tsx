@@ -173,7 +173,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         </div>
         <div className="pricing-cards">
           {packageCategory.plans.map((plan) => <article className={"pricing-card" + (plan.featured ? " pricing-featured" : "")} key={plan.name}>
-            <div className="pricing-card-top"><span className="pricing-plan-name">{plan.name}</span>{plan.featured && <span className="pricing-popular">POPULAR CHOICE</span>}</div>
+            <div className="pricing-card-top"><span className="pricing-plan-name">{plan.name}</span></div>{plan.featured && <span className="pricing-popular-ribbon" aria-label="Popular choice">POPULAR</span>}
             <div className="pricing-price">{plan.price}<small>{plan.cadence || (plan.price === "Custom" ? "scope based" : "one-time")}</small></div>
             <div className="pricing-rule" />
             <div className="pricing-card-scroll"><ul>{plan.features.map((feature) => <li key={feature}><span>✓</span>{feature}</li>)}</ul></div>
