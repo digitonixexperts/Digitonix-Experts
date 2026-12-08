@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SiteFooter from "./components/SiteFooter";
 import MagneticGlowCursor from "./components/MagneticGlowCursor";
+import SitePreloader from "./components/SitePreloader";
 
 export const metadata: Metadata = {
   title: "Digitonix Experts | Digital Solutions That Move Business Forward",
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<SiteFooter /><MagneticGlowCursor /></body>
+      <body>{children}<SiteFooter /><MagneticGlowCursor /><SitePreloader /></body>
     </html>
   );
 }
