@@ -39,6 +39,10 @@ export default function Page() {
     <main className="pf-page">
       <SiteHeader />
       <section className="pf-hero">
+        <video className="pf-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <source src="https://cdn.pixabay.com/video/2025/04/23/273921_large.mp4" type="video/mp4" />
+        </video>
+        <div className="pf-hero-video-overlay" />
         <div className="pf-hero-glow" />
         <div className="pf-wrap pf-hero-inner">
           <div className="pf-kicker"><i /> THE DIGITONIX EXPERTS PORTFOLIO</div>
@@ -97,9 +101,11 @@ export default function Page() {
       <style jsx>{`
         .pf-page{--navy:#102b50;--blue:#087fe0;--pale:#f2f7fc;--ink:#172b43;color:var(--ink);background:#fff}
         .pf-wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
-        .pf-hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#071d38 0%,#0b315c 58%,#0c4b82 100%);color:#fff;padding:92px 0 76px}
-        .pf-hero:after{content:"";position:absolute;width:560px;height:560px;border:1px solid #ffffff18;border-radius:50%;right:-110px;top:-190px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06}
-        .pf-hero-glow{position:absolute;width:340px;height:340px;background:#087fe0;filter:blur(140px);opacity:.35;right:20%;bottom:-220px}
+        .pf-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#071d38 0%,#0b315c 58%,#0c4b82 100%);color:#fff;padding:112px 0 96px;min-height:430px;display:flex;align-items:center}
+        .pf-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
+        .pf-hero-video-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(5,22,43,.94) 0%,rgba(7,35,67,.82) 52%,rgba(5,48,87,.67) 100%)}
+        .pf-hero:after{content:"";position:absolute;width:560px;height:560px;border:1px solid #ffffff18;border-radius:50%;right:-110px;top:-190px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06;pointer-events:none}
+        .pf-hero-glow{position:absolute;width:340px;height:340px;background:#087fe0;filter:blur(140px);opacity:.35;right:20%;bottom:-220px;pointer-events:none}
         .pf-hero-inner{position:relative;z-index:1}
         .pf-kicker,.pf-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800}
         .pf-kicker{color:#b9dcff;display:flex;align-items:center;gap:10px}
