@@ -97,7 +97,7 @@ export default function PackagesPage() {
         {selectedSubcategory && <div className="pricing-selected-heading ebook-subheading"><div><span className="pricing-kicker">EBOOK SPECIALIST SERVICE</span><h3>{displayedName}</h3><p>{displayedNote}</p></div></div>}
         <div className="pricing-cards">
           {displayedPlans.map((plan, planIndex) => <article className={"pricing-card" + (plan.featured ? " pricing-featured" : "")} key={plan.name}>
-            <div className="pricing-card-top"><span className="pricing-plan-name">{plan.name}</span>{plan.featured && <span className="pricing-popular">POPULAR CHOICE</span>}</div>
+            <div className="pricing-card-top"><span className="pricing-plan-name">{plan.name}</span></div>{plan.featured && <span className="pricing-popular-ribbon" aria-label="Popular choice">POPULAR</span>}
             <div className="pricing-price">{plan.price}<small>{plan.cadence || (plan.price === "Custom" ? "scope based" : "one-time")}</small></div>
             <div className="pricing-rule" />
             <div className="pricing-card-scroll">
