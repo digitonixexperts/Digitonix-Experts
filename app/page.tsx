@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SiteHeader from "./components/SiteHeader";
 import DXChatbot from "./components/DXChatbot";
 
@@ -32,6 +32,37 @@ const faqs = [
   ["Will my branding stay consistent across digital platforms?", "We design with consistency in mind, so your brand can carry through your website, social media, marketing materials, and other customer touchpoints."],
   ["How long does a branding project take?", "Timelines depend on the size and complexity of the project, the deliverables, and feedback rounds. Once we understand your goals, we can outline a realistic schedule."]
 ];
+
+function RollingStat({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const [count, setCount] = useState(0);
+  const [started, setStarted] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || started) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setStarted(true);
+      observer.disconnect();
+      const duration = 1900;
+      const start = performance.now();
+      let frame = 0;
+      const roll = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.round(value * eased));
+        if (progress < 1) frame = requestAnimationFrame(roll);
+      };
+      frame = requestAnimationFrame(roll);
+      return () => cancelAnimationFrame(frame);
+    }, { threshold: 0.35 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [value, started]);
+
+  return <span className="stats-number" ref={ref} aria-label={value + suffix}>{count.toLocaleString()}{suffix}</span>;
+}
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
@@ -87,6 +118,22 @@ export default function Home() {
           <div className="section-heading split-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> WHAT WE DO</div><h2>Everything you need<br />to <span>stand out online.</span></h2></div><p>From the first spark of an idea to the next stage of growth, we bring the right mix of creative and technical expertise to your corner.</p></div>
           <div className="services-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number}</span><span className="service-arrow"><Arrow diagonal /></span></div><div className="service-tag">{service.tag}</div><div className="service-image-wrap"><img className="service-image" src={service.image} alt={service.title + " service"} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} /></div><h3>{service.title}</h3><p>{service.text}</p><a href={"/services/" + service.slug} className="service-link">Explore service <Arrow /></a></article>)}</div>
           <div className="services-bottom"><span>NOT SURE WHERE TO START?</span><a href="#contact">Tell us what you’re working on <Arrow diagonal /></a></div>
+        </div>
+      </section>
+
+      <section className="home-stats-section" aria-label="Digitonix Experts at a glance">
+        <div className="container">
+          <div className="home-stats-heading">
+            <span className="home-stats-kicker">THE DIFFERENCE, IN THE DETAILS</span>
+            <h2>Big-picture thinking.<br /><span>Meaningful digital progress.</span></h2>
+            <p>One connected team bringing the right expertise together to help your business move forward.</p>
+          </div>
+          <div className="home-stats-grid">
+            <article className="home-stat-card"><span className="home-stat-icon">✳</span><RollingStat value={12} suffix="+" /><h3>Digital services</h3><p>Creative, technical, and growth expertise in one place.</p></article>
+            <article className="home-stat-card"><span className="home-stat-icon">◎</span><RollingStat value={3} /><h3>Core disciplines</h3><p>Strategy, creativity, and technology working together.</p></article>
+            <article className="home-stat-card"><span className="home-stat-icon">↗</span><RollingStat value={100} suffix="%" /><h3>Tailored approach</h3><p>Solutions shaped around your goals, audience, and business.</p></article>
+            <article className="home-stat-card"><span className="home-stat-icon">★</span><RollingStat value={5} suffix="★" /><h3>Client-first mindset</h3><p>Clear communication and thoughtful support at every step.</p></article>
+          </div>
         </div>
       </section>
 
