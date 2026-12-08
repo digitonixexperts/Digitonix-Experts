@@ -26,10 +26,10 @@ export default function MagneticGlowCursor() {
       targetX = event.clientX; targetY = event.clientY;
       if (!visible) { visible = true; root.classList.add("dx-cursor-active"); }
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(
-        "a, button, [role='button'], .service-card, .portfolio-card, .portfolio-item, .portfolio-image, .project-card, [data-cursor='view']"
+        "a, button, [role='button'], .service-card, .portfolio-card, .portfolio-item, .portfolio-image, .project-card, .pf-work-card, .pf-art, .pf-marketing-preview, [data-cursor='view']"
       ) ?? null;
-      const isView = !!target?.matches(".portfolio-card, .portfolio-item, .portfolio-image, .project-card, [data-cursor='view']");
-      const isMagnetic = !!target?.matches("a, button, [role='button'], .service-card, .portfolio-card, .portfolio-item, .project-card");
+      const isView = !!target?.matches(".portfolio-card, .portfolio-item, .portfolio-image, .project-card, .pf-work-card, .pf-art, .pf-marketing-preview, [data-cursor='view']");
+      const isMagnetic = !!target?.matches("a, button, [role='button'], .service-card, .portfolio-card, .portfolio-item, .project-card, .pf-work-card");
       setHover(isView ? "view" : target ? (target.matches("a, nav a") ? "link" : "interactive") : "");
       if (activeMagnet !== target) {
         if (activeMagnet) {
@@ -43,7 +43,7 @@ export default function MagneticGlowCursor() {
         const rect = activeMagnet.getBoundingClientRect();
         const dx = event.clientX - (rect.left + rect.width / 2);
         const dy = event.clientY - (rect.top + rect.height / 2);
-        const strength = activeMagnet.matches(".service-card, .portfolio-card, .portfolio-item, .project-card") ? 0.045 : 0.075;
+        const strength = activeMagnet.matches(".service-card, .portfolio-card, .portfolio-item, .project-card, .pf-work-card") ? 0.045 : 0.075;
         activeMagnet.style.setProperty("--dx-magnet-x", `${Math.max(-5, Math.min(5, dx * strength))}px`);
         activeMagnet.style.setProperty("--dx-magnet-y", `${Math.max(-5, Math.min(5, dy * strength))}px`);
         activeMagnet.classList.add("dx-magnetic-active");
