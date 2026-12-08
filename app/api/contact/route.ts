@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const service = String(body.service || "Not specified").trim();
     const message = String(body.message || "").trim();
 
-    if (!name || !email || !message || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Please provide your name, a valid email, and project details." }, { status: 400 });
     }
 
@@ -34,8 +34,8 @@ export async function POST(request: Request) {
       to: CONTACT_TO,
       replyTo: { name, address: email },
       subject: `New website inquiry: ${service}`,
-      text: `Name: ${name}\\nEmail: ${email}\\nService: ${service}\\n\\nProject details:\\n${message}`,
-      html: `<h2>New website inquiry</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Service:</strong> ${escapeHtml(service)}</p><p><strong>Project details:</strong></p><p>${escapeHtml(message).replace(/\\n/g, "<br>")}</p>`,
+      text: `Name: ${name}\nEmail: ${email}\nService: ${service}\n\nProject details:\n${message}`,
+      html: `<h2>New website inquiry</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Service:</strong> ${escapeHtml(service)}</p><p><strong>Project details:</strong></p><p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`,
     });
 
     return NextResponse.json({ ok: true });
