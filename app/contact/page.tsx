@@ -50,7 +50,7 @@ export default function ContactPage() {
         <div className="form-heading"><span>PROJECT INQUIRY</span><span>LET’S TALK ↗</span></div>
         {status === "success" ? <div className="form-success"><span>✓</span><h3>Thank you for reaching out!</h3><p>Your inquiry has been sent successfully. Our team will be in touch soon.</p><button type="button" className="button button-blue" onClick={() => setStatus("idle")}>Send another inquiry</button></div> : <>
           <label>Your name<input required name="name" placeholder="Jane Smith" /></label>
-          <label>Work email<input required type="email" name="email" placeholder="jane@company.com" /></label>
+          <label>Email address<input required type="email" name="email" placeholder="you@example.com" /></label>
           <label>What do you need help with?<select name="service" defaultValue=""><option value="" disabled>Select a service</option>{["Website Development","WordPress Development","Shopify Development","SEO","Digital Marketing","Graphic Design","Branding","App Development","Not sure yet"].map((x) => <option key={x}>{x}</option>)}</select></label>
           <label>Tell us about your project<textarea required name="message" rows={5} placeholder="A few details about your goals, timeline, or ideas..." /></label>
           {status === "error" && <p role="alert" className="form-privacy">{error}</p>}
