@@ -77,11 +77,12 @@ export default function PackagesPage() {
   return <main className="pricing-page">
     <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
     <SiteHeader />
-    <section className="pricing-hero"><div className="container">
-      <div className="eyebrow"><span className="eyebrow-line" /> STRAIGHTFORWARD OPTIONS. THOUGHTFUL WORK.</div>
+    <section className="pricing-hero"><div className="container pricing-hero-layout">
+      <div className="pricing-hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> STRAIGHTFORWARD OPTIONS. THOUGHTFUL WORK.</div>
       <h1>Service packages<br /><span>built for your next move.</span></h1>
       <p>Straightforward packages from Digitonix Experts, with clear deliverables and room to scale as your business grows.</p>
-      <div className="pricing-meta"><span><b>{categories.length}</b> service categories</span><i /> <span>USD packages</span><i /> <span>Clear package details</span></div>
+      <div className="pricing-meta"><span><b>{categories.length}</b> service categories</span><i /> <span>USD packages</span><i /> <span>Clear package details</span></div></div>
+      <div className="pricing-hero-photo"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85" alt="Business team discussing a project and reviewing plans around a laptop" /></div>
     </div></section>
     <section className="pricing-catalog"><div className="container">
       <div className="pricing-section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> EXPLORE ALL PACKAGES</div><h2>Find the right <span>package for you.</span></h2></div><p>Choose a service to compare three carefully scoped options. Select the package that best matches your goals and we’ll confirm the project details with you.</p></div>
