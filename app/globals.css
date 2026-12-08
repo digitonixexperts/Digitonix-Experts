@@ -2464,3 +2464,24 @@ main p{overflow-wrap:break-word}
 @keyframes aboutBubbleDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(5px,-13px,0) scale(1.08)}}
 @media(max-width:600px){.about-why-core{width:145px;height:145px}.about-why-core-logo{width:94px;height:94px}.about-why-bubble-one{left:35px;top:68px}.about-why-bubble-two{right:34px;bottom:76px}.about-why-bubble-three{left:75px;bottom:42px}.about-why-bubble-four{right:55px;top:70px}}
 @media(prefers-reduced-motion:reduce){.about-why-bubble{animation:none!important}}
+
+
+/* About page: livelier growth chart, full revolving orbits, wider green insight card */
+.about-why-orbit-one{animation:aboutOrbitSpinOne 13s linear infinite!important}
+.about-why-orbit-two{animation:aboutOrbitSpinTwo 17s linear infinite!important}
+@keyframes aboutOrbitSpinOne{from{transform:rotate(-27deg)}to{transform:rotate(333deg)}}
+@keyframes aboutOrbitSpinTwo{from{transform:rotate(38deg)}to{transform:rotate(-322deg)}}
+.about-float-bars i{transform-origin:bottom center;animation:aboutGrowthBars 2.7s ease-in-out infinite alternate}
+.about-float-bars i:nth-child(1){animation-delay:-.2s}
+.about-float-bars i:nth-child(2){animation-delay:-.65s}
+.about-float-bars i:nth-child(3){animation-delay:-1.05s}
+.about-float-bars i:nth-child(4){animation-delay:-1.45s}
+.about-float-bars i:nth-child(5){animation-delay:-1.85s}
+.about-float-bars i:nth-child(6){animation-delay:-2.25s}
+@keyframes aboutGrowthBars{0%{transform:scaleY(.48);filter:brightness(.88)}100%{transform:scaleY(1);filter:brightness(1.3)}}
+.about-float-panel-insight{width:270px;min-height:78px;padding:15px 19px;gap:14px;border-color:rgba(93,231,171,.62);background:linear-gradient(125deg,rgba(7,75,76,.97),rgba(7,49,66,.97) 58%,rgba(12,93,69,.96));box-shadow:0 18px 48px rgba(0,0,0,.3),0 0 25px rgba(48,220,145,.18),inset 0 1px 0 rgba(190,255,225,.2)}
+.about-float-panel-insight .about-float-icon{width:40px;height:40px;flex:0 0 40px;background:linear-gradient(145deg,#48e39c,#078d68);box-shadow:0 5px 18px rgba(26,211,132,.35);color:#042f2a}
+.about-float-panel-insight strong{font-size:13px;color:#eafff3}
+.about-float-panel-insight small{font-size:9px;color:#a8f0cd}
+@media(max-width:600px){.about-float-panel-insight{width:245px;min-height:72px;padding:12px 14px}.about-float-panel-insight strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.about-why-orbit-one,.about-why-orbit-two,.about-float-bars i{animation:none!important}}
