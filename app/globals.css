@@ -2543,7 +2543,7 @@ main p{overflow-wrap:break-word}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   html.dx-cursor-active,html.dx-cursor-active body{cursor:none}
   html.dx-cursor-active a,html.dx-cursor-active button,html.dx-cursor-active [role="button"],html.dx-cursor-active .service-card,html.dx-cursor-active .portfolio-card,html.dx-cursor-active .portfolio-item,html.dx-cursor-active .portfolio-image,html.dx-cursor-active .project-card{cursor:none}
-  html.dx-cursor-active input,html.dx-cursor-active textarea,html.dx-cursor-active select,html.dx-cursor-active [contenteditable="true"],html.dx-cursor-active [data-native-cursor]{cursor:auto}
+  html.dx-cursor-active input,html.dx-cursor-active textarea,html.dx-cursor-active select,html.dx-cursor-active [contenteditable="true"],html.dx-cursor-active [data-native-cursor]{cursor:auto}\n  html.dx-cursor-active p,html.dx-cursor-active h1,html.dx-cursor-active h2,html.dx-cursor-active h3,html.dx-cursor-active h4,html.dx-cursor-active blockquote,html.dx-cursor-active li,html.dx-cursor-active label{cursor:text}\n  html.dx-cursor-active ::selection{background:rgba(8,102,198,.2);color:inherit}
   html.dx-cursor-active .dx-custom-cursor{display:block}
 }
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.dx-custom-cursor{display:none!important}.dx-magnetic-active{translate:none!important}}
