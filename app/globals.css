@@ -2450,3 +2450,17 @@ main p{overflow-wrap:break-word}
   .about-purpose-dark,.about-purpose-light{animation:none!important}
   .about-purpose-card:before{animation:none!important}
 }
+
+
+/* About visual: official favicon mark with colorful floating glass bubbles */
+.about-why-core{width:176px;height:176px;gap:0;background:radial-gradient(circle at 30% 22%,#ffffff 0%,#eef7ff 48%,#d8ebff 100%);border:1px solid rgba(255,255,255,.92);box-shadow:0 0 0 10px rgba(77,169,255,.08),0 0 70px rgba(39,145,255,.38),0 22px 55px rgba(7,40,85,.2),inset 0 2px 18px rgba(255,255,255,.95)}
+.about-why-core-mark,.about-why-core small{display:none!important}
+.about-why-core-logo{display:block;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 7px 12px rgba(6,65,137,.18))}
+.about-why-bubble{position:absolute;z-index:1;border-radius:50%;pointer-events:none;backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 3px 12px rgba(255,255,255,.55),0 10px 28px rgba(21,100,180,.15);animation:aboutBubbleDrift 6s ease-in-out infinite}
+.about-why-bubble-one{width:43px;height:43px;top:76px;left:82px;background:radial-gradient(circle at 30% 25%,#fff,#80d9ff 48%,#168be7)}
+.about-why-bubble-two{width:28px;height:28px;right:80px;bottom:92px;background:radial-gradient(circle at 30% 25%,#fff,#d9a5ff 48%,#8c54e8);animation-delay:-1.7s}
+.about-why-bubble-three{width:21px;height:21px;left:120px;bottom:75px;background:radial-gradient(circle at 30% 25%,#fff,#ffe29a 48%,#f5a623);animation-delay:-3s}
+.about-why-bubble-four{width:34px;height:34px;right:105px;top:105px;background:radial-gradient(circle at 30% 25%,#fff,#8beacb 48%,#13a987);animation-delay:-4s}
+@keyframes aboutBubbleDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(5px,-13px,0) scale(1.08)}}
+@media(max-width:600px){.about-why-core{width:145px;height:145px}.about-why-core-logo{width:94px;height:94px}.about-why-bubble-one{left:35px;top:68px}.about-why-bubble-two{right:34px;bottom:76px}.about-why-bubble-three{left:75px;bottom:42px}.about-why-bubble-four{right:55px;top:70px}}
+@media(prefers-reduced-motion:reduce){.about-why-bubble{animation:none!important}}
