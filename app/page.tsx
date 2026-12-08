@@ -33,7 +33,7 @@ const faqs = [
   ["How long does a branding project take?", "Timelines depend on the size and complexity of the project, the deliverables, and feedback rounds. Once we understand your goals, we can outline a realistic schedule."]
 ];
 
-function RollingStat({ value, suffix = "" }: { value: number; suffix?: string }) {
+function RollingStat({ value, suffix = "", decimals = 0 }: { value: number; suffix?: string; decimals?: number }) {
   const [count, setCount] = useState(0);
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
@@ -45,23 +45,24 @@ function RollingStat({ value, suffix = "" }: { value: number; suffix?: string })
       if (!entry.isIntersecting) return;
       setStarted(true);
       observer.disconnect();
-      const duration = 1900;
+      const duration = 1750;
       const start = performance.now();
       let frame = 0;
       const roll = (now: number) => {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        setCount(Math.round(value * eased));
+        setCount(Number((value * eased).toFixed(decimals)));
         if (progress < 1) frame = requestAnimationFrame(roll);
       };
       frame = requestAnimationFrame(roll);
       return () => cancelAnimationFrame(frame);
-    }, { threshold: 0.35 });
+    }, { threshold: 0.2 });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [value, started]);
+  }, [value, started, decimals]);
 
-  return <span className="stats-number" ref={ref} aria-label={value + suffix}>{count.toLocaleString()}{suffix}</span>;
+  const display = count.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  return <span className="stats-number" ref={ref} aria-label={value + suffix}><span key={display} className="stats-flip">{display}{suffix}</span></span>;
 }
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -121,18 +122,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-stats-section" aria-label="Digitonix Experts at a glance">
+      <section className="home-stats-section" aria-label="Digitonix Experts results">
         <div className="container">
-          <div className="home-stats-heading">
-            <span className="home-stats-kicker">THE DIFFERENCE, IN THE DETAILS</span>
-            <h2>Big-picture thinking.<br /><span>Meaningful digital progress.</span></h2>
-            <p>One connected team bringing the right expertise together to help your business move forward.</p>
-          </div>
           <div className="home-stats-grid">
-            <article className="home-stat-card"><span className="home-stat-icon">✳</span><RollingStat value={12} suffix="+" /><h3>Digital services</h3><p>Creative, technical, and growth expertise in one place.</p></article>
-            <article className="home-stat-card"><span className="home-stat-icon">◎</span><RollingStat value={3} /><h3>Core disciplines</h3><p>Strategy, creativity, and technology working together.</p></article>
-            <article className="home-stat-card"><span className="home-stat-icon">↗</span><RollingStat value={100} suffix="%" /><h3>Tailored approach</h3><p>Solutions shaped around your goals, audience, and business.</p></article>
-            <article className="home-stat-card"><span className="home-stat-icon">★</span><RollingStat value={5} suffix="★" /><h3>Client-first mindset</h3><p>Clear communication and thoughtful support at every step.</p></article>
+            <article className="home-stat-card"><RollingStat value={14} suffix="K+" /><h3>Projects Done</h3></article>
+            <article className="home-stat-card"><RollingStat value={12} suffix="K+" /><h3>Happy Clients</h3></article>
+            <article className="home-stat-card"><RollingStat value={4.8} decimals={1} /><h3>Client Rating</h3></article>
+            <article className="home-stat-card"><RollingStat value={34} suffix="+" /><h3>Award Winning</h3></article>
           </div>
         </div>
       </section>
