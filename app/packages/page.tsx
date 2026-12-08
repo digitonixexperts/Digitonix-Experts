@@ -77,11 +77,12 @@ export default function PackagesPage() {
   return <main className="pricing-page">
     <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
     <SiteHeader />
-    <section className="pricing-hero"><div className="container">
-      <div className="eyebrow"><span className="eyebrow-line" /> STRAIGHTFORWARD OPTIONS. THOUGHTFUL WORK.</div>
+    <section className="pricing-hero"><div className="container pricing-hero-layout">
+      <div className="pricing-hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> STRAIGHTFORWARD OPTIONS. THOUGHTFUL WORK.</div>
       <h1>Service packages<br /><span>built for your next move.</span></h1>
       <p>Straightforward packages from Digitonix Experts, with clear deliverables and room to scale as your business grows.</p>
-      <div className="pricing-meta"><span><b>{categories.length}</b> service categories</span><i /> <span>USD packages</span><i /> <span>Clear package details</span></div>
+      <div className="pricing-meta"><span><b>{categories.length}</b> service categories</span><i /> <span>USD packages</span><i /> <span>Clear package details</span></div></div>
+      <div className="pricing-hero-photo"><img src="/images/packages-approved.jpg" alt="Business team discussing a project and reviewing plans around a laptop" /></div>
     </div></section>
     <section className="pricing-catalog"><div className="container">
       <div className="pricing-section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> EXPLORE ALL PACKAGES</div><h2>Find the right <span>package for you.</span></h2></div><p>Choose a service to compare three carefully scoped options. Select the package that best matches your goals and we’ll confirm the project details with you.</p></div>
@@ -111,6 +112,5 @@ export default function PackagesPage() {
     </div></section>
     <section className="pricing-process"><div className="container pricing-process-inner"><div><div className="eyebrow"><span className="eyebrow-line" /> HOW IT WORKS</div><h2>Clear scope.<br /><span>Confident next steps.</span></h2></div><div className="pricing-process-steps"><div><b>01</b><h3>Choose a service</h3><p>Select the category and package closest to your needs.</p></div><div><b>02</b><h3>Share your goals</h3><p>Tell us about your audience, timeline, and requirements.</p></div><div><b>03</b><h3>Confirm your scope</h3><p>We’ll confirm deliverables, timing, and the final quote before work begins.</p></div></div></div></section>
     <section className="pricing-bottom-cta"><div className="container"><div><span>HAVE A PROJECT THAT NEEDS A CUSTOM SCOPE?</span><h2>Let’s build the right plan.</h2></div><Link className="button button-blue" href="/contact">Talk to our team ↗</Link></div></section>
-    <footer className="site-footer"><div className="container footer-main"><div><p className="footer-tagline">Digital solutions that move<br />your business forward.</p></div><div className="footer-links"><span>EXPLORE</span><Link href="/">Home</Link><Link href="/about">About Us</Link><Link href="/services">Services</Link><Link href="/packages">Packages</Link><Link href="/contact">Contact Us</Link><Link href="/privacy-policy">Privacy Policy</Link></div><div className="footer-links"><span>OUR SERVICES</span><Link href="/services/website-development">Website development</Link><Link href="/services/shopify-development">Shopify development</Link><Link href="/services/seo">SEO & marketing</Link><Link href="/services/branding">Branding</Link></div><div className="footer-contact"><span>HAVE A PROJECT?</span><Link href="/contact">Let’s talk ↗</Link><small>Serving ambitious businesses across the United States.</small></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Digitonix Experts. All rights reserved.</span><span>BUILT WITH INTENTION. <b>DX.</b></span><Link href="/privacy-policy">PRIVACY POLICY</Link><Link href="#top">BACK TO TOP ↑</Link></div></footer>
-  </main>;
+</main>;
 }

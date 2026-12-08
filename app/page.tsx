@@ -2,16 +2,20 @@
 
 import { useState } from "react";
 import SiteHeader from "./components/SiteHeader";
+import DXChatbot from "./components/DXChatbot";
 
 const services = [
-  { slug: "website-development", number: "01", title: "Website Development", text: "Fast, responsive websites designed to turn visitors into customers.", tag: "Web experiences" },
-  { slug: "wordpress-development", number: "02", title: "WordPress Development", text: "Flexible WordPress websites that are easy to manage and built to grow.", tag: "Content platforms" },
-  { slug: "shopify-development", number: "03", title: "Shopify Development", text: "Conversion-focused online stores made for smoother shopping experiences.", tag: "E-commerce" },
-  { slug: "seo", number: "04", title: "Search Engine Optimization", text: "Practical SEO strategies that help the right customers find your business.", tag: "Organic growth" },
-  { slug: "digital-marketing", number: "05", title: "Digital Marketing", text: "Connected campaigns that build awareness, generate leads, and support growth.", tag: "Performance" },
-  { slug: "graphic-design", number: "06", title: "Graphic Design", text: "Purposeful visual assets that make your brand easier to recognize and remember.", tag: "Creative studio" },
-  { slug: "branding", number: "07", title: "Branding", text: "A distinct brand identity, voice, and visual system built around your business.", tag: "Brand identity" },
-  { slug: "app-development", number: "08", title: "App Development", text: "Thoughtful mobile and web applications that solve real customer problems.", tag: "Digital products" }
+  { slug: "website-development", number: "01", title: "Website Development", text: "Fast, responsive websites designed to turn visitors into customers.", tag: "Web experiences", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" },
+  { slug: "wordpress-development", number: "02", title: "WordPress Development", text: "Flexible WordPress websites that are easy to manage and built to grow.", tag: "Content platforms", image: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?auto=format&fit=crop&w=1200&q=85" },
+  { slug: "shopify-development", number: "03", title: "Shopify Development", text: "Conversion-focused online stores made for smoother shopping experiences.", tag: "E-commerce", image: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=85" },
+  { slug: "seo", number: "04", title: "Search Engine Optimization", text: "Practical SEO strategies that help the right customers find your business.", tag: "Organic growth", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" },
+  { slug: "digital-marketing", number: "05", title: "Digital Marketing", text: "Connected campaigns that build awareness, generate leads, and support growth.", tag: "Performance", image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=85" },
+  { slug: "graphic-design", number: "06", title: "Graphic Design", text: "Purposeful visual assets that make your brand easier to recognize and remember.", tag: "Creative studio", image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85" },
+  { slug: "branding", number: "07", title: "Branding", text: "A distinct brand identity, voice, and visual system built around your business.", tag: "Brand identity", image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85" },
+  { slug: "app-development", number: "08", title: "App Development", text: "Thoughtful mobile and web applications that solve real customer problems.", tag: "Digital products", image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=85" },
+  { slug: "ai-integration", number: "09", title: "AI Automation & Integration", text: "Smarter workflows and connected AI tools that reduce repetitive work and help your business move faster.", tag: "Intelligent workflows", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" },
+  { slug: "social-media-marketing", number: "10", title: "Social Media Marketing", text: "Creative social campaigns that grow brand awareness, reach the right audience, and turn attention into action.", tag: "Social growth", image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85" },
+  { slug: "video-editing", number: "11", title: "Video Editing", text: "Polished, engaging video content for your brand, campaigns, and social platforms.", tag: "Visual storytelling", image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85" }
 ];
 
 const projects = [
@@ -65,9 +69,11 @@ export default function Home() {
           </div>
           <div className="hero-art hero-video-art" aria-label="Technology and laptop video">
             <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/digitonix-hero.svg" aria-label="Technology, laptop and work video">
+              <source src="https://cdn.pixabay.com/video/2025/04/23/273929_large.mp4" type="video/mp4" media="(max-width: 760px)" />
               <source src="https://cdn.pixabay.com/video/2025/04/23/273921_large.mp4" type="video/mp4" />
             </video>
             <div className="hero-video-shade" />
+            
             <div className="hero-image-caption"><span className="image-live-dot" /> DIGITAL IDEAS. CONNECTED.</div>
           </div>
         </div>
@@ -78,22 +84,31 @@ export default function Home() {
       <section className="section services-section" id="services">
         <div className="container">
           <div className="section-heading split-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> WHAT WE DO</div><h2>Everything you need<br />to <span>stand out online.</span></h2></div><p>From the first spark of an idea to the next stage of growth, we bring the right mix of creative and technical expertise to your corner.</p></div>
-          <div className="services-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number}</span><span className="service-arrow"><Arrow diagonal /></span></div><div className="service-tag">{service.tag}</div><h3>{service.title}</h3><p>{service.text}</p><a href={"/services/" + service.slug} className="service-link">Explore service <Arrow /></a></article>)}</div>
+          <div className="services-grid">{services.map((service) => <article className="service-card" key={service.number}><div className="service-top"><span>{service.number}</span><span className="service-arrow"><Arrow diagonal /></span></div><div className="service-tag">{service.tag}</div><div className="service-image-wrap"><img className="service-image" src={service.image} alt={service.title + " service"} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} /></div><h3>{service.title}</h3><p>{service.text}</p><a href={"/services/" + service.slug} className="service-link">Explore service <Arrow /></a></article>)}</div>
           <div className="services-bottom"><span>NOT SURE WHERE TO START?</span><a href="#contact">Tell us what you’re working on <Arrow diagonal /></a></div>
         </div>
       </section>
 
       <section className="about-section section" id="about">
         <div className="container about-grid">
-          <div className="about-visual"><div className="about-office-photo"><img src="https://i.postimg.cc/zB24CTJN/Gemini-Generated-Image-gf8jx6gf8jx6gf8j.jpg" alt="Digitonix Experts office interior and team workspace" loading="lazy" /><div className="about-photo-label"><span className="note-star">✳</span><p>Good digital work<br /><b>starts with listening.</b></p></div></div></div>
+          <div className="about-visual"><div className="about-office-photo"><img src="/digitonix-office.webp" alt="Digitonix Experts office interior and team workspace" loading="lazy" /><div className="about-photo-label"><span className="note-star">✳</span><p>Good digital work<br /><b>starts with listening.</b></p></div></div></div>
           <div className="about-copy"><div className="eyebrow"><span className="eyebrow-line" /> A LITTLE ABOUT US</div><h2>More than a service provider.<br /><span>A team in your corner.</span></h2><p className="about-lede">At Digitonix Experts, we believe your digital presence should do more than look good. It should make your business easier to discover, trust, and choose.</p><p>That’s why we bring strategy, design, development, and marketing together—so every part of your online presence works toward the same goal. Clear thinking, collaborative work, and solutions shaped around your business come first.</p><a className="button button-outline" href="#contact">Get to know us <Arrow diagonal /></a></div>
         </div>
       </section>
 
-      <section className="section approach-section" id="work">
+
+      <section className="section automation-section" id="ai-automation">
         <div className="container">
-          <div className="section-heading split-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> HOW WE WORK</div><h2>A clear path from<br /><span>idea to impact.</span></h2></div><p>Great outcomes come from a thoughtful process. We keep collaboration close and every step connected to the bigger picture.</p></div>
-          <div className="process-grid"><article><span className="process-number">01</span><div className="process-icon">⌕</div><h3>Discover</h3><p>We learn about your business, audience, challenges, and what success should look like.</p></article><article><span className="process-number">02</span><div className="process-icon">✳</div><h3>Plan & create</h3><p>We shape the strategy, creative direction, and practical plan for your project.</p></article><article><span className="process-number">03</span><div className="process-icon">⌘</div><h3>Build & refine</h3><p>We bring the work to life, share progress, and refine the details together.</p></article><article><span className="process-number">04</span><div className="process-icon">↗</div><h3>Launch & grow</h3><p>We help you move forward with a launch plan and opportunities for what comes next.</p></article></div>
+          <div className="section-heading split-heading">
+            <div><div className="eyebrow"><span className="eyebrow-line" /> SMARTER BUSINESS SYSTEMS</div><h2>Make room for<br /><span>what matters most.</span></h2></div>
+            <p>Practical AI and automation solutions that help reduce repetitive work, respond faster, and keep your business moving.</p>
+          </div>
+          <div className="automation-grid">
+            <article className="automation-card"><span className="automation-kicker">CUSTOMER EXPERIENCE</span><h3>AI Customer Support</h3><p>Helpful AI assistants that answer common questions, guide visitors, and connect customers with the right next step.</p><span className="automation-card-link">RESPOND WITH MORE CLARITY <b>↗</b></span></article>
+            <article className="automation-card"><span className="automation-kicker">LEAD OPERATIONS</span><h3>Lead Management</h3><p>Capture inquiries, organize lead details, and route opportunities to the right person without unnecessary manual steps.</p><span className="automation-card-link">KEEP GOOD LEADS MOVING <b>↗</b></span></article>
+            <article className="automation-card"><span className="automation-kicker">CONNECTED WORKFLOWS</span><h3>Workflow Automation</h3><p>Connect everyday tools and automate repeatable tasks, notifications, and handoffs around the way your team works.</p><span className="automation-card-link">SIMPLIFY THE EVERYDAY <b>↗</b></span></article>
+          </div>
+          <div className="automation-bottom"><span>BUILT AROUND YOUR BUSINESS — NOT A ONE-SIZE-FITS-ALL TEMPLATE</span><a href="#contact">Explore AI automation <Arrow diagonal /></a></div>
         </div>
       </section>
 
@@ -126,7 +141,6 @@ export default function Home() {
               <article className="review-card review-slide review-slide-copy"><div className="review-card-top"><img className="review-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80" alt="Illustrative profile portrait" loading="lazy" aria-hidden="true" /><div><strong>Startup website</strong><small>Illustrative client profile</small></div></div><div className="review-stars" aria-label="Illustrative five star rating">★★★★★</div><p>“As an early-stage business, we needed someone to help separate the must-haves from the nice-to-haves. The team broke the project into manageable steps, answered our questions, and kept the scope focused.”</p><div className="review-card-foot"><span>SAMPLE REVIEW</span><span>5.0 ★</span></div></article>
             </div>
           </div>
-          <p className="reviews-disclaimer">ILLUSTRATIVE SAMPLE REVIEWS — fictional draft copy and portrait imagery for layout preview only. Replace with genuine, permission-approved customer feedback before publication as testimonials.</p>
         </div>
       </section>
 
@@ -136,7 +150,7 @@ export default function Home() {
 
       <section className="contact-section section" id="contact"><div className="container contact-grid"><div className="contact-copy"><div className="eyebrow eyebrow-light"><span className="eyebrow-line" /> LET’S START A CONVERSATION</div><h2>Tell us what<br />you’re <em>building.</em></h2><p>Have a project in mind, a challenge to solve, or just want to explore what’s possible? We’d love to hear from you.</p><div className="contact-promise"><span>✳</span><p><b>No pressure. Just a good conversation.</b><small>Share a few details and we’ll take it from there.</small></p></div><div className="contact-coordinates"><span>DIGITONIX EXPERTS</span><span>UNITED STATES · WORKING WORLDWIDE</span></div></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}><div className="form-heading"><span>PROJECT INQUIRY</span><span>LET’S TALK ↗</span></div>{submitted ? <div className="form-success"><span>✓</span><h3>Thanks for reaching out.</h3><p>Your inquiry details are ready. Please connect your business email to activate message delivery on this form.</p><button type="button" className="button button-blue" onClick={() => setSubmitted(false)}>Send another inquiry</button></div> : <><label>Your name<input required name="name" placeholder="Jane Smith" /></label><label>Work email<input required type="email" name="email" placeholder="jane@company.com" /></label><label>What do you need help with?<select name="service" defaultValue=""><option value="" disabled>Select a service</option>{services.map((service) => <option key={service.number}>{service.title}</option>)}<option>Not sure yet</option></select></label><label>Tell us a little about your project<textarea name="message" rows={4} placeholder="A few details about your goals, timeline, or ideas..." /></label><button className="button button-blue form-submit" type="submit">Send project inquiry <Arrow diagonal /></button><p className="form-privacy">Your details are only for discussing your project.</p></>}</form></div></div></section>
 
-      <footer className="site-footer"><div className="container footer-main"><div><p className="footer-tagline">Digital solutions that move<br />your business forward.</p></div><div className="footer-links"><span>EXPLORE</span><a href="#services">Services</a><a href="#about">About us</a><a href="#work">Our approach</a><a href="#faq">FAQs</a><a href="#reviews">Reviews</a><a href="/contact">Contact Us</a><a href="/privacy-policy">Privacy Policy</a></div><div className="footer-links"><span>OUR SERVICES</span><a href="/services/website-development">Website development</a><a href="/services/shopify-development">Shopify development</a><a href="/services/seo">SEO & marketing</a><a href="/services/branding">Branding</a><a href="/services/grant-writing">Grant Writing</a><a href="/services/ebook-writing">eBook Writing</a><a href="/services/video-editing">Video Editing</a></div><div className="footer-contact"><span>HAVE A PROJECT?</span><a href="#contact">Let’s talk <Arrow diagonal /></a><small>Serving ambitious businesses across the United States.</small></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Digitonix Experts. All rights reserved.</span><span>BUILT WITH INTENTION. <b>DX.</b></span><a href="/privacy-policy">PRIVACY POLICY</a><a href="#top">BACK TO TOP ↑</a></div></footer>
+            <DXChatbot />
     </main>
   );
 }

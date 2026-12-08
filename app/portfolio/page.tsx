@@ -39,13 +39,16 @@ export default function Page() {
     <main className="pf-page">
       <SiteHeader />
       <section className="pf-hero">
+        <video className="pf-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <source src="https://videos.pexels.com/video-files/6561559/6561559-hd_1920_1080_25fps.mp4" type="video/mp4" />
+        </video>
+        <div className="pf-hero-video-overlay" />
         <div className="pf-hero-glow" />
         <div className="pf-wrap pf-hero-inner">
           <div className="pf-kicker"><i /> THE DIGITONIX EXPERTS PORTFOLIO</div>
           <h1>Ideas into impact.<br /><span>Work that moves brands.</span></h1>
           <p>A look at the creative thinking, digital experiences and growth-focused work we bring together for ambitious businesses.</p>
           <div className="pf-hero-links"><a href="#websites">Explore our work <b>↓</b></a><span>DESIGN · DEVELOPMENT · DIGITAL GROWTH</span></div>
-          
         </div>
       </section>
 
@@ -98,9 +101,11 @@ export default function Page() {
       <style jsx>{`
         .pf-page{--navy:#102b50;--blue:#087fe0;--pale:#f2f7fc;--ink:#172b43;color:var(--ink);background:#fff}
         .pf-wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
-        .pf-hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#071d38 0%,#0b315c 58%,#0c4b82 100%);color:#fff;padding:92px 0 76px}
-        .pf-hero:after{content:"";position:absolute;width:560px;height:560px;border:1px solid #ffffff18;border-radius:50%;right:-110px;top:-190px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06}
-        .pf-hero-glow{position:absolute;width:340px;height:340px;background:#087fe0;filter:blur(140px);opacity:.35;right:20%;bottom:-220px}
+        .pf-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#071d38 0%,#0b315c 58%,#0c4b82 100%);color:#fff;padding:112px 0 96px;min-height:430px;display:flex;align-items:center}
+        .pf-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
+        .pf-hero-video-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(5,22,43,.94) 0%,rgba(7,35,67,.82) 52%,rgba(5,48,87,.67) 100%)}
+        .pf-hero:after{content:"";position:absolute;width:560px;height:560px;border:1px solid #ffffff18;border-radius:50%;right:-110px;top:-190px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06;pointer-events:none}
+        .pf-hero-glow{position:absolute;width:340px;height:340px;background:#087fe0;filter:blur(140px);opacity:.35;right:20%;bottom:-220px;pointer-events:none}
         .pf-hero-inner{position:relative;z-index:1}
         .pf-kicker,.pf-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800}
         .pf-kicker{color:#b9dcff;display:flex;align-items:center;gap:10px}
@@ -112,8 +117,6 @@ export default function Page() {
         .pf-hero-links a{background:#087fe0;color:#fff;text-decoration:none;padding:13px 19px;border-radius:4px;font-size:12px;font-weight:750}
         .pf-hero-links a b{margin-left:18px}
         .pf-hero-links>span{font-size:9px;letter-spacing:1.5px;color:#b7cce1}
-        
-        
         .pf-section{padding:88px 0;scroll-margin-top:85px}
         .pf-section-tint{background:#f4f8fd}
         .pf-heading{display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:34px}
@@ -149,9 +152,8 @@ export default function Page() {
         .pf-cta h2 span{color:#73bdff}
         .pf-cta a{background:#087fe0;color:#fff;text-decoration:none;padding:16px 20px;border-radius:4px;font-size:12px;font-weight:750;white-space:nowrap}
         .pf-cta a b{margin-left:20px}
-        @media(max-width:900px){.pf-case-card{grid-template-columns:1fr}.pf-case-visual{min-height:480px}.pf-case-details{padding:30px 25px}}
         @media(max-width:850px){.pf-heading{display:block}.pf-heading>p{margin:18px 0 0 45px;max-width:600px}.pf-web-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-marketing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-web-card:last-child{grid-column:span 2}.pf-art{height:210px}}
-        @media(max-width:600px){.pf-case-visual{min-height:410px;padding:20px}.pf-case-brand{margin-top:42px}.pf-case-products{left:6%;bottom:35px;gap:8px}.pf-case-bottle{width:59px;height:128px}.pf-case-jar{width:88px;height:75px}.pf-case-device{right:3%;top:175px;width:58%;height:205px}.pf-case-caption{font-size:8px;right:12px;max-width:48%;text-align:right}.pf-case-details{padding:25px 19px}.pf-case-meta{font-size:7px}.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
+        @media(max-width:600px){.pf-wrap{width:min(100% - 32px,500px)}.pf-hero{padding:67px 0 62px}.pf-hero h1{font-size:43px;letter-spacing:-2px}.pf-hero-inner>p{font-size:13px}.pf-hero-links{gap:15px}.pf-hero-links>span{font-size:8px}.pf-section{padding:62px 0}.pf-heading-left{gap:11px}.pf-heading h2{font-size:31px;letter-spacing:-1.1px}.pf-heading>p{margin-left:39px;font-size:12px}.pf-web-grid,.pf-logo-grid,.pf-marketing-grid{grid-template-columns:1fr;gap:14px}.pf-web-card:last-child{grid-column:auto}.pf-art{height:220px}.pf-logo-art{height:220px}.pf-cta{padding:52px 0}.pf-cta-inner{display:block}.pf-cta a{display:inline-block;margin-top:24px}}
       `}</style>
     </main>
   );
