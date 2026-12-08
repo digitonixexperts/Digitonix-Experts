@@ -2202,3 +2202,31 @@ main p{overflow-wrap:break-word}
 .pricing-hero-photo{width:100%;max-width:600px;aspect-ratio:16/9;justify-self:end;border-radius:16px;overflow:hidden;background:#f3f6fa}
 .pricing-hero-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto}
 @media(max-width:760px){.pricing-hero .pricing-hero-layout{grid-template-columns:1fr;gap:26px}.pricing-hero-photo{width:100%;max-width:none;aspect-ratio:16/9;justify-self:stretch}.pricing-hero-photo img{object-fit:contain}}
+
+
+/* Premium folded corner ribbon for featured package cards */
+.pricing-card{position:relative;overflow:hidden}
+.pricing-popular-ribbon{
+  position:absolute;z-index:3;top:17px;right:-39px;
+  width:148px;padding:10px 8px 9px;
+  transform:rotate(45deg);
+  transform-origin:center;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#111827 0%,#030712 100%);
+  color:#fff;font-size:10px;font-weight:900;letter-spacing:1.7px;
+  line-height:1;text-align:center;
+  box-shadow:0 7px 16px rgba(0,0,0,.24);
+  animation:popularRibbonPop 2.8s ease-in-out infinite;
+}
+.pricing-popular-ribbon:before,.pricing-popular-ribbon:after{
+  content:"";position:absolute;bottom:-5px;border-top:5px solid #020617;
+}
+.pricing-popular-ribbon:before{left:0;border-left:5px solid transparent}
+.pricing-popular-ribbon:after{right:0;border-right:5px solid transparent}
+@keyframes popularRibbonPop{
+  0%,100%{transform:rotate(45deg) translateY(0);filter:brightness(1)}
+  8%{transform:rotate(45deg) translateY(-3px);filter:brightness(1.18)}
+  16%{transform:rotate(45deg) translateY(0);filter:brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){.pricing-popular-ribbon{animation:none}}
+@media(max-width:600px){.pricing-popular-ribbon{top:15px;right:-43px;width:144px;font-size:9px}}
