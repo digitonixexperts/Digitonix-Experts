@@ -10,9 +10,10 @@ export default function ContactPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     setStatus("sending");
     setError("");
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -27,7 +28,7 @@ export default function ContactPage() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Unable to send your inquiry.");
       setStatus("success");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to send your inquiry. Please try again.");
       setStatus("error");
