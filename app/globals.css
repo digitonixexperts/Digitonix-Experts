@@ -2238,17 +2238,17 @@ main p{overflow-wrap:break-word}
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: #080b10;
-  border: 1px solid #080b10;
+  background: #0b2342;
+  border: 1px solid #0b2342;
   color: #fff;
   font-weight: 800;
-  box-shadow: 0 10px 24px rgba(8, 11, 16, 0.16);
-  animation: getToKnowFloat 3.2s ease-in-out infinite;
+  box-shadow: 0 10px 24px rgba(7, 27, 60, 0.2);
+  animation: getToKnowFloat 2.6s ease-in-out infinite;
   will-change: transform;
 }
 .about-copy .button-outline:hover {
-  background: #171d27;
-  border-color: #171d27;
+  background: #123d73;
+  border-color: #123d73;
   color: #fff;
   animation-play-state: paused;
   transform: translateY(-3px);
@@ -2257,7 +2257,7 @@ main p{overflow-wrap:break-word}
 .about-copy .button-outline span { color: #fff; }
 @keyframes getToKnowFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  50% { transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-copy .button-outline { animation: none; }
