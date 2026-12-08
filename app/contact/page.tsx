@@ -2,10 +2,38 @@
 
 import SiteHeader from "../components/SiteHeader";
 import Link from "next/link";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("sending");
+    setError("");
+    const form = new FormData(event.currentTarget);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.get("name"),
+          email: form.get("email"),
+          service: form.get("service"),
+          message: form.get("message"),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to send your inquiry.");
+      setStatus("success");
+      event.currentTarget.reset();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to send your inquiry. Please try again.");
+      setStatus("error");
+    }
+  }
+
   return <main className="service-page">
     <SiteHeader />
     <section className="service-hero contact-page-hero"><div className="container">
@@ -17,16 +45,17 @@ export default function ContactPage() {
       </div><div className="service-hero-art"><span className="service-art-number">DIGITONIX EXPERTS</span><span className="service-art-mark">DX</span><span className="service-art-caption">LET’S BUILD SOMETHING<br />MEANINGFUL TOGETHER</span></div></div>
     </div></section>
     <section className="section contact-page-content" id="contact-form"><div className="container contact-page-grid">
-      <div><div className="eyebrow"><span className="eyebrow-line" /> PROJECT INQUIRIES</div><h2>Start with a<br /><span>conversation.</span></h2><p>Share the basics and think through the right direction for your project. We work with businesses across the United States.</p><div className="contact-page-note"><b>Before you submit</b><p>This website’s inquiry form is not connected to an email or CRM service yet. Submitting it will not deliver your message to our team. Please check back for direct contact details once they are added.</p></div><Link href="/privacy-policy" className="text-link">Read our Privacy Policy →</Link></div>
-      <form className="contact-form contact-page-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
+      <div><div className="eyebrow"><span className="eyebrow-line" /> PROJECT INQUIRIES</div><h2>Start with a<br /><span>conversation.</span></h2><p>Share the basics and think through the right direction for your project. We work with businesses across the United States.</p><div className="contact-page-note"><b>We’re ready to hear from you</b><p>Send your project details through the secure inquiry form. Our team will review your message and get back to you.</p></div><Link href="/privacy-policy" className="text-link">Read our Privacy Policy →</Link></div>
+      <form className="contact-form contact-page-form" onSubmit={handleSubmit}>
         <div className="form-heading"><span>PROJECT INQUIRY</span><span>LET’S TALK ↗</span></div>
-        {submitted ? <div className="form-success"><span>!</span><h3>Form preview only</h3><p>Your message has not been sent or stored. The inquiry form needs an email or CRM integration before it can receive submissions.</p><button type="button" className="button button-blue" onClick={() => setSubmitted(false)}>Back to form</button></div> : <>
+        {status === "success" ? <div className="form-success"><span>✓</span><h3>Thank you for reaching out!</h3><p>Your inquiry has been sent successfully. Our team will be in touch soon.</p><button type="button" className="button button-blue" onClick={() => setStatus("idle")}>Send another inquiry</button></div> : <>
           <label>Your name<input required name="name" placeholder="Jane Smith" /></label>
           <label>Work email<input required type="email" name="email" placeholder="jane@company.com" /></label>
           <label>What do you need help with?<select name="service" defaultValue=""><option value="" disabled>Select a service</option>{["Website Development","WordPress Development","Shopify Development","SEO","Digital Marketing","Graphic Design","Branding","App Development","Not sure yet"].map((x) => <option key={x}>{x}</option>)}</select></label>
-          <label>Tell us about your project<textarea name="message" rows={5} placeholder="A few details about your goals, timeline, or ideas..." /></label>
-          <button className="button button-blue form-submit" type="submit">Preview inquiry <span aria-hidden="true">↗</span></button>
-          <p className="form-privacy">Demo only — this form does not transmit or save your information.</p>
+          <label>Tell us about your project<textarea required name="message" rows={5} placeholder="A few details about your goals, timeline, or ideas..." /></label>
+          {status === "error" && <p role="alert" className="form-privacy">{error}</p>}
+          <button className="button button-blue form-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Send inquiry"} <span aria-hidden="true">↗</span></button>
+          <p className="form-privacy">Your details are used only to respond to your inquiry.</p>
         </>}
       </form>
     </div></section>
