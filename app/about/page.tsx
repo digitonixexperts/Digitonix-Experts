@@ -19,6 +19,41 @@ export default function AboutPage() {
           <div className="inner-hero-image"><img src="/digitonix-office.webp" alt="Digitonix Experts office and collaborative workspace"/></div>
         </div>
       </section>
+      <section className="about-why-section">
+        <div className="container about-why-layout">
+          <div className="about-why-copy">
+            <div className="eyebrow"><span className="eyebrow-line"/> THE DIGITONIX DIFFERENCE</div>
+            <h2>Why Choose <span>Digitonix Experts?</span></h2>
+            <p className="about-why-intro">A digital partner that brings strategy, creativity, and technology together around the goals that matter to your business.</p>
+            <div className="about-why-grid">
+              <article><span className="about-why-number">01</span><div><h3>Business-first strategy</h3><p>We start with your goals and audience, then shape a practical digital plan around them.</p></div></article>
+              <article><span className="about-why-number">02</span><div><h3>Creative meets technical</h3><p>Thoughtful design and reliable technology work together to create a stronger digital experience.</p></div></article>
+              <article><span className="about-why-number">03</span><div><h3>Clear communication</h3><p>You stay informed with a collaborative process, clear milestones, and useful feedback.</p></div></article>
+              <article><span className="about-why-number">04</span><div><h3>Built for lasting growth</h3><p>We focus on useful foundations that can support your business as it evolves.</p></div></article>
+            </div>
+          </div>
+          <div className="about-why-visual" aria-label="Floating digital strategy and analytics illustration">
+            <div className="about-why-orbit about-why-orbit-one"/>
+            <div className="about-why-orbit about-why-orbit-two"/>
+            <div className="about-why-core">
+              <span className="about-why-core-mark">DX</span>
+              <small>DIGITAL<br/>GROWTH</small>
+            </div>
+            <div className="about-float-panel about-float-panel-chart">
+              <span>PERFORMANCE OVERVIEW</span>
+              <strong>Growth strategy</strong>
+              <div className="about-float-bars"><i/><i/><i/><i/><i/><i/></div>
+              <small>Strategy · Design · Technology</small>
+            </div>
+            <div className="about-float-panel about-float-panel-insight">
+              <span className="about-float-icon">↗</span>
+              <div><strong>Built around you</strong><small>Purposeful digital solutions</small></div>
+            </div>
+            <div className="about-float-dot about-float-dot-one"/>
+            <div className="about-float-dot about-float-dot-two"/>
+          </div>
+        </div>
+      </section>
       <section className="section inner-story"><div className="container inner-story-grid"><div><div className="eyebrow"><span className="eyebrow-line"/> WHO WE ARE</div><h2>A strategic partner for<br/><span>your next stage of growth.</span></h2></div><div><p className="inner-lede">At Digitonix Experts, we believe great digital work starts with understanding the business behind the brief. Your website, brand, and marketing should work together to communicate value, earn trust, and make it easier for the right customers to take action.</p><p>We unite website development, WordPress and Shopify solutions, SEO, digital marketing, graphic design, branding, and app development in one connected service offering. Instead of treating each deliverable as a separate task, we look at the bigger picture: your audience, your positioning, your customer journey, and the outcomes your business needs. From the first discovery conversation to design, development, launch, and ongoing improvement, our focus is on clear communication, considered execution, and work that has a reason behind it. We aim to make the process collaborative and straightforward—so you understand what is being built, why it matters, and how each decision supports your goals.</p></div></div></section>
       <section className="about-purpose-section">
         <div className="container about-purpose-grid">
