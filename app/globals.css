@@ -2230,3 +2230,35 @@ main p{overflow-wrap:break-word}
 }
 @media(prefers-reduced-motion:reduce){.pricing-popular-ribbon{animation:none}}
 @media(max-width:600px){.pricing-popular-ribbon{top:15px;right:-43px;width:144px;font-size:9px}}
+
+
+/* About section: stronger Get to know us CTA with a gentle idle float */
+.about-copy .button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #080b10;
+  border: 1px solid #080b10;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(8, 11, 16, 0.16);
+  animation: getToKnowFloat 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+.about-copy .button-outline:hover {
+  background: #171d27;
+  border-color: #171d27;
+  color: #fff;
+  animation-play-state: paused;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(8, 11, 16, 0.22);
+}
+.about-copy .button-outline span { color: #fff; }
+@keyframes getToKnowFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-copy .button-outline { animation: none; }
+}
