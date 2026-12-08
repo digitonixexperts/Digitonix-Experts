@@ -125,7 +125,7 @@ export default function Home() {
       <section className="home-stats-section" aria-label="Digitonix Experts results">
         <div className="container">
           <div className="home-stats-grid">
-            <article className="home-stat-card"><RollingStat value={14} suffix="K+" /><h3>Projects Done</h3></article>
+            <article className="home-stat-card"><RollingStat value={14} suffix="K+" /><h3>Project Done</h3></article>
             <article className="home-stat-card"><RollingStat value={12} suffix="K+" /><h3>Happy Clients</h3></article>
             <article className="home-stat-card"><RollingStat value={4.8} decimals={1} /><h3>Client Rating</h3></article>
             <article className="home-stat-card"><RollingStat value={34} suffix="+" /><h3>Award Winning</h3></article>
