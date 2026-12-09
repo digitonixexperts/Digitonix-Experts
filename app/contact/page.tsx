@@ -39,11 +39,11 @@ export default function ContactPage() {
   return <main className="service-page">
     <SiteHeader />
     <section className="service-hero contact-page-hero contact-page-hero-photo" style={{ backgroundImage: "linear-gradient(90deg, rgba(4, 17, 43, .88) 0%, rgba(5, 25, 59, .74) 54%, rgba(5, 25, 59, .48) 100%), url('https://images.pexels.com/photos/36733315/pexels-photo-36733315.jpeg?auto=compress&cs=tinysrgb&w=2400')" }}><div className="container">
-      <div className="eyebrow"><span className="eyebrow-line" /> GET IN TOUCH</div>
       <div className="service-hero-grid contact-page-hero-grid"><div>
-        <h1>Let’s talk about<br /><span>what’s next.</span></h1>
-        <p className="service-intro">Tell us a little about your business, your idea, or the challenge you’re working through. We’ll help you identify a practical next step.</p>
-        <div className="hero-actions"><a className="button button-blue" href="#contact-form">Start an inquiry <span aria-hidden="true">↗</span></a><Link className="text-link" href="/#services">Explore our services →</Link></div>
+        <h1>Contact <span>Us</span></h1>
+        <p className="service-intro"><strong>You've Made It to the Right Place!</strong><br /><br />Your business deserves more than ordinary solutions. At Digitonix Experts, we're here to turn your ideas into opportunities, challenges into solutions, and ambitions into measurable growth. From building your digital presence to taking your business to the next level, we're ready to make it happen.</p>
+        <p className="service-intro"><strong>Let's connect today and start building your success story.</strong></p>
+        <div className="hero-actions"><a className="button button-blue" href="#contact-form">Send an inquiry <span aria-hidden="true">↗</span></a><Link className="text-link" href="/#services">Explore our services →</Link></div>
       </div></div>
     </div></section>
     <section className="section contact-page-content" id="contact-form"><div className="container contact-page-grid">
