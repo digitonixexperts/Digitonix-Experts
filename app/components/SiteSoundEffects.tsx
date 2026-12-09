@@ -1,15 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 type AudioContextWindow = Window & { webkitAudioContext?: typeof AudioContext };
 
 export default function SiteSoundEffects() {
   const contextRef = useRef<AudioContext | null>(null);
   const unlockedRef = useRef(false);
-  const loadedRef = useRef(false);
   const introPlayedRef = useRef(false);
-  const [enabled, setEnabled] = useState(true);
 
   const getContext = useCallback(() => {
     if (typeof window === "undefined") return null;
@@ -20,53 +18,104 @@ export default function SiteSoundEffects() {
     return contextRef.current;
   }, []);
 
-  const tone = useCallback((frequency: number, start: number, duration: number, volume: number, type: OscillatorType = "sine") => {
+  const playSwell = useCallback((duration: number, volume: number, startDelay = 0) => {
     const context = getContext();
-    if (!context || !enabled) return;
-    const oscillator = context.createOscillator();
+    if (!context || context.state !== "running") return;
+
+    const start = context.currentTime + startDelay;
+    const end = start + duration;
+
+    // Soft airy filtered-noise sweep, like a gentle digital wind shimmer.
+    const length = Math.ceil(context.sampleRate * duration);
+    const buffer = context.createBuffer(1, length, context.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * 0.65;
+
+    const noise = context.createBufferSource();
+    noise.buffer = buffer;
+    const filter = context.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.setValueAtTime(0.7, start);
+    filter.frequency.setValueAtTime(420, start);
+    filter.frequency.exponentialRampToValueAtTime(1850, start + duration * 0.58);
+    filter.frequency.exponentialRampToValueAtTime(620, end);
+
     const gain = context.createGain();
-    oscillator.type = type;
-    oscillator.frequency.setValueAtTime(frequency, start);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(volume, start + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-    oscillator.connect(gain);
+    gain.gain.exponentialRampToValueAtTime(volume, start + duration * 0.28);
+    gain.gain.setValueAtTime(volume * 0.72, start + duration * 0.55);
+    gain.gain.exponentialRampToValueAtTime(0.0001, end);
+
+    noise.connect(filter);
+    filter.connect(gain);
     gain.connect(context.destination);
-    oscillator.start(start);
-    oscillator.stop(start + duration + 0.02);
-  }, [enabled, getContext]);
+    noise.start(start);
+    noise.stop(end + 0.02);
+
+    // A very quiet rising glassy tone gives the sound a polished tech feel.
+    const osc = context.createOscillator();
+    const oscGain = context.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(520, start);
+    osc.frequency.exponentialRampToValueAtTime(1180, start + duration * 0.7);
+    osc.frequency.exponentialRampToValueAtTime(760, end);
+    oscGain.gain.setValueAtTime(0.0001, start);
+    oscGain.gain.exponentialRampToValueAtTime(volume * 0.22, start + duration * 0.32);
+    oscGain.gain.exponentialRampToValueAtTime(0.0001, end);
+    osc.connect(oscGain);
+    oscGain.connect(context.destination);
+    osc.start(start);
+    osc.stop(end + 0.02);
+  }, [getContext]);
 
   const playIntro = useCallback(() => {
-    if (!enabled || !unlockedRef.current || !loadedRef.current || introPlayedRef.current) return;
+    if (!unlockedRef.current || introPlayedRef.current) return;
     const context = getContext();
-    if (!context) return;
-    if (context.state === "suspended") void context.resume();
-    const now = context.currentTime + 0.035;
-    tone(392, now, 0.22, 0.045);
-    tone(523.25, now + 0.12, 0.24, 0.04);
-    tone(659.25, now + 0.25, 0.34, 0.035);
+    if (!context || context.state !== "running") return;
+    playSwell(1.0, 0.055, 0.08);
     introPlayedRef.current = true;
-  }, [enabled, getContext, tone]);
+  }, [getContext, playSwell]);
 
   useEffect(() => {
-    const onLoad = () => {
-      loadedRef.current = true;
-      playIntro();
-    };
-    if (document.readyState === "complete") loadedRef.current = true;
-    else window.addEventListener("load", onLoad, { once: true });
+    let disposed = false;
 
-    const unlock = () => {
+    const tryAutoplay = async () => {
       const context = getContext();
       if (!context) return;
-      unlockedRef.current = true;
-      if (context.state === "suspended") void context.resume();
-      playIntro();
+      try {
+        await context.resume();
+        if (disposed) return;
+        if (context.state === "running") {
+          unlockedRef.current = true;
+          playIntro();
+        }
+      } catch {
+        // Browsers may block audible autoplay until the visitor interacts.
+      }
     };
+
+    const unlock = async () => {
+      const context = getContext();
+      if (!context) return;
+      try {
+        await context.resume();
+        if (disposed) return;
+        unlockedRef.current = context.state === "running";
+        playIntro();
+      } catch {
+        // Keep the experience silent if the browser denies audio.
+      }
+    };
+
+    if (document.readyState === "complete") void tryAutoplay();
+    else window.addEventListener("load", tryAutoplay, { once: true });
+
     window.addEventListener("pointerdown", unlock, { once: true, passive: true });
     window.addEventListener("keydown", unlock, { once: true });
+
     return () => {
-      window.removeEventListener("load", onLoad);
+      disposed = true;
+      window.removeEventListener("load", tryAutoplay);
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
     };
@@ -74,46 +123,22 @@ export default function SiteSoundEffects() {
 
   useEffect(() => {
     const onNavigation = (event: MouseEvent) => {
-      if (!enabled || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       const link = target?.closest("a[href]") as HTMLAnchorElement | null;
       if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
       const destination = new URL(link.href, window.location.href);
       if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname) return;
+
       const context = getContext();
-      if (!context || !unlockedRef.current) return;
-      if (context.state === "suspended") void context.resume();
-      const now = context.currentTime + 0.015;
-      tone(587.33, now, 0.095, 0.035, "triangle");
-      tone(783.99, now + 0.055, 0.12, 0.028, "sine");
+      if (!context || context.state !== "running" || !unlockedRef.current) return;
+      playSwell(0.5, 0.038);
     };
+
     document.addEventListener("click", onNavigation, true);
     return () => document.removeEventListener("click", onNavigation, true);
-  }, [enabled, getContext, tone]);
+  }, [getContext, playSwell]);
 
-  useEffect(() => {
-    if (enabled) playIntro();
-  }, [enabled, playIntro]);
-
-  return (
-    <button
-      type="button"
-      onClick={() => setEnabled((value) => !value)}
-      aria-label={enabled ? "Turn sound effects off" : "Turn sound effects on"}
-      title={enabled ? "Sound effects on" : "Sound effects off"}
-      style={{
-        position: "fixed", right: 18, bottom: 18, zIndex: 1200,
-        display: "inline-flex", alignItems: "center", gap: 8,
-        padding: "10px 13px", borderRadius: 999,
-        border: "1px solid rgba(92,166,255,.34)",
-        background: "rgba(7,29,73,.88)", color: "#fff",
-        boxShadow: "0 8px 28px rgba(0,0,0,.2), 0 0 18px rgba(8,102,198,.18)",
-        backdropFilter: "blur(12px)", fontSize: 12, fontWeight: 600,
-        letterSpacing: ".02em", cursor: "pointer"
-      }}
-    >
-      <span aria-hidden="true" style={{ color: "#70b7ff", fontSize: 15 }}>{enabled ? "♫" : "♪̸"}</span>
-      Sound {enabled ? "On" : "Off"}
-    </button>
-  );
+  return null;
 }
