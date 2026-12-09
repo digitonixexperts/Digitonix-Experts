@@ -8,6 +8,7 @@ export default function SiteSoundEffects() {
   const contextRef = useRef<AudioContext | null>(null);
   const unlockedRef = useRef(false);
   const introPlayedRef = useRef(false);
+  const preloaderExitedRef = useRef(false);
 
   const getContext = useCallback(() => {
     if (typeof window === "undefined") return null;
@@ -69,7 +70,7 @@ export default function SiteSoundEffects() {
   }, [getContext]);
 
   const playIntro = useCallback(() => {
-    if (!unlockedRef.current || introPlayedRef.current) return;
+    if (!unlockedRef.current || !preloaderExitedRef.current || introPlayedRef.current) return;
     const context = getContext();
     if (!context || context.state !== "running") return;
     playSwell(1.0, 0.055, 0.08);
@@ -107,6 +108,12 @@ export default function SiteSoundEffects() {
       }
     };
 
+    const onPreloaderExit = () => {
+      preloaderExitedRef.current = true;
+      playIntro();
+    };
+
+    window.addEventListener("dx:preloader-exit", onPreloaderExit);
     if (document.readyState === "complete") void tryAutoplay();
     else window.addEventListener("load", tryAutoplay, { once: true });
 
@@ -115,6 +122,7 @@ export default function SiteSoundEffects() {
 
     return () => {
       disposed = true;
+      window.removeEventListener("dx:preloader-exit", onPreloaderExit);
       window.removeEventListener("load", tryAutoplay);
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
