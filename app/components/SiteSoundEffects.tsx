@@ -108,12 +108,18 @@ export default function SiteSoundEffects() {
       }
     };
 
-    const onPreloaderExit = () => {
+    const markPreloaderExit = () => {
+      if (preloaderExitedRef.current) return;
       preloaderExitedRef.current = true;
       playIntro();
     };
 
-    window.addEventListener("dx:preloader-exit", onPreloaderExit);
+    // Observe the existing preloader without changing its component or timing.
+    const preloaderObserver = new MutationObserver(() => {
+      if (!document.querySelector(".dx-preloader")) markPreloaderExit();
+    });
+    preloaderObserver.observe(document.body, { childList: true, subtree: true });
+    if (!document.querySelector(".dx-preloader")) markPreloaderExit();
     if (document.readyState === "complete") void tryAutoplay();
     else window.addEventListener("load", tryAutoplay, { once: true });
 
@@ -122,7 +128,7 @@ export default function SiteSoundEffects() {
 
     return () => {
       disposed = true;
-      window.removeEventListener("dx:preloader-exit", onPreloaderExit);
+      preloaderObserver.disconnect();
       window.removeEventListener("load", tryAutoplay);
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
