@@ -2637,3 +2637,9 @@ main p{overflow-wrap:break-word}
   .contact-page-hero-grid { padding:38px 0 44px; }
   .contact-page-hero-photo .service-intro { font-size:16px; }
 }
+
+
+/* Match the homepage blue secondary CTA on the Contact Us hero */
+.contact-page-hero-photo .hero-actions .text-link,
+.contact-page-hero-photo .hero-actions .text-link:hover,
+.contact-page-hero-photo .hero-actions .text-link span { color:var(--blue); }
