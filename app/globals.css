@@ -2613,3 +2613,9 @@ main p{overflow-wrap:break-word}
   .dx-preloader-orbit{width:clamp(230px,74vw,320px)}
   .dx-preloader-logo{width:50%}
 }
+
+
+/* Faster overlay only for internal route changes; preserve initial-load timing. */
+.dx-preloader-fast{transition:opacity .28s cubic-bezier(.22,.7,.25,1),visibility .28s!important}
+.dx-preloader-fast .dx-preloader-orbit{animation-duration:.32s}
+.dx-preloader-fast.dx-preloader-leaving .dx-preloader-orbit{transition:opacity .24s ease,transform .24s ease}
