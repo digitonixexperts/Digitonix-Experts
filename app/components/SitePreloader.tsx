@@ -20,14 +20,20 @@ export default function SitePreloader() {
       setFastTransition(true);
       setLeaving(false);
       revealTimer = setTimeout(() => setLeaving(true), 110);
-      removeTimer = setTimeout(() => setVisible(false), 410);
+      removeTimer = setTimeout(() => {
+        setVisible(false);
+        window.dispatchEvent(new Event("dx:preloader-exit"));
+      }, 410);
     } else {
       let finished = false;
       const finishInitialLoad = () => {
         if (finished) return;
         finished = true;
         revealTimer = setTimeout(() => setLeaving(true), 850);
-        removeTimer = setTimeout(() => setVisible(false), 1530);
+        removeTimer = setTimeout(() => {
+          setVisible(false);
+          window.dispatchEvent(new Event("dx:preloader-exit"));
+        }, 1530);
       };
 
       if (document.readyState === "complete") {
