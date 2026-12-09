@@ -2656,3 +2656,119 @@ main p{overflow-wrap:break-word}
 .contact-info-copy small{font-size:10px;line-height:1.5;color:#e0ebf8;overflow-wrap:anywhere}
 @media(max-width:760px){.contact-info-cards{gap:10px;margin-top:22px}.contact-info-card{min-height:96px;padding:11px 9px;gap:8px}.contact-info-icon{width:34px;height:34px;flex-basis:34px}.contact-info-copy strong{font-size:12px}.contact-info-copy small{font-size:9px}}
 @media(max-width:390px){.contact-info-cards{grid-template-columns:1fr}.contact-info-card{min-height:82px}}
+
+
+/* Match the testimonial CTA to the premium "Get to know us" pill */
+.cta-inner .button-white {
+  position: relative;
+  isolation: isolate;
+  width: 288px;
+  min-height: 74px;
+  padding: 7px 9px 7px 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: visible;
+  border: 1px solid #071D49;
+  border-radius: 50px;
+  background: #071D49;
+  color: #FFFFFF;
+  font-family: Inter, Poppins, var(--font), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  box-shadow: 0 9px 22px rgba(8, 102, 198, .20);
+  transition: transform 300ms ease, background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.cta-inner .button-white::before,
+.cta-inner .button-white::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #267FD5;
+  opacity: .2;
+  animation: getToKnowBubble 5.8s ease-in-out infinite;
+}
+.cta-inner .button-white::before {
+  width: 12px;
+  height: 12px;
+  left: 12px;
+  top: -8px;
+  box-shadow: 34px 44px 0 4px rgba(220, 235, 250, .16);
+}
+.cta-inner .button-white::after {
+  width: 30px;
+  height: 30px;
+  right: 22px;
+  bottom: -14px;
+  background: #DCEBFA;
+  opacity: .17;
+  animation-delay: -2.2s;
+}
+.cta-inner .button-white > span {
+  position: relative;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0866C6;
+  color: #FFFFFF;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+  transition: transform 300ms ease, background 300ms ease, box-shadow 300ms ease;
+  animation: getToKnowArrowFloat 3.2s ease-in-out infinite;
+}
+.cta-inner .button-white > span::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(220, 235, 250, .65);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(.82);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+.cta-inner .button-white:hover {
+  background: linear-gradient(110deg, #071D49 0%, #0866C6 100%);
+  border-color: rgba(38, 127, 213, .9);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(8, 102, 198, .27), 0 0 0 3px rgba(38, 127, 213, .10);
+}
+.cta-inner .button-white:hover > span {
+  transform: translate(5px, -5px) scale(1.08);
+  background: #267FD5;
+  box-shadow: 0 0 18px rgba(38, 127, 213, .38);
+}
+.cta-inner .button-white:hover > span::after {
+  opacity: .8;
+  transform: scale(1);
+}
+.cta-inner .button-white:active { transform: translateY(-1px) scale(.98); }
+.cta-inner .button-white:focus-visible {
+  outline: 3px solid #267FD5;
+  outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .cta-inner .button-white { width: 260px; min-height: 66px; font-size: 17px; }
+  .cta-inner .button-white > span { flex-basis: 48px; width: 48px; height: 48px; }
+}
+@media (max-width: 680px) {
+  .cta-inner .button-white { width: 250px; min-width: 0; min-height: 60px; padding-left: 24px; font-size: 16px; }
+  .cta-inner .button-white > span { flex-basis: 44px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-inner .button-white,
+  .cta-inner .button-white::before,
+  .cta-inner .button-white::after,
+  .cta-inner .button-white > span { animation: none; transition: none; }
+}
