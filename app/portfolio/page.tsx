@@ -40,7 +40,7 @@ export default function Page() {
       <SiteHeader />
       <section className="pf-hero">
         <video className="pf-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-          <source src="https://videos.pexels.com/video-files/5493066/5493066-hd_1920_1080_25fps.mp4" type="video/mp4" />
+          <source src="https://videos.pexels.com/video-files/6563904/6563904-hd_1920_1080_25fps.mp4" type="video/mp4" />
         </video>
         <div className="pf-hero-video-overlay" />
         <div className="pf-hero-glow" />
