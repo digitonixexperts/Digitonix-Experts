@@ -2619,3 +2619,21 @@ main p{overflow-wrap:break-word}
 .dx-preloader-fast{transition:opacity .28s cubic-bezier(.22,.7,.25,1),visibility .28s!important}
 .dx-preloader-fast .dx-preloader-orbit{animation-duration:.32s}
 .dx-preloader-fast.dx-preloader-leaving .dx-preloader-orbit{transition:opacity .24s ease,transform .24s ease}
+
+
+/* Contact page full-bleed stock-photo hero */
+.contact-page-hero-photo { min-height:540px; padding-top:76px; padding-bottom:58px; background-size:cover; background-position:center 43%; background-repeat:no-repeat; color:#fff; }
+.contact-page-hero-photo:before { display:none; }
+.contact-page-hero-photo .container { position:relative; z-index:1; }
+.contact-page-hero-photo .eyebrow { color:rgba(255,255,255,.88); }
+.contact-page-hero-photo .eyebrow-line { background:#63aaff; }
+.contact-page-hero-grid { display:block; padding:48px 0 62px; }
+.contact-page-hero-photo h1 { color:#fff; max-width:760px; text-shadow:0 3px 24px rgba(0,0,0,.18); }
+.contact-page-hero-photo h1 span { color:#78baff; }
+.contact-page-hero-photo .service-intro { color:rgba(255,255,255,.88); max-width:650px; }
+.contact-page-hero-photo .text-link { color:#fff; }
+@media(max-width:760px) {
+  .contact-page-hero-photo { min-height:500px; background-position:58% center; padding-top:58px; }
+  .contact-page-hero-grid { padding:38px 0 44px; }
+  .contact-page-hero-photo .service-intro { font-size:16px; }
+}
