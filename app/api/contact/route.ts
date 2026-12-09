@@ -8,6 +8,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim();
+    const phone = String(body.phone || "").trim();
     const service = String(body.service || "Not specified").trim();
     const message = String(body.message || "").trim();
 
@@ -34,8 +35,8 @@ export async function POST(request: Request) {
       to: CONTACT_TO,
       replyTo: { name, address: email },
       subject: `New website inquiry: ${service}`,
-      text: `Name: ${name}\nEmail: ${email}\nService: ${service}\n\nProject details:\n${message}`,
-      html: `<h2>New website inquiry</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Service:</strong> ${escapeHtml(service)}</p><p><strong>Project details:</strong></p><p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`,
+      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nService: ${service}\n\nProject details:\n${message}`,
+      html: `<h2>New website inquiry</h2><p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p><p><strong>Service:</strong> ${escapeHtml(service)}</p><p><strong>Project details:</strong></p><p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`,
     });
 
     return NextResponse.json({ ok: true });
