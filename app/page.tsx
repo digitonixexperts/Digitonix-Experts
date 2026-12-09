@@ -169,7 +169,6 @@ export default function Home() {
         <div className="container">
           <div className="section-heading split-heading">
             <div><div className="eyebrow"><span className="eyebrow-line" /> CLIENT FEEDBACK</div><h2>Good work.<br /><span>Thoughtful partnerships.</span></h2></div>
-            <p>A preview of the kind of detailed feedback this section can showcase. These original-style examples are illustrative drafts, not verified customer reviews.</p>
           </div>
           <div className="reviews-carousel" aria-label="Auto-scrolling illustrative testimonials">
             <div className="reviews-track">
