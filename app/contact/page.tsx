@@ -54,7 +54,7 @@ export default function ContactPage() {
           <label>Your name<input required name="name" placeholder="Jane Smith" /></label>
           <label>Email address<input required type="email" name="email" placeholder="you@example.com" /></label>
           <label>Phone number <span>(optional)</span><input type="tel" name="phone" autoComplete="tel" placeholder="+1 (555) 123-4567" /></label>
-          <label>What do you need help with?<select name="service" defaultValue=""><option value="" disabled>Select a service</option>{["Website Development","WordPress Development","Shopify Development","SEO","Digital Marketing","Graphic Design","Branding","App Development","Not sure yet"].map((x) => <option key={x}>{x}</option>)}</select></label>
+          <label>What do you need help with?<select name="service" defaultValue=""><option value="" disabled>Select a service</option>{["Website Development","WordPress Development","Shopify Development","SEO","Social Media Management","Social Media Marketing","eBook Writing & Publishing","Grant Writing","Video Editing","Branding","App Development","Not sure yet"].map((x) => <option key={x}>{x}</option>)}</select></label>
           <label>Tell us about your project<textarea required name="message" rows={5} placeholder="A few details about your goals, timeline, or ideas..." /></label>
           {status === "error" && <p role="alert" className="form-privacy">{error}</p>}
           <button className="button button-blue form-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Send inquiry"} <span aria-hidden="true">↗</span></button>
