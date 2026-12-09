@@ -49,7 +49,7 @@ export default function ContactPage() {
     <section className="section contact-page-content" id="contact-form"><div className="container contact-page-grid">
       <div><div className="eyebrow"><span className="eyebrow-line" /> PROJECT INQUIRIES</div><h2>Start with a<br /><span>conversation.</span></h2><p>Share the basics and think through the right direction for your project. We work with businesses across the United States.</p><div className="contact-page-note"><b>We’re ready to hear from you</b><p>Send your project details through the secure inquiry form. Our team will review your message and get back to you.</p></div><Link href="/privacy-policy" className="text-link">Read our Privacy Policy →</Link></div>
       <form className="contact-form contact-page-form" onSubmit={handleSubmit}>
-        <div className="form-heading"><span style={{ fontWeight: 700 }}>PROJECT INQUIRY</span><span style={{ fontWeight: 700 }}>LET’S TALK ↗</span></div>
+        <div className="form-heading" style={{ color: "#000000", fontSize: "10px", fontWeight: 800 }}><span>PROJECT INQUIRY</span><span>LET’S TALK ↗</span></div>
         {status === "success" ? <div className="form-success"><span>✓</span><h3>Thank you for reaching out!</h3><p>Your inquiry has been sent successfully. Our team will be in touch soon.</p><button type="button" className="button button-blue" onClick={() => setStatus("idle")}>Send another inquiry</button></div> : <>
           <label>Your name<input required name="name" placeholder="Jane Smith" /></label>
           <label>Email address<input required type="email" name="email" placeholder="you@example.com" /></label>
