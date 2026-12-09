@@ -24,7 +24,6 @@ export default function SitePreloader() {
       window.addEventListener("load", finish, { once: true });
     }
 
-    // Safety net: never keep the overlay on screen if a resource stalls.
     removeTimer = setTimeout(finish, 6500);
 
     return () => {
@@ -43,20 +42,17 @@ export default function SitePreloader() {
       aria-live="polite"
       aria-label="Loading Digitonix Experts"
     >
-      <div className="dx-preloader-glow" aria-hidden="true" />
-      <div className="dx-preloader-content">
+      <div className="dx-preloader-orbit" aria-hidden="true">
+        <span className="dx-preloader-orbit-glow" />
         <img
           className="dx-preloader-logo"
-          src="/digitonix-logo.svg"
-          alt="Digitonix Experts"
-          width="285"
-          height="72"
+          src="/dx-mark.svg"
+          alt="DX"
+          width="192"
+          height="130"
           fetchPriority="high"
           decoding="async"
         />
-        <span className="dx-preloader-track" aria-hidden="true">
-          <span />
-        </span>
       </div>
     </div>
   );
