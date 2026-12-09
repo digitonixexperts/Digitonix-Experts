@@ -9,7 +9,6 @@ export default function SiteSoundEffects() {
   const unlockedRef = useRef(false);
   const loadedRef = useRef(false);
   const introPlayedRef = useRef(false);
-  const lastPathRef = useRef("");
   const [enabled, setEnabled] = useState(true);
 
   const getContext = useCallback(() => {
