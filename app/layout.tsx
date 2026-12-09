@@ -3,6 +3,7 @@ import "./globals.css";
 import SiteFooter from "./components/SiteFooter";
 import MagneticGlowCursor from "./components/MagneticGlowCursor";
 import SitePreloader from "./components/SitePreloader";
+import DXChatbot from "./components/DXChatbot";
 
 export const metadata: Metadata = {
   title: "Digitonix Experts | Digital Solutions That Move Business Forward",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<SiteFooter /><MagneticGlowCursor /><SitePreloader /></body>
+      <body>{children}<DXChatbot /><SiteFooter /><MagneticGlowCursor /><SitePreloader /></body>
     </html>
   );
 }
