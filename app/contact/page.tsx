@@ -47,7 +47,25 @@ export default function ContactPage() {
       </div></div>
     </div></section>
     <section className="section contact-page-content" id="contact-form"><div className="container contact-page-grid">
-      <div><div className="eyebrow"><span className="eyebrow-line" /> PROJECT INQUIRIES</div><h2>Start with a<br /><span>conversation.</span></h2><p>Share the basics and think through the right direction for your project. We work with businesses across the United States.</p><div className="contact-page-note"><b>We’re ready to hear from you</b><p>Send your project details through the secure inquiry form. Our team will review your message and get back to you.</p></div><Link href="/privacy-policy" className="text-link">Read our Privacy Policy →</Link></div>
+      <div><div className="eyebrow"><span className="eyebrow-line" /> PROJECT INQUIRIES</div><h2>Start with a<br /><span>conversation.</span></h2><p>Share the basics and think through the right direction for your project. We work with businesses across the United States.</p><div className="contact-page-note"><b>We’re ready to hear from you</b><p>Send your project details through the secure inquiry form. Our team will review your message and get back to you.</p></div><Link href="/privacy-policy" className="text-link">Read our Privacy Policy →</Link>
+        <div className="contact-info-cards">
+          <a className="contact-info-card" href="https://maps.google.com/?q=Williams+Tower,+2800+Post+Oak+Blvd,+Houston,+TX+77056" target="_blank" rel="noopener noreferrer">
+            <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg></span>
+            <span className="contact-info-copy"><strong>Head Office</strong><small>Williams Tower, 2800 Post Oak Blvd, Houston, TX 77056</small></span>
+          </a>
+          <a className="contact-info-card" href="mailto:info@digitonixexperts.com">
+            <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span className="contact-info-copy"><strong>Email Support</strong><small>info@digitonixexperts.com</small></span>
+          </a>
+          <a className="contact-info-card" href="tel:+11234567890">
+            <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9.4 3l2 4.8-2.1 1.7a15 15 0 0 0 5.2 5.2l1.7-2.1 4.8 2-.5 2.8a2 2 0 0 1-2.2 1.6A16.5 16.5 0 0 1 5 5.7a2 2 0 0 1 1.6-2.2Z"/></svg></span>
+            <span className="contact-info-copy"><strong>Let's Talk</strong><small>(123) 456-7890</small></span>
+          </a>
+          <div className="contact-info-card">
+            <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+            <span className="contact-info-copy"><strong>Working Hours</strong><small>Monday – Friday<br/>06am – 09pm</small></span>
+          </div>
+        </div></div>
       <form className="contact-form contact-page-form" onSubmit={handleSubmit}>
         <div className="form-heading" style={{ color: "#000000", fontSize: "10px", fontWeight: 800 }}><span>PROJECT INQUIRY</span><span>LET’S TALK ↗</span></div>
         {status === "success" ? <div className="form-success"><span>✓</span><h3>Thank you for reaching out!</h3><p>Your inquiry has been sent successfully. Our team will be in touch soon.</p><button type="button" className="button button-blue" onClick={() => setStatus("idle")}>Send another inquiry</button></div> : <>
