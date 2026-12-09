@@ -38,13 +38,13 @@ export default function ContactPage() {
 
   return <main className="service-page">
     <SiteHeader />
-    <section className="service-hero contact-page-hero"><div className="container">
+    <section className="service-hero contact-page-hero contact-page-hero-photo" style={{ backgroundImage: "linear-gradient(90deg, rgba(4, 17, 43, .88) 0%, rgba(5, 25, 59, .74) 54%, rgba(5, 25, 59, .48) 100%), url('https://images.pexels.com/photos/36733315/pexels-photo-36733315.jpeg?auto=compress&cs=tinysrgb&w=2400')" }}><div className="container">
       <div className="eyebrow"><span className="eyebrow-line" /> GET IN TOUCH</div>
-      <div className="service-hero-grid"><div>
+      <div className="service-hero-grid contact-page-hero-grid"><div>
         <h1>Let’s talk about<br /><span>what’s next.</span></h1>
         <p className="service-intro">Tell us a little about your business, your idea, or the challenge you’re working through. We’ll help you identify a practical next step.</p>
         <div className="hero-actions"><a className="button button-blue" href="#contact-form">Start an inquiry <span aria-hidden="true">↗</span></a><Link className="text-link" href="/#services">Explore our services →</Link></div>
-      </div><div className="service-hero-art"><span className="service-art-number">DIGITONIX EXPERTS</span><span className="service-art-mark">DX</span><span className="service-art-caption">LET’S BUILD SOMETHING<br />MEANINGFUL TOGETHER</span></div></div>
+      </div></div>
     </div></section>
     <section className="section contact-page-content" id="contact-form"><div className="container contact-page-grid">
       <div><div className="eyebrow"><span className="eyebrow-line" /> PROJECT INQUIRIES</div><h2>Start with a<br /><span>conversation.</span></h2><p>Share the basics and think through the right direction for your project. We work with businesses across the United States.</p><div className="contact-page-note"><b>We’re ready to hear from you</b><p>Send your project details through the secure inquiry form. Our team will review your message and get back to you.</p></div><Link href="/privacy-policy" className="text-link">Read our Privacy Policy →</Link></div>
