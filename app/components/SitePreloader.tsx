@@ -8,6 +8,7 @@ export default function SitePreloader() {
   const previousPath = useRef(pathname);
   const [visible, setVisible] = useState(true);
   const [leaving, setLeaving] = useState(false);
+  const [fastTransition, setFastTransition] = useState(false);
 
   useEffect(() => {
     let revealTimer: ReturnType<typeof setTimeout> | undefined;
@@ -16,9 +17,10 @@ export default function SitePreloader() {
     if (previousPath.current !== pathname) {
       previousPath.current = pathname;
       setVisible(true);
+      setFastTransition(true);
       setLeaving(false);
-      revealTimer = setTimeout(() => setLeaving(true), 900);
-      removeTimer = setTimeout(() => setVisible(false), 1580);
+      revealTimer = setTimeout(() => setLeaving(true), 110);
+      removeTimer = setTimeout(() => setVisible(false), 410);
     } else {
       let finished = false;
       const finishInitialLoad = () => {
@@ -71,6 +73,7 @@ export default function SitePreloader() {
       ) return;
 
       setVisible(true);
+      setFastTransition(true);
       setLeaving(false);
     };
 
@@ -82,7 +85,7 @@ export default function SitePreloader() {
 
   return (
     <div
-      className={leaving ? "dx-preloader dx-preloader-leaving" : "dx-preloader"}
+      className={`dx-preloader${fastTransition ? " dx-preloader-fast" : ""}${leaving ? " dx-preloader-leaving" : ""}`}
       role="status"
       aria-live="polite"
       aria-label="Loading Digitonix Experts"
