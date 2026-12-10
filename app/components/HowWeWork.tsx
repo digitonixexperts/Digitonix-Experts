@@ -32,9 +32,13 @@ function RevealStages({ detailed }: { detailed: boolean }) {
 }
 
 function StrategyArtwork() {
-  return <div className="how-artwork how-reveal" aria-label="Illustration of a connected digital business strategy dashboard">
+  return <div className="how-artwork how-reveal" aria-label="Animated three-dimensional illustration of the Digitonix Experts digital strategy">
     <div className="how-art-orbit how-art-orbit-a"/><div className="how-art-orbit how-art-orbit-b"/>
-    <div className="how-art-core"><span className="how-art-core-mark">DX</span><strong>Digital strategy</strong><small>One connected direction</small><div className="how-art-core-line"/></div>
+    <div className="how-art-orbit how-art-orbit-c"/>
+    <span className="how-art-3d-cube how-art-cube-one"/><span className="how-art-3d-cube how-art-cube-two"/>
+    <span className="how-art-3d-sphere how-art-sphere-one"/><span className="how-art-3d-sphere how-art-sphere-two"/>
+    <span className="how-art-spark how-art-spark-one">✳</span><span className="how-art-spark how-art-spark-two">✦</span>
+    <div className="how-art-core"><span className="how-art-core-mark"><img src="/icon.svg" alt="Digitonix Experts DX logo"/></span><strong>Digital strategy</strong><small>One connected direction</small><div className="how-art-core-line"/></div>
     <div className="how-art-panel how-art-panel-design"><span className="how-art-panel-icon">✳</span><div><b>Creative & design</b><small>Brand experiences</small></div><i className="how-art-status"/></div>
     <div className="how-art-panel how-art-panel-dev"><span className="how-art-panel-icon">⌘</span><div><b>Development</b><small>Digital products</small></div><i className="how-art-status"/></div>
     <div className="how-art-panel how-art-panel-marketing"><span className="how-art-panel-icon">↗</span><div><b>Marketing</b><small>Audience growth</small></div><i className="how-art-status"/></div>
