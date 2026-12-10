@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
+import HowWeWork from "../components/HowWeWork";
 
 export default function AboutPage() {
   return (
@@ -59,6 +60,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="section inner-story"><div className="container inner-story-grid"><div><div className="eyebrow"><span className="eyebrow-line"/> WHO WE ARE</div><h2>A strategic partner for<br/><span>your next stage of growth.</span></h2></div><div><p className="inner-lede">At Digitonix Experts, we believe great digital work starts with understanding the business behind the brief. Your website, brand, and marketing should work together to communicate value, earn trust, and make it easier for the right customers to take action.</p><p>We unite website development, WordPress and Shopify solutions, SEO, digital marketing, graphic design, branding, and app development in one connected service offering. Instead of treating each deliverable as a separate task, we look at the bigger picture: your audience, your positioning, your customer journey, and the outcomes your business needs. From the first discovery conversation to design, development, launch, and ongoing improvement, our focus is on clear communication, considered execution, and work that has a reason behind it. We aim to make the process collaborative and straightforward—so you understand what is being built, why it matters, and how each decision supports your goals.</p></div></div></section>
+      <HowWeWork variant="about" />
       <section className="about-purpose-section">
         <div className="container about-purpose-grid">
           <article className="about-purpose-card about-purpose-dark"><span className="about-kicker">OUR MISSION</span><h2>Make digital growth feel clear, achievable, and purposeful.</h2><p>Our mission is to help businesses communicate their value and compete confidently through thoughtful digital strategy, dependable execution, and experiences designed around the people they serve.</p></article>
