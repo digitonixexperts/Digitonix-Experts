@@ -17,26 +17,8 @@ export default function AboutPage() {
               <div className="about-hero-points"><span><b>01</b> Strategy-led solutions</span><span><b>02</b> Growth & ROI focused</span><span><b>03</b> Built around your business</span></div>
             </div>
             <Link className="button button-blue" href="/contact">Let’s work together <span>↗</span></Link></div>
-          <div className="inner-hero-image dx-block-hero" role="img" aria-label="Square blue, black and white blocks falling inside a transparent glass chamber and assembling the Digitonix Experts name and DX mark">
-            <div className="dx-block-stage">
-              <div className="dx-glass-chamber">
-                <div className="dx-glass-edge dx-glass-edge-top"/>
-                <div className="dx-block-cube-field" aria-hidden="true">
-                  <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
-                </div>
-                <div className="dx-block-settled-pile" aria-hidden="true">
-                  <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
-                </div>
-                <div className="dx-assembled-brand" aria-hidden="true">
-                  <span className="dx-word-experts">EXPERTS</span>
-                  <span className="dx-word-digitonix">DIGITONIX</span>
-                  <img className="dx-exact-mark" src="/dx-mark.svg" alt="" />
-                </div>
-                <div className="dx-glass-floor"/>
-                <div className="dx-glass-edge dx-glass-edge-bottom"/>
-              </div>
-              <div className="dx-block-floor" aria-hidden="true"/>
-            </div>
+          <div className="inner-hero-image about-office-image">
+            <img src="/digitonix-office.webp" alt="Digitonix Experts office workspace" />
           </div>
         </div>
       </section>
