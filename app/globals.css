@@ -2842,3 +2842,32 @@ main p{overflow-wrap:break-word}
 @media(max-width:720px){.how-section{padding:72px 0}.how-heading{grid-template-columns:1fr;gap:16px;margin-bottom:35px}.how-heading h2{font-size:42px}.how-heading>p{font-size:13px;line-height:1.75}.how-stage-grid{grid-template-columns:1fr 1fr;gap:12px}.how-stage-grid:before{display:none}.how-stage-card{padding:18px 16px}.how-stage-top{margin-bottom:17px}.how-stage-number{font-size:32px}.how-stage-icon{width:54px;height:54px;border-radius:15px}.how-icon{width:37px;height:37px}.how-stage-card h3{font-size:17px}.how-stage-card p{min-height:92px;font-size:11px}.how-stage-index{margin-top:15px;font-size:8px}.how-home-cta{flex-direction:column;gap:13px;margin-top:28px;font-size:15px}.how-about-section{padding-top:78px;padding-bottom:80px}.how-about-feature{padding:24px 19px;margin-bottom:42px;border-radius:19px}.how-about-intro h3{font-size:30px}.how-artwork{min-height:300px;transform:scale(.91);transform-origin:center}.how-art-orbit-a{width:270px;height:270px}.how-art-orbit-b{width:215px;height:215px}.how-art-panel{min-width:150px;padding:10px}.how-art-panel-design{left:-1%}.how-art-panel-dev{right:-1%}.how-art-panel-marketing{left:-2%}.how-art-panel-analytics{right:-2%}.how-stage-grid-detailed .how-stage-card h3{min-height:0}.how-stage-grid-detailed .how-stage-card p{min-height:130px}}
 @media(max-width:460px){.how-heading h2{font-size:37px}.how-stage-grid{grid-template-columns:1fr;gap:12px}.how-stage-card{display:grid;grid-template-columns:58px 1fr;column-gap:13px;align-items:start;padding:16px}.how-stage-top{grid-row:1 / span 3;display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0}.how-stage-number{font-size:27px}.how-stage-icon{width:48px;height:48px}.how-stage-card h3{margin:3px 0 6px;font-size:17px}.how-stage-card p{min-height:0;font-size:12px}.how-stage-index{margin-top:12px}.how-stage-grid-detailed .how-stage-card p{min-height:0}.how-artwork{min-height:265px;transform:scale(.78);width:125%;margin-left:-12.5%}.how-art-panel-design{left:0}.how-art-panel-dev{right:0}.how-art-panel-marketing{left:0}.how-art-panel-analytics{right:0}}
 @media(prefers-reduced-motion:reduce){.how-reveal{opacity:1;transform:none;transition:none}.how-icon-discover,.how-icon-plan,.how-icon-create,.how-icon-grow,.how-art-orbit-b,.how-art-panel{animation:none!important}.how-stage-card{transition:none}}
+
+
+/* Homepage How We Work: animated office photography, tighter section spacing, clean numbered cards */
+.how-home-section{
+  padding-top:78px;
+  padding-bottom:34px;
+}
+.how-home-section:before{
+  background:
+    linear-gradient(110deg,rgba(247,250,253,.82),rgba(247,250,253,.76)),
+    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center 48%/cover no-repeat;
+  animation:howStockDrift 28s ease-in-out infinite alternate;
+}
+@keyframes howStockDrift{
+  0%{background-position:center 42%,center 42%}
+  100%{background-position:center 58%,center 58%}
+}
+.how-home-section .how-stage-icon{display:none!important}
+.how-home-section .how-stage-top{justify-content:flex-start;margin-bottom:25px}
+.how-home-section .how-home-cta{margin-top:28px}
+.how-home-section + .work-section{padding-top:58px}
+@media(max-width:720px){
+  .how-home-section{padding-top:58px;padding-bottom:24px}
+  .how-home-section .how-home-cta{margin-top:22px}
+  .how-home-section + .work-section{padding-top:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .how-home-section:before{animation:none}
+}
