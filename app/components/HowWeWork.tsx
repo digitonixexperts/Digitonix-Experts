@@ -39,10 +39,12 @@ function StrategyArtwork() {
     <span className="how-art-3d-sphere how-art-sphere-one"/><span className="how-art-3d-sphere how-art-sphere-two"/>
     <span className="how-art-spark how-art-spark-one">✳</span><span className="how-art-spark how-art-spark-two">✦</span>
     <div className="how-art-core"><span className="how-art-core-mark"><img src="/icon.svg" alt="Digitonix Experts DX logo"/></span><strong>Digital strategy</strong><small>One connected direction</small><div className="how-art-core-line"/></div>
-    <div className="how-art-panel how-art-panel-design"><span className="how-art-panel-icon">✳</span><div><b>Creative & design</b><small>Brand experiences</small></div><i className="how-art-status"/></div>
-    <div className="how-art-panel how-art-panel-dev"><span className="how-art-panel-icon">⌘</span><div><b>Development</b><small>Digital products</small></div><i className="how-art-status"/></div>
-    <div className="how-art-panel how-art-panel-marketing"><span className="how-art-panel-icon">↗</span><div><b>Marketing</b><small>Audience growth</small></div><i className="how-art-status"/></div>
-    <div className="how-art-panel how-art-panel-analytics"><span className="how-art-panel-icon">▥</span><div><b>Analytics</b><small>Insights & progress</small></div><div className="how-art-mini-bars"><i/><i/><i/><i/><i/></div></div>
+    <div className="how-art-wheel" aria-label="Creative, development, marketing and analytics orbit around the DX core">
+      <div className="how-art-panel how-art-panel-design"><span className="how-art-panel-icon">✳</span><div><b>Creative & design</b><small>Brand experiences</small></div><i className="how-art-status"/></div>
+      <div className="how-art-panel how-art-panel-dev"><span className="how-art-panel-icon">⌘</span><div><b>Development</b><small>Digital products</small></div><i className="how-art-status"/></div>
+      <div className="how-art-panel how-art-panel-marketing"><span className="how-art-panel-icon">↗</span><div><b>Marketing</b><small>Audience growth</small></div><i className="how-art-status"/></div>
+      <div className="how-art-panel how-art-panel-analytics"><span className="how-art-panel-icon">▥</span><div><b>Analytics</b><small>Insights & progress</small></div><div className="how-art-mini-bars"><i/><i/><i/><i/><i/></div></div>
+    </div>
     <span className="how-art-dot how-art-dot-one"/><span className="how-art-dot how-art-dot-two"/><span className="how-art-dot how-art-dot-three"/>
   </div>;
 }
