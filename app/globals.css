@@ -3375,3 +3375,16 @@ main p{overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){
   .dx-robot-head,.dx-robot-body,.dx-arm-front,.dx-arm-back,.dx-robot-eye,.dx-robot-antenna,.dx-code-line,.dx-floating-code,.dx-macbook{animation:none!important}
 }
+
+
+/* Refined, cohesive robot workstation animation */
+.dx-robot-scene{height:320px;max-width:560px;background:#fff}
+.dx-robot-svg{overflow:hidden}
+.dx-robot-head{transform-box:fill-box;transform-origin:52% 88%;animation:dxRobotLook 5.4s ease-in-out infinite}
+.dx-robot-body{transform-box:fill-box;transform-origin:50% 50%;animation:dxRobotBreathe 4s ease-in-out infinite}
+.dx-arm-front{transform-box:fill-box;transform-origin:12% 20%;animation:dxRobotType .62s ease-in-out infinite alternate}
+.dx-arm-back{transform-box:fill-box;transform-origin:12% 20%;animation:dxRobotType .78s ease-in-out infinite alternate-reverse}
+.dx-macbook{transform-box:fill-box;transform-origin:50% 100%;animation:dxLaptopGlow 4s ease-in-out infinite}
+@keyframes dxRobotType{from{transform:rotate(-1deg) translateY(0)}to{transform:rotate(1.4deg) translateY(2px)}}
+@media(max-width:800px){.dx-robot-scene{height:auto;aspect-ratio:620/360;max-width:560px}}
+@media(prefers-reduced-motion:reduce){.dx-robot-head,.dx-robot-body,.dx-arm-front,.dx-arm-back,.dx-robot-eye,.dx-robot-antenna,.dx-code-line,.dx-macbook{animation:none!important}}
