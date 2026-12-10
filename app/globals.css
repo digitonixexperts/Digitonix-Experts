@@ -2907,3 +2907,22 @@ main p{overflow-wrap:break-word}
   position:relative;
   z-index:1;
 }
+
+
+/* Refined process-card photography: clearly different subjects from the section backdrop */
+.how-home-section .how-stage-card:nth-child(1){
+  background-image:linear-gradient(110deg,rgba(255,255,255,.78),rgba(255,255,255,.66)),url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=88");
+  background-position:center 44%;
+}
+.how-home-section .how-stage-card:nth-child(2){
+  background-image:linear-gradient(110deg,rgba(255,255,255,.78),rgba(255,255,255,.66)),url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=88");
+  background-position:center 52%;
+}
+.how-home-section .how-stage-card:nth-child(3){
+  background-image:linear-gradient(110deg,rgba(255,255,255,.78),rgba(255,255,255,.66)),url("https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1000&q=88");
+  background-position:center 48%;
+}
+.how-home-section .how-stage-card:nth-child(4){
+  background-image:linear-gradient(110deg,rgba(255,255,255,.78),rgba(255,255,255,.66)),url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=88");
+  background-position:center 50%;
+}
