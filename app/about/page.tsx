@@ -61,75 +61,79 @@ export default function AboutPage() {
       </section>
       <section className="section inner-story"><div className="container inner-story-grid"><div className="inner-story-intro"><div><div className="eyebrow"><span className="eyebrow-line"/> WHO WE ARE</div><h2>A strategic partner for<br/><span>your next stage of growth.</span></h2></div>
             <div className="dx-robot-scene" role="img" aria-label="Animated robot coding at a wooden desk on a brown chair with a MacBook">
-              <svg viewBox="0 0 620 360" className="dx-robot-svg" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 620 360" className="dx-robot-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A friendly silver robot seated on a wooden chair, typing on an Apple MacBook at a wooden desk">
                 <defs>
-                  <linearGradient id="dxWood" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#a96c3e"/><stop offset="1" stopColor="#704324"/></linearGradient>
-                  <linearGradient id="dxMetal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f8fdff"/><stop offset=".55" stopColor="#b9c9d7"/><stop offset="1" stopColor="#71869b"/></linearGradient>
-                  <linearGradient id="dxBlue" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#64c5ff"/><stop offset="1" stopColor="#0879dc"/></linearGradient>
-                  <filter id="dxShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+                  <linearGradient id="dxWood" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#bd8758"/><stop offset=".55" stopColor="#95603a"/><stop offset="1" stopColor="#704426"/></linearGradient>
+                  <linearGradient id="dxMetal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".48" stopColor="#dce5ec"/><stop offset="1" stopColor="#91a3b2"/></linearGradient>
+                  <linearGradient id="dxVisor" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#183d5c"/><stop offset="1" stopColor="#071a2d"/></linearGradient>
+                  <filter id="dxShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
                 </defs>
-                <ellipse cx="315" cy="326" rx="245" ry="15" fill="#dfe7ef" opacity=".55" filter="url(#dxShadow)"/>
-                {/* wooden chair */}
+                <ellipse cx="322" cy="330" rx="250" ry="13" fill="#dfe5eb" opacity=".7" filter="url(#dxShadow)"/>
+                <!-- unmistakable wooden chair: tall back, seat, legs and crossbar -->
                 <g className="dx-chair">
-                  <path d="M105 112 Q105 91 126 91 H207 Q226 91 226 112 V260 H105Z" fill="url(#dxWood)"/>
-                  <path d="M119 116 H212 V244 H119Z" fill="#89542f"/>
-                  <path d="M119 128 H212 M119 153 H212 M119 178 H212 M119 203 H212" stroke="#c18a5d" strokeWidth="5" opacity=".55"/>
-                  <path d="M119 254 L105 318 M211 254 L227 318" stroke="#704324" strokeWidth="12" strokeLinecap="round"/>
-                  <path d="M102 318 H230" stroke="#704324" strokeWidth="10" strokeLinecap="round"/>
-                  <path d="M105 105 Q165 80 226 105" fill="none" stroke="#c18a5d" strokeWidth="5" opacity=".5"/>
+                  <path d="M92 83 Q92 70 106 70 H203 Q218 70 218 85 V237 H92Z" fill="url(#dxWood)" stroke="#704426" strokeWidth="4"/>
+                  <path d="M108 91 H202 V218 H108Z" fill="#9a653f" stroke="#d0a078" strokeWidth="3"/>
+                  <path d="M116 106 H194 M116 135 H194 M116 164 H194 M116 193 H194" stroke="#d4a47a" strokeWidth="5" strokeLinecap="round" opacity=".72"/>
+                  <path d="M103 235 L88 323 M207 235 L226 323" stroke="#75492b" strokeWidth="13" strokeLinecap="round"/>
+                  <path d="M88 286 L221 286" stroke="#75492b" strokeWidth="9" strokeLinecap="round"/>
+                  <path d="M85 323 H103 M216 323 H236" stroke="#75492b" strokeWidth="9" strokeLinecap="round"/>
+                  <path d="M96 235 Q155 251 215 235 L215 251 Q155 268 96 251Z" fill="#87552f"/>
                 </g>
-                {/* robot lower body */}
+                <!-- robot seated naturally, facing the laptop on the right -->
                 <g className="dx-robot-body">
-                  <path d="M196 234 Q211 213 247 218 L285 244 L279 272 L233 272 Q215 294 194 300 L176 286 L207 255Z" fill="#d8e3ec" stroke="#72879a" strokeWidth="3"/>
-                  <path d="M228 267 L279 271 L310 302 L296 315 L257 294 L219 293Z" fill="url(#dxMetal)" stroke="#71869b" strokeWidth="3"/>
-                  <path d="M295 306 L316 309 L322 320 L286 320Z" fill="#263c52"/>
-                  <path d="M197 286 L177 310 L145 312" fill="none" stroke="#9aabba" strokeWidth="16" strokeLinecap="round"/>
-                  <path d="M142 312 L129 320" stroke="#263c52" strokeWidth="10" strokeLinecap="round"/>
-                  <path d="M233 222 Q248 201 276 210 L296 239 L269 260 L228 249Z" fill="url(#dxMetal)" stroke="#71869b" strokeWidth="3"/>
-                  <path d="M245 222 L270 232" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".8"/>
+                  <path d="M183 206 Q195 187 228 187 H267 Q292 191 304 220 L292 267 H217 Q194 249 183 206Z" fill="url(#dxMetal)" stroke="#788c9c" strokeWidth="4"/>
+                  <path d="M209 212 Q241 198 273 214" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".9"/>
+                  <circle cx="248" cy="235" r="8" fill="#168cf0" opacity=".9"/>
+                  <path d="M221 261 Q248 278 282 260" fill="none" stroke="#8397a7" strokeWidth="4" strokeLinecap="round"/>
+                  <!-- bent seated legs -->
+                  <path d="M222 263 Q247 274 272 284 L305 307" fill="none" stroke="#a9bac7" strokeWidth="25" strokeLinecap="round"/>
+                  <circle cx="275" cy="286" r="14" fill="#dce5ec" stroke="#718697" strokeWidth="4"/>
+                  <path d="M304 306 L345 307 L353 320 H297Z" fill="#34495c" stroke="#718697" strokeWidth="3" strokeLinejoin="round"/>
+                  <path d="M197 257 Q188 280 171 298 L146 303" fill="none" stroke="#a9bac7" strokeWidth="22" strokeLinecap="round"/>
+                  <circle cx="171" cy="298" r="12" fill="#dce5ec" stroke="#718697" strokeWidth="4"/>
+                  <path d="M146 303 L121 313 L112 323 H164 L173 312Z" fill="#34495c"/>
                 </g>
-                {/* robot head */}
+                <!-- rounded, complete robot head in clear side profile -->
                 <g className="dx-robot-head">
-                  <path d="M232 108 Q232 70 272 65 L306 72 Q328 82 325 115 L320 145 Q315 166 286 169 L255 161 Q234 151 232 128Z" fill="url(#dxMetal)" stroke="#71869b" strokeWidth="3"/>
-                  <path d="M249 102 Q277 83 310 101 L308 130 Q282 145 252 128Z" fill="#122c48"/>
-                  <ellipse cx="277" cy="115" rx="7" ry="8" fill="#55c4ff" className="dx-robot-eye"/>
-                  <ellipse cx="301" cy="114" rx="5" ry="6" fill="#55c4ff" className="dx-robot-eye"/>
-                  <path d="M261 146 Q282 155 304 141" fill="none" stroke="#6a849b" strokeWidth="3" strokeLinecap="round"/>
-                  <path d="M270 67 L270 52 L292 52 L292 70" fill="none" stroke="#71869b" strokeWidth="5" strokeLinecap="round"/>
-                  <circle cx="281" cy="48" r="7" fill="#168cf0" className="dx-robot-antenna"/>
-                  <path d="M233 116 L219 116" stroke="#71869b" strokeWidth="8" strokeLinecap="round"/>
-                  <path d="M324 115 L337 115" stroke="#71869b" strokeWidth="8" strokeLinecap="round"/>
+                  <path d="M218 99 Q218 65 252 57 Q293 48 316 76 Q329 93 323 124 Q318 153 286 164 L249 158 Q219 148 218 119Z" fill="url(#dxMetal)" stroke="#718596" strokeWidth="4"/>
+                  <path d="M237 92 Q270 70 310 91 L310 122 Q280 142 241 126Z" fill="url(#dxVisor)" stroke="#4d657a" strokeWidth="3"/>
+                  <ellipse cx="284" cy="106" rx="13" ry="10" fill="#65ceff" className="dx-robot-eye"/>
+                  <ellipse cx="287" cy="104" rx="4" ry="3" fill="#fff" opacity=".9"/>
+                  <path d="M251 145 Q278 157 303 139" fill="none" stroke="#718596" strokeWidth="4" strokeLinecap="round"/>
+                  <path d="M260 59 V43 H282 V60" fill="none" stroke="#718596" strokeWidth="5" strokeLinecap="round"/>
+                  <circle cx="271" cy="39" r="8" fill="#168cf0" className="dx-robot-antenna"/>
+                  <circle cx="220" cy="116" r="11" fill="#c4d1db" stroke="#718596" strokeWidth="3"/>
                 </g>
-                {/* robot arms typing */}
-                <g className="dx-robot-arm dx-arm-back">
-                  <path d="M285 190 Q320 199 338 226 L370 236" fill="none" stroke="#a9bac9" strokeWidth="19" strokeLinecap="round"/>
-                  <circle cx="338" cy="226" r="11" fill="#dce7ef" stroke="#71869b" strokeWidth="3"/>
-                  <path d="M370 236 L394 242" stroke="#a9bac9" strokeWidth="13" strokeLinecap="round"/>
-                  <path d="M391 240 L405 234 M391 244 L407 245" stroke="#71869b" strokeWidth="4" strokeLinecap="round"/>
+                <!-- two complete articulated arms, hands resting on keyboard -->
+                <g className="dx-arm-back">
+                  <path d="M291 185 Q322 194 337 220 L382 231" fill="none" stroke="#aebdca" strokeWidth="20" strokeLinecap="round"/>
+                  <circle cx="337" cy="220" r="12" fill="#dce5ec" stroke="#718697" strokeWidth="4"/>
+                  <path d="M381 231 L410 237" stroke="#b9c7d2" strokeWidth="14" strokeLinecap="round"/>
+                  <path d="M407 237 L419 231 M407 239 L421 243" stroke="#718697" strokeWidth="4" strokeLinecap="round"/>
                 </g>
-                <g className="dx-robot-arm dx-arm-front">
-                  <path d="M245 190 Q278 196 306 222 L352 241" fill="none" stroke="#d9e4ec" strokeWidth="21" strokeLinecap="round"/>
-                  <circle cx="306" cy="222" r="12" fill="#edf5fa" stroke="#71869b" strokeWidth="3"/>
-                  <path d="M350 241 L386 245" stroke="#c4d2de" strokeWidth="14" strokeLinecap="round"/>
-                  <path d="M383 243 L397 237 M383 247 L399 250" stroke="#71869b" strokeWidth="4" strokeLinecap="round"/>
+                <g className="dx-arm-front">
+                  <path d="M237 183 Q268 190 294 218 L365 242" fill="none" stroke="#dce5ec" strokeWidth="22" strokeLinecap="round"/>
+                  <circle cx="294" cy="218" r="13" fill="#eef3f7" stroke="#718697" strokeWidth="4"/>
+                  <path d="M363 242 L405 245" stroke="#cbd6df" strokeWidth="15" strokeLinecap="round"/>
+                  <path d="M402 244 L416 238 M402 248 L418 251" stroke="#718697" strokeWidth="4" strokeLinecap="round"/>
                 </g>
-                {/* desk */}
+                <!-- solid wooden desk -->
                 <g className="dx-desk">
-                  <path d="M345 210 H590 V230 H345Z" fill="url(#dxWood)"/>
-                  <path d="M365 230 L374 322 M565 230 L554 322" stroke="#704324" strokeWidth="13" strokeLinecap="round"/>
-                  <path d="M355 219 H584" stroke="#d39a68" strokeWidth="3" opacity=".7"/>
+                  <path d="M348 197 H596 V219 H348Z" fill="url(#dxWood)" stroke="#704426" strokeWidth="3"/>
+                  <path d="M359 219 L367 326 M577 219 L568 326" stroke="#75492b" strokeWidth="14" strokeLinecap="round"/>
+                  <path d="M352 205 H592" stroke="#dfb184" strokeWidth="3" opacity=".8"/>
+                  <path d="M368 326 H390 M545 326 H576" stroke="#75492b" strokeWidth="9" strokeLinecap="round"/>
                 </g>
-                {/* MacBook */}
+                <!-- open MacBook, with recognizable Apple mark on the lid -->
                 <g className="dx-macbook">
-                  <path d="M419 111 Q419 104 427 104 H524 Q532 104 532 112 V207 H419Z" fill="#9eafbd" stroke="#667b8d" strokeWidth="3"/>
-                  <path d="M426 112 H525 V197 H426Z" fill="#102944"/>
-                  <path d="M436 124 H476 M436 135 H491 M436 146 H465 M436 157 H488 M436 168 H458" stroke="#58bdff" strokeWidth="3" strokeLinecap="round" className="dx-code-line"/>
-                  <path d="M484 124 H510 M472 146 H512 M466 168 H505" stroke="#7ce0c3" strokeWidth="3" strokeLinecap="round" className="dx-code-line dx-code-line-two"/>
-                  <path d="M404 208 H548 L564 220 Q565 224 557 225 H393 Q385 224 390 219Z" fill="url(#dxMetal)" stroke="#71869b" strokeWidth="2"/>
-                  <path d="M448 214 H504" stroke="#71869b" strokeWidth="2" strokeLinecap="round"/>
-                  <path d="M474 153 C466 144 454 153 474 168 C494 153 482 144 474 153Z" fill="#dbe6ef" opacity=".9"/>
+                  <path d="M428 80 Q428 72 437 72 H535 Q544 72 544 81 V193 H428Z" fill="#aebbc5" stroke="#687d8e" strokeWidth="4"/>
+                  <path d="M437 81 H535 V184 H437Z" fill="#132d47"/>
+                  <path d="M449 96 H487 M449 108 H504 M449 120 H477 M449 132 H510 M449 144 H482 M449 156 H501" stroke="#58bfff" strokeWidth="3" strokeLinecap="round" className="dx-code-line"/>
+                  <path d="M490 96 H522 M486 120 H522 M493 144 H522" stroke="#83dfc5" strokeWidth="3" strokeLinecap="round" className="dx-code-line dx-code-line-two"/>
+                  <path d="M413 194 H555 L570 207 Q572 212 560 213 H402 Q391 212 396 207Z" fill="url(#dxMetal)" stroke="#687d8e" strokeWidth="3"/>
+                  <path d="M463 201 H508" stroke="#718596" strokeWidth="2" strokeLinecap="round"/>
+                  <path d="M478 112 C474 105 464 108 465 117 C466 125 474 132 478 135 C482 132 490 125 491 117 C492 108 482 105 478 112Z" fill="#e8eef3" opacity=".9"/>
                 </g>
-                <g className="dx-floating-code"><rect x="354" y="65" width="54" height="34" rx="8" fill="#eff8ff" stroke="#c9e6fb"/><path d="M368 77 L362 82 L368 87 M380 77 L386 82 L380 87 M393 77 L388 87" fill="none" stroke="#168cf0" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></g>
               </svg>
             </div>
           </div><div><p className="inner-lede">At Digitonix Experts, we believe great digital work starts with understanding the business behind the brief. Your website, brand, and marketing should work together to communicate value, earn trust, and make it easier for the right customers to take action.</p><p>We unite website development, WordPress and Shopify solutions, SEO, digital marketing, graphic design, branding, and app development in one connected service offering. Instead of treating each deliverable as a separate task, we look at the bigger picture: your audience, your positioning, your customer journey, and the outcomes your business needs. From the first discovery conversation to design, development, launch, and ongoing improvement, our focus is on clear communication, considered execution, and work that has a reason behind it. We aim to make the process collaborative and straightforward—so you understand what is being built, why it matters, and how each decision supports your goals.</p></div></div></section>
