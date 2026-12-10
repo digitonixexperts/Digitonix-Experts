@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import SiteFooter from "./components/SiteFooter";
 import MagneticGlowCursor from "./components/MagneticGlowCursor";
@@ -27,7 +28,25 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<DXChatbot /><SiteFooter /><MagneticGlowCursor /><SitePreloader /></body>
+      <head>
+        <Script id="gtm-data-layer" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5F264TQS"
+          strategy="afterInteractive"
+        />
+      </head>
+      <body>
+        {children}
+        <DXChatbot />
+        <SiteFooter />
+        <MagneticGlowCursor />
+        <SitePreloader />
+      </body>
     </html>
   );
 }
