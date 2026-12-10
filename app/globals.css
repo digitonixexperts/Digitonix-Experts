@@ -3213,3 +3213,91 @@ main p{overflow-wrap:break-word}
   .how-about-section .how-art-wheel,
   .how-about-section .how-art-core{left:calc(50% + 14px)}
 }
+
+
+/* Make all four orbit capability cards identical in size and box geometry */
+.how-about-section .how-art-wheel .how-art-panel{
+  box-sizing:border-box;
+  width:104px;
+  min-width:104px;
+  max-width:104px;
+  height:76px;
+  min-height:76px;
+  max-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:7px;
+  overflow:hidden;
+  border-radius:13px;
+}
+.how-about-section .how-art-wheel .how-art-panel-icon{
+  box-sizing:border-box;
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+}
+.how-about-section .how-art-wheel .how-art-panel>div:not(.how-art-mini-bars){
+  min-width:0;
+  flex:1 1 auto;
+}
+.how-about-section .how-art-wheel .how-art-panel b{
+  display:block;
+  font-size:8px;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.how-about-section .how-art-wheel .how-art-panel small{
+  display:block;
+  font-size:7px;
+  line-height:1.15;
+}
+.how-about-section .how-art-wheel .how-art-panel .how-art-status{
+  flex:0 0 5px;
+  width:5px;
+  height:5px;
+  margin-left:0;
+}
+.how-about-section .how-art-wheel .how-art-panel .how-art-mini-bars{
+  flex:0 0 19px;
+  width:19px;
+  height:19px;
+  gap:2px;
+}
+.how-about-section .how-art-wheel .how-art-panel .how-art-mini-bars i{
+  width:3px;
+}
+@media(max-width:720px){
+  .how-about-section .how-art-wheel .how-art-panel{
+    width:94px;
+    min-width:94px;
+    max-width:94px;
+    height:66px;
+    min-height:66px;
+    max-height:66px;
+    padding:6px;
+    gap:5px;
+  }
+}
+@media(max-width:460px){
+  .how-about-section .how-art-wheel .how-art-panel{
+    width:88px;
+    min-width:88px;
+    max-width:88px;
+    height:62px;
+    min-height:62px;
+    max-height:62px;
+    padding:5px;
+    gap:4px;
+  }
+  .how-about-section .how-art-wheel .how-art-panel-icon{
+    flex-basis:20px;
+    width:20px;
+    height:20px;
+    font-size:12px;
+  }
+}
