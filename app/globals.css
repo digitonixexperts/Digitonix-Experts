@@ -2871,3 +2871,39 @@ main p{overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){
   .how-home-section:before{animation:none}
 }
+
+
+/* Homepage How We Work — individual photo backgrounds for each process card */
+.how-home-section .how-stage-card{
+  overflow:hidden;
+  isolation:isolate;
+  background-color:#fff;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:cover;
+  border-color:rgba(255,255,255,.82);
+  box-shadow:0 14px 34px rgba(7,29,73,.10);
+}
+.how-home-section .how-stage-card:nth-child(1){
+  background-image:linear-gradient(110deg,rgba(255,255,255,.89),rgba(255,255,255,.78)),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85");
+}
+.how-home-section .how-stage-card:nth-child(2){
+  background-image:linear-gradient(110deg,rgba(255,255,255,.89),rgba(255,255,255,.78)),url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85");
+}
+.how-home-section .how-stage-card:nth-child(3){
+  background-image:linear-gradient(110deg,rgba(255,255,255,.89),rgba(255,255,255,.78)),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85");
+}
+.how-home-section .how-stage-card:nth-child(4){
+  background-image:linear-gradient(110deg,rgba(255,255,255,.89),rgba(255,255,255,.78)),url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85");
+}
+.how-home-section .how-stage-card:hover{
+  box-shadow:0 20px 42px rgba(7,29,73,.16);
+  background-position:center 46%;
+}
+.how-home-section .how-stage-card h3,
+.how-home-section .how-stage-card p,
+.how-home-section .how-stage-card .how-stage-top,
+.how-home-section .how-stage-card .how-stage-index{
+  position:relative;
+  z-index:1;
+}
