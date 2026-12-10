@@ -3175,3 +3175,15 @@ main p{overflow-wrap:break-word}
   .how-about-section .how-art-wheel,
   .how-about-section .how-art-wheel .how-art-panel{animation:none!important}
 }
+
+
+/* Keep the Digital Strategy card locked at the exact center while the orbit rotates */
+.how-about-section .how-art-core{
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  animation:howCoreFloatCentered 5.5s ease-in-out infinite;
+}
+@keyframes howCoreFloatCentered{
+  0%,100%{transform:translate(-50%,-50%) translateY(0) rotateX(0) rotateY(0)}
+  50%{transform:translate(-50%,-50%) translateY(-5px) rotateX(2deg) rotateY(-2deg)}
+}
