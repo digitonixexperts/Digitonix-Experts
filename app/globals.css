@@ -3333,3 +3333,9 @@ main p{overflow-wrap:break-word}
  .dx-service-chip i{width:27px;height:27px;flex-basis:27px;font-size:15px;border-radius:8px}
 }
 @media(prefers-reduced-motion:reduce){.dx-marquee-track,.dx-service-chip i{animation:none!important;transform:none!important}}
+
+/* Highlight the correct Digitonix Experts brand name in the welcome marquee */
+.dx-welcome-track .dx-welcome-brand{
+  color:#35a8ff;
+  text-shadow:0 0 10px rgba(53,168,255,.55),0 0 24px rgba(53,168,255,.32);
+}
