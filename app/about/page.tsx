@@ -17,7 +17,19 @@ export default function AboutPage() {
               <div className="about-hero-points"><span><b>01</b> Strategy-led solutions</span><span><b>02</b> Growth & ROI focused</span><span><b>03</b> Built around your business</span></div>
             </div>
             <Link className="button button-blue" href="/contact">Let’s work together <span>↗</span></Link></div>
-          <div className="inner-hero-image"><img src="/digitonix-office.webp" alt="Digitonix Experts office and collaborative workspace"/></div>
+          <div className="inner-hero-image dx-block-hero" role="img" aria-label="3D animated blue, cream and black blocks assembling the Digitonix Experts DX logo">
+            <div className="dx-block-stage">
+              <div className="dx-block-cube-field" aria-hidden="true">
+                <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
+              </div>
+              <div className="dx-block-logo-card">
+                <div className="dx-block-logo-wrap"><img src="/icon.svg" alt="DX"/></div>
+                <div className="dx-block-wordmark"><span>DIGITONIX</span><span>EXPERTS</span></div>
+                <div className="dx-block-caption">DIGITAL EXPERTISE. BUILT AROUND YOU.</div>
+              </div>
+              <div className="dx-block-floor" aria-hidden="true"/>
+            </div>
+          </div>
         </div>
       </section>
       <section className="about-why-section">
