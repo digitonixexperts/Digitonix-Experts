@@ -3104,9 +3104,9 @@ main p{overflow-wrap:break-word}
 }
 
 
-/* DX core orbit: smaller circular path, with the Digital Strategy card locked at its exact center */
+/* DX strategy centerpiece: large circular track around the centered strategy card */
 .how-about-section .how-artwork{
-  min-height:430px;
+  min-height:500px;
   overflow:hidden;
   position:relative;
 }
@@ -3114,51 +3114,40 @@ main p{overflow-wrap:break-word}
 .how-about-section .how-art-orbit-b,
 .how-about-section .how-art-orbit-c{display:none}
 .how-about-section .how-art-core{
-  position:absolute;
-  z-index:5;
-  left:50%;
-  top:50%;
-  width:130px;
-  min-height:112px;
-  padding:12px 10px;
-  border-radius:18px;
-  transform:translate(-50%,-50%);
+  position:absolute;z-index:6;left:50%;top:50%;
+  width:156px;min-height:132px;padding:14px 12px;
+  border-radius:20px;transform:translate(-50%,-50%);
 }
 .how-about-section .how-art-core-mark{
-  width:39px;height:39px;padding:5px;border-radius:12px;
+  width:43px;height:43px;padding:6px;border-radius:13px;
 }
-.how-about-section .how-art-core strong{font-size:14px;line-height:1.1}
-.how-about-section .how-art-core small{font-size:8px}
+.how-about-section .how-art-core strong{font-size:15px;line-height:1.12}
+.how-about-section .how-art-core small{font-size:9px}
 .how-about-section .how-art-wheel{
-  position:absolute;
-  z-index:4;
-  width:208px;height:208px;
-  left:50%;top:50%;right:auto;bottom:auto;inset:auto;
-  margin:0;
-  transform:translate(-50%,-50%);
-  transform-origin:50% 50%;
-  animation:howWheelRevolve 28s linear infinite;
-  will-change:transform;
+  position:absolute;z-index:4;width:330px;height:330px;
+  left:50%;top:50%;right:auto;bottom:auto;inset:auto;margin:0;
+  transform:translate(-50%,-50%);transform-origin:50% 50%;
+  animation:howWheelRevolve 30s linear infinite;will-change:transform;
 }
 .how-about-section .how-art-wheel:before{
   content:"";position:absolute;width:100%;height:100%;left:50%;top:50%;
-  border:1px dashed rgba(8,102,198,.28);border-radius:50%;
+  border:1px dashed rgba(8,102,198,.3);border-radius:50%;
   transform:translate(-50%,-50%);
-  box-shadow:0 0 0 4px rgba(8,102,198,.018);
+  box-shadow:0 0 0 7px rgba(8,102,198,.025),0 0 35px rgba(8,102,198,.07);
 }
 @keyframes howWheelRevolve{
   from{transform:translate(-50%,-50%) rotate(0deg)}
   to{transform:translate(-50%,-50%) rotate(360deg)}
 }
 .how-about-section .how-art-wheel .how-art-panel{
-  position:absolute;width:86px;min-width:86px;min-height:62px;
-  padding:7px 6px;gap:4px;border-radius:11px;
-  animation:howWheelCounter 28s linear infinite;
+  position:absolute;width:104px;min-width:104px;min-height:72px;
+  padding:9px 8px;gap:5px;border-radius:13px;
+  animation:howWheelCounter 30s linear infinite;
   transform-origin:center center;will-change:transform;
 }
-.how-about-section .how-art-wheel .how-art-panel b{font-size:8px;line-height:1.12}
-.how-about-section .how-art-wheel .how-art-panel small{font-size:7px;line-height:1.15}
-.how-about-section .how-art-wheel .how-art-panel-icon{font-size:14px}
+.how-about-section .how-art-wheel .how-art-panel b{font-size:9px;line-height:1.15}
+.how-about-section .how-art-wheel .how-art-panel small{font-size:7px;line-height:1.2}
+.how-about-section .how-art-wheel .how-art-panel-icon{font-size:16px}
 @keyframes howWheelCounter{
   from{transform:translate(-50%,-50%) rotate(0deg)}
   to{transform:translate(-50%,-50%) rotate(-360deg)}
@@ -3170,17 +3159,17 @@ main p{overflow-wrap:break-word}
 .how-about-section .how-artwork:hover .how-art-wheel,
 .how-about-section .how-artwork:hover .how-art-wheel .how-art-panel{animation-play-state:running}
 @media(max-width:720px){
-  .how-about-section .how-artwork{min-height:370px;width:100%;margin:0;transform:none}
-  .how-about-section .how-art-core{width:120px;min-height:104px;padding:10px 8px}
-  .how-about-section .how-art-core-mark{width:35px;height:35px}
-  .how-about-section .how-art-wheel{width:196px;height:196px;max-width:none}
-  .how-about-section .how-art-wheel .how-art-panel{width:80px;min-width:80px;min-height:58px;padding:6px 5px;gap:3px}
+  .how-about-section .how-artwork{min-height:440px;width:100%;margin:0;transform:none}
+  .how-about-section .how-art-core{width:142px;min-height:122px;padding:12px 10px}
+  .how-about-section .how-art-core-mark{width:39px;height:39px}
+  .how-about-section .how-art-wheel{width:286px;height:286px;max-width:none}
+  .how-about-section .how-art-wheel .how-art-panel{width:94px;min-width:94px;min-height:66px;padding:8px 7px;gap:4px}
 }
 @media(max-width:460px){
-  .how-about-section .how-artwork{min-height:350px}
-  .how-about-section .how-art-core{width:114px;min-height:100px}
-  .how-about-section .how-art-wheel{width:188px;height:188px}
-  .how-about-section .how-art-wheel .how-art-panel{width:76px;min-width:76px;min-height:56px}
+  .how-about-section .how-artwork{min-height:410px}
+  .how-about-section .how-art-core{width:136px;min-height:116px}
+  .how-about-section .how-art-wheel{width:266px;height:266px}
+  .how-about-section .how-art-wheel .how-art-panel{width:88px;min-width:88px;min-height:62px}
 }
 @media(prefers-reduced-motion:reduce){
   .how-about-section .how-art-wheel,
