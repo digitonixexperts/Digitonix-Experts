@@ -24,6 +24,9 @@ export default function AboutPage() {
                 <div className="dx-block-cube-field" aria-hidden="true">
                   <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
                 </div>
+                <div className="dx-block-settled-pile" aria-hidden="true">
+                  <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
+                </div>
                 <div className="dx-assembled-brand" aria-hidden="true">
                   <span className="dx-word-experts">EXPERTS</span>
                   <span className="dx-word-digitonix">DIGITONIX</span>
