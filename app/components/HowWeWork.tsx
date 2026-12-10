@@ -23,7 +23,7 @@ function StageIcon({ type }: { type: Stage["icon"] }) {
 function RevealStages({ detailed }: { detailed: boolean }) {
   return <div className={detailed ? "how-stage-grid how-stage-grid-detailed" : "how-stage-grid"}>
     {stages.map((stage) => <article className="how-stage-card how-reveal" key={stage.number}>
-      <div className="how-stage-top"><span className="how-stage-number">{stage.number}</span><span className="how-stage-icon"><StageIcon type={stage.icon}/></span></div>
+      <div className="how-stage-top"><span className="how-stage-number">{stage.number}</span></div>
       <h3>{detailed && stage.number === "01" ? "Discover & Understand" : detailed && stage.number === "02" ? "Strategize & Plan" : detailed && stage.number === "03" ? "Design & Develop" : detailed && stage.number === "04" ? "Launch & Grow" : stage.title}</h3>
       <p>{detailed ? stage.detail : stage.short}</p>
       <span className="how-stage-index">{stage.number} <i/> {detailed ? "OUR APPROACH" : "THE PROCESS"}</span>
