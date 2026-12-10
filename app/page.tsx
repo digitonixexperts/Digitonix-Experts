@@ -112,7 +112,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="trust-strip"><div className="container trust-inner"><span>YOUR DIGITAL GROWTH TEAM</span><b>DESIGN</b><i>✳</i><b>DEVELOPMENT</b><i>✳</i><b>MARKETING</b><i>✳</i><b>STRATEGY</b></div></section>
+      <section className="dx-marquee-stack" aria-label="Digitonix Experts services">
+        <div className="dx-welcome-marquee"><div className="dx-marquee-track dx-welcome-track"><span>WELCOME TO DIGITONIX EXPERTS</span><i>✦</i><span>YOUR GLOBAL DIGITAL PARTNER</span><i>✦</i><span>WELCOME TO DIGITONIX EXPERTS</span><i>✦</i><span>YOUR GLOBAL DIGITAL PARTNER</span><i>✦</i></div></div>
+        <div className="dx-services-marquee"><div className="dx-marquee-track dx-services-track"><span>WEB DESIGN</span><i>✦</i><span>WEB DEVELOPMENT</span><i>✦</i><span>GRAPHIC DESIGN</span><i>✦</i><span>GRANT WRITING</span><i>✦</i><span>eBOOKS & PUBLISHING</span><i>✦</i><span>SHOPIFY</span><i>✦</i><span>AMAZON</span><i>✦</i><span>E-COMMERCE</span><i>✦</i><span>WORDPRESS</span><i>✦</i><span>SEO</span><i>✦</i><span>DIGITAL MARKETING</span><i>✦</i><span>SOCIAL MEDIA</span><i>✦</i><span>BRANDING</span><i>✦</i><span>APP DEVELOPMENT</span><i>✦</i><span>VIDEO EDITING</span><i>✦</i><span>WEB DESIGN</span><i>✦</i><span>WEB DEVELOPMENT</span><i>✦</i><span>GRAPHIC DESIGN</span><i>✦</i><span>GRANT WRITING</span><i>✦</i><span>eBOOKS & PUBLISHING</span><i>✦</i><span>SHOPIFY</span><i>✦</i><span>AMAZON</span><i>✦</i><span>E-COMMERCE</span><i>✦</i><span>WORDPRESS</span><i>✦</i><span>SEO</span><i>✦</i><span>DIGITAL MARKETING</span><i>✦</i><span>SOCIAL MEDIA</span><i>✦</i><span>BRANDING</span><i>✦</i><span>APP DEVELOPMENT</span><i>✦</i><span>VIDEO EDITING</span><i>✦</i></div></div>
+      </section>
 
       <section className="section services-section" id="services">
         <div className="container">
