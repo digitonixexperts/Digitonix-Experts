@@ -22,14 +22,12 @@ export default function AboutPage() {
               <div className="dx-glass-chamber">
                 <div className="dx-glass-edge dx-glass-edge-top"/>
                 <div className="dx-block-cube-field" aria-hidden="true">
-                  <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
+                  <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
                 </div>
-                <div className="dx-assembled-words" aria-hidden="true">
+                <div className="dx-assembled-brand" aria-hidden="true">
                   <span className="dx-word-experts">EXPERTS</span>
                   <span className="dx-word-digitonix">DIGITONIX</span>
-                </div>
-                <div className="dx-pixel-mark" aria-hidden="true">
-                  {["1111010001","1000110101","1000100101","1000100101","1000100101","1000110101","1111010001"].map((line,row)=>line.split("").map((bit,col)=><i key={row+"-"+col} className={bit==="1"?"is-filled":""}/>))}
+                  <img className="dx-exact-mark" src="/dx-mark.svg" alt="" />
                 </div>
                 <div className="dx-glass-floor"/>
                 <div className="dx-glass-edge dx-glass-edge-bottom"/>
