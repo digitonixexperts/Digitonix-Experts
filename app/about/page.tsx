@@ -82,17 +82,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="about-approach-section">
-        <div className="container about-approach-grid">
-          <div><div className="eyebrow"><span className="eyebrow-line"/> HOW WE WORK</div><h2>Professional from the first conversation to the final handover.</h2><p>Good outcomes come from a process that is organized, collaborative, and easy to understand. We keep the work moving through clear stages, with room for feedback and thoughtful decisions along the way.</p></div>
-          <div className="about-process-list">
-            <article><span>01</span><div><h3>Discover</h3><p>We learn about your business, audience, priorities, and what success should look like.</p></div></article>
-            <article><span>02</span><div><h3>Plan</h3><p>We define the scope, direction, and practical next steps before moving into execution.</p></div></article>
-            <article><span>03</span><div><h3>Create & build</h3><p>We bring the strategy to life through considered design, development, and implementation.</p></div></article>
-            <article><span>04</span><div><h3>Review & refine</h3><p>We gather feedback, make refinements, and prepare the work for a confident launch.</p></div></article>
-          </div>
-        </div>
-      </section>
       <section className="inner-values"><div className="container"><div className="eyebrow eyebrow-light"><span className="eyebrow-line"/> WHAT GUIDES US</div><h2>A better digital outcome starts with<br/><em>a better partnership.</em></h2><div className="inner-values-grid"><article><b>01</b><h3>Listen first</h3><p>We ask thoughtful questions, understand your market, and get clear on the people you need to reach.</p></article><article><b>02</b><h3>Think clearly</h3><p>We turn insights into a focused plan, then align design and technology with real business priorities.</p></article><article><b>03</b><h3>Build together</h3><p>We value transparent updates, useful feedback, and a process that keeps you involved at every stage.</p></article></div></div></section>
       <section className="inner-cta"><div className="container inner-cta-row"><div><div className="eyebrow"><span className="eyebrow-line"/> READY TO GET STARTED?</div><h2>Let’s make something<br/><span>that moves you forward.</span></h2></div><Link className="button button-blue" href="/contact">Tell us about your project ↗</Link></div></section>
 </main>
