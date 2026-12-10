@@ -63,7 +63,7 @@ export default function AboutPage() {
             <div className="dx-robot-scene" role="img" aria-label="Animated robot coding at a wooden desk on a brown chair with a MacBook">
               <svg viewBox="0 0 620 360" className="dx-robot-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A friendly silver robot seated on a wooden chair, typing on an Apple MacBook at a wooden desk">
                 <defs>
-                  <linearGradient id="dxWood" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#bd8758"/><stop offset=".55" stopColor="#95603a"/><stop offset="1" stopColor="#704426"/></linearGradient>
+                  <linearGradient id="dxWood" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#75472d"/><stop offset=".55" stopColor="#4b2c1c"/><stop offset="1" stopColor="#2b190f"/></linearGradient>
                   <linearGradient id="dxMetal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".48" stopColor="#dce5ec"/><stop offset="1" stopColor="#91a3b2"/></linearGradient>
                   <linearGradient id="dxVisor" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#183d5c"/><stop offset="1" stopColor="#071a2d"/></linearGradient>
                   <filter id="dxShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -104,19 +104,6 @@ export default function AboutPage() {
                   <circle cx="271" cy="39" r="8" fill="#168cf0" className="dx-robot-antenna"/>
                   <circle cx="220" cy="116" r="11" fill="#c4d1db" stroke="#718596" strokeWidth="3"/>
                 </g>
-                {/*two complete articulated arms, hands resting on keyboard*/}
-                <g className="dx-arm-back">
-                  <path d="M291 185 Q322 194 337 220 L382 231" fill="none" stroke="#aebdca" strokeWidth="20" strokeLinecap="round"/>
-                  <circle cx="337" cy="220" r="12" fill="#dce5ec" stroke="#718697" strokeWidth="4"/>
-                  <path d="M381 231 L410 237" stroke="#b9c7d2" strokeWidth="14" strokeLinecap="round"/>
-                  <path d="M407 237 L419 231 M407 239 L421 243" stroke="#718697" strokeWidth="4" strokeLinecap="round"/>
-                </g>
-                <g className="dx-arm-front">
-                  <path d="M237 183 Q268 190 294 218 L365 242" fill="none" stroke="#dce5ec" strokeWidth="22" strokeLinecap="round"/>
-                  <circle cx="294" cy="218" r="13" fill="#eef3f7" stroke="#718697" strokeWidth="4"/>
-                  <path d="M363 242 L405 245" stroke="#cbd6df" strokeWidth="15" strokeLinecap="round"/>
-                  <path d="M402 244 L416 238 M402 248 L418 251" stroke="#718697" strokeWidth="4" strokeLinecap="round"/>
-                </g>
                 {/*solid wooden desk*/}
                 <g className="dx-desk">
                   <path d="M348 197 H596 V219 H348Z" fill="url(#dxWood)" stroke="#704426" strokeWidth="3"/>
@@ -124,15 +111,39 @@ export default function AboutPage() {
                   <path d="M352 205 H592" stroke="#dfb184" strokeWidth="3" opacity=".8"/>
                   <path d="M368 326 H390 M545 326 H576" stroke="#75492b" strokeWidth="9" strokeLinecap="round"/>
                 </g>
-                {/*open MacBook, with recognizable Apple mark on the lid*/}
+                {/* Open silver MacBook: polished outer lid and Apple mark face the viewer; screen stays open toward the robot. */}
                 <g className="dx-macbook">
-                  <path d="M428 80 Q428 72 437 72 H535 Q544 72 544 81 V193 H428Z" fill="#aebbc5" stroke="#687d8e" strokeWidth="4"/>
-                  <path d="M437 81 H535 V184 H437Z" fill="#132d47"/>
-                  <path d="M449 96 H487 M449 108 H504 M449 120 H477 M449 132 H510 M449 144 H482 M449 156 H501" stroke="#58bfff" strokeWidth="3" strokeLinecap="round" className="dx-code-line"/>
-                  <path d="M490 96 H522 M486 120 H522 M493 144 H522" stroke="#83dfc5" strokeWidth="3" strokeLinecap="round" className="dx-code-line dx-code-line-two"/>
+                  <path d="M428 80 Q428 72 437 72 H535 Q544 72 544 81 V193 H428Z" fill="url(#dxMetal)" stroke="#687d8e" strokeWidth="4"/>
+                  <path d="M438 82 H534 V183 H438Z" fill="#c8d2da" opacity=".38"/>
+                  <path d="M478 119 C473 111 462 114 463 124 C464 132 473 141 478 144 C483 141 492 132 493 124 C494 114 483 111 478 119Z" fill="#718596" opacity=".9"/>
+                  <path d="M487 112 C490 107 494 106 498 106 C497 111 493 115 488 116Z" fill="#718596" opacity=".9"/>
                   <path d="M413 194 H555 L570 207 Q572 212 560 213 H402 Q391 212 396 207Z" fill="url(#dxMetal)" stroke="#687d8e" strokeWidth="3"/>
                   <path d="M463 201 H508" stroke="#718596" strokeWidth="2" strokeLinecap="round"/>
-                  <path d="M478 112 C474 105 464 108 465 117 C466 125 474 132 478 135 C482 132 490 125 491 117 C492 108 482 105 478 112Z" fill="#e8eef3" opacity=".9"/>
+                  <path d="M420 198 H550" stroke="#7d8e9b" strokeWidth="1.5" opacity=".55"/>
+                </g>
+                              
+                {/* Two articulated arms and two distinct hands typing on the keyboard. */}
+                <g className="dx-arm-back">
+                  <path d="M291 185 Q322 181 342 193 L395 197" fill="none" stroke="#aebdca" strokeWidth="19" strokeLinecap="round"/>
+                  <circle cx="342" cy="193" r="12" fill="#dce5ec" stroke="#718697" strokeWidth="4"/>
+                  <path d="M391 196 Q405 191 417 198 L429 201" fill="none" stroke="#b9c7d2" strokeWidth="13" strokeLinecap="round"/>
+                  <g className="dx-hand-back">
+                    <path d="M411 197 Q420 190 430 196 L434 201 Q430 206 419 205Z" fill="#dce5ec" stroke="#718697" strokeWidth="2.5"/>
+                    <path className="dx-finger dx-finger-b1" d="M418 197 L420 190 Q422 187 424 190 L425 198" fill="none" stroke="#718697" strokeWidth="3.2" strokeLinecap="round"/>
+                    <path className="dx-finger dx-finger-b2" d="M424 198 L428 191 Q431 189 432 193 L430 201" fill="none" stroke="#718697" strokeWidth="3.2" strokeLinecap="round"/>
+                    <path d="M416 202 L411 205" stroke="#718697" strokeWidth="3" strokeLinecap="round"/>
+                  </g>
+                </g>
+                <g className="dx-arm-front">
+                  <path d="M237 183 Q268 180 294 193 L374 199" fill="none" stroke="#dce5ec" strokeWidth="21" strokeLinecap="round"/>
+                  <circle cx="294" cy="193" r="13" fill="#eef3f7" stroke="#718697" strokeWidth="4"/>
+                  <path d="M370 198 Q385 192 399 199 L415 203" fill="none" stroke="#cbd6df" strokeWidth="14" strokeLinecap="round"/>
+                  <g className="dx-hand-front">
+                    <path d="M398 199 Q409 193 420 199 L425 205 Q419 210 405 207Z" fill="#eef3f7" stroke="#718697" strokeWidth="2.5"/>
+                    <path className="dx-finger dx-finger-f1" d="M405 199 L407 191 Q410 188 412 192 L412 201" fill="none" stroke="#718697" strokeWidth="3.2" strokeLinecap="round"/>
+                    <path className="dx-finger dx-finger-f2" d="M412 200 L416 192 Q419 190 421 194 L418 204" fill="none" stroke="#718697" strokeWidth="3.2" strokeLinecap="round"/>
+                    <path className="dx-finger dx-finger-f3" d="M402 204 L397 208" fill="none" stroke="#718697" strokeWidth="3" strokeLinecap="round"/>
+                  </g>
                 </g>
               </svg>
             </div>
