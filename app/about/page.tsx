@@ -60,19 +60,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="section inner-story"><div className="container inner-story-grid"><div className="inner-story-intro"><div><div className="eyebrow"><span className="eyebrow-line"/> WHO WE ARE</div><h2>A strategic partner for<br/><span>your next stage of growth.</span></h2></div>
-            <div className="dx-robot-scene dx-brand-visual" role="img" aria-label="Animated three-dimensional Digitonix Experts DX brand emblem with orbiting digital service elements">
-              <div className="dx-brand-aura"/>
-              <div className="dx-brand-orbit dx-brand-orbit-one"><span className="dx-orbit-node"/></div>
-              <div className="dx-brand-orbit dx-brand-orbit-two"><span className="dx-orbit-node"/></div>
-              <div className="dx-brand-emblem">
-                <div className="dx-brand-emblem-face"><img src="/icon.svg" alt="Digitonix Experts DX logo"/></div>
-                <span className="dx-brand-emblem-edge"/>
-              </div>
-              <div className="dx-brand-chip dx-brand-chip-one"><i>✦</i><span><b>WEB DESIGN</b><small>Digital experiences</small></span></div>
-              <div className="dx-brand-chip dx-brand-chip-two"><i>↗</i><span><b>SEO GROWTH</b><small>More visibility</small></span></div>
-              <div className="dx-brand-chip dx-brand-chip-three"><i>◎</i><span><b>BRANDING</b><small>Stronger identity</small></span></div>
-              <div className="dx-brand-chip dx-brand-chip-four"><i>⌘</i><span><b>STRATEGY</b><small>Built to perform</small></span></div>
-            </div>
+            <div className="dx-robot-scene" role="img" aria-label="White humanoid robot working on a laptop in a bright office"><img src="https://www.ccaioinstitute.com/wp-content/uploads/2024/07/ccaio-adapt.jpg" alt="White humanoid robot working on a laptop" style={{width:"100%",height:"100%",objectFit:"contain",display:"block"}} /></div>
           </div><div><p className="inner-lede">At Digitonix Experts, we believe great digital work starts with understanding the business behind the brief. Your website, brand, and marketing should work together to communicate value, earn trust, and make it easier for the right customers to take action.</p><p>We unite website development, WordPress and Shopify solutions, SEO, digital marketing, graphic design, branding, and app development in one connected service offering. Instead of treating each deliverable as a separate task, we look at the bigger picture: your audience, your positioning, your customer journey, and the outcomes your business needs. From the first discovery conversation to design, development, launch, and ongoing improvement, our focus is on clear communication, considered execution, and work that has a reason behind it. We aim to make the process collaborative and straightforward—so you understand what is being built, why it matters, and how each decision supports your goals.</p></div></div></section>
       <HowWeWork variant="about" />
       <section className="about-purpose-section">
