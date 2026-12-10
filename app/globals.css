@@ -2926,3 +2926,55 @@ main p{overflow-wrap:break-word}
   background-image:linear-gradient(110deg,rgba(255,255,255,.78),rgba(255,255,255,.66)),url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=88");
   background-position:center 50%;
 }
+
+
+/* High-contrast process cards: distinct photography with readable white typography */
+.how-home-section .how-stage-card{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-blend-mode:normal;
+  box-shadow:0 16px 38px rgba(4,16,36,.24);
+}
+.how-home-section .how-stage-card:nth-child(1){
+  background-image:linear-gradient(115deg,rgba(5,18,39,.84),rgba(5,18,39,.68)),url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=90");
+  background-position:center 48%;
+}
+.how-home-section .how-stage-card:nth-child(2){
+  background-image:linear-gradient(115deg,rgba(5,18,39,.84),rgba(5,18,39,.68)),url("https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1100&q=90");
+  background-position:center 48%;
+}
+.how-home-section .how-stage-card:nth-child(3){
+  background-image:linear-gradient(115deg,rgba(5,18,39,.84),rgba(5,18,39,.68)),url("https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1100&q=90");
+  background-position:center 48%;
+}
+.how-home-section .how-stage-card:nth-child(4){
+  background-image:linear-gradient(115deg,rgba(5,18,39,.84),rgba(5,18,39,.68)),url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=90");
+  background-position:center 48%;
+}
+.how-home-section .how-stage-card h3{
+  color:#fff;
+  font-weight:850;
+  text-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+.how-home-section .how-stage-card p{
+  color:rgba(255,255,255,.96);
+  font-weight:600;
+  text-shadow:0 1px 8px rgba(0,0,0,.42);
+}
+.how-home-section .how-stage-card .how-stage-number{
+  color:rgba(255,255,255,.86);
+  text-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.how-home-section .how-stage-card .how-stage-index{
+  color:rgba(255,255,255,.78);
+  font-weight:850;
+}
+.how-home-section .how-stage-card .how-stage-index i{
+  background:rgba(255,255,255,.7);
+}
+.how-home-section .how-stage-card:hover{
+  border-color:rgba(255,255,255,.5);
+  box-shadow:0 22px 48px rgba(4,16,36,.32);
+}
