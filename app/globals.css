@@ -3339,3 +3339,39 @@ main p{overflow-wrap:break-word}
   color:#35a8ff;
   text-shadow:0 0 10px rgba(53,168,255,.55),0 0 24px rgba(53,168,255,.32);
 }
+
+
+/* Animated coding robot scene in the About page's Who We Are section */
+.inner-story-grid{align-items:start}
+.inner-story-intro{min-width:0}
+.dx-robot-scene{
+  width:min(100%,560px);height:300px;margin:28px 0 0;
+  background:#fff;overflow:hidden;position:relative;
+  isolation:isolate;
+}
+.dx-robot-svg{display:block;width:100%;height:100%;overflow:visible}
+.dx-robot-head{transform-box:fill-box;transform-origin:55% 90%;animation:dxRobotLook 4.8s ease-in-out infinite}
+.dx-robot-body{transform-box:fill-box;transform-origin:50% 50%;animation:dxRobotBreathe 3.6s ease-in-out infinite}
+.dx-arm-front{transform-box:fill-box;transform-origin:20% 20%;animation:dxRobotType .48s ease-in-out infinite alternate}
+.dx-arm-back{transform-box:fill-box;transform-origin:20% 20%;animation:dxRobotType .58s ease-in-out infinite alternate-reverse}
+.dx-robot-eye{animation:dxRobotBlink 4.2s infinite}
+.dx-robot-antenna{transform-box:fill-box;transform-origin:center;animation:dxAntennaPulse 2s ease-in-out infinite}
+.dx-code-line{animation:dxCodeFlicker 1.8s steps(2,end) infinite}
+.dx-code-line-two{animation-delay:.45s}
+.dx-floating-code{transform-box:fill-box;transform-origin:center;animation:dxCodeFloat 3.8s ease-in-out infinite}
+.dx-macbook{transform-box:fill-box;transform-origin:50% 100%;animation:dxLaptopGlow 3.5s ease-in-out infinite}
+@keyframes dxRobotLook{0%,100%{transform:rotate(0)}40%{transform:rotate(-3deg)}55%{transform:rotate(1deg)}}
+@keyframes dxRobotBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes dxRobotType{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(3deg) translateY(4px)}}
+@keyframes dxRobotBlink{0%,45%,49%,100%{opacity:1}47%{opacity:.12}}
+@keyframes dxAntennaPulse{0%,100%{filter:drop-shadow(0 0 1px #168cf0)}50%{filter:drop-shadow(0 0 7px #168cf0)}}
+@keyframes dxCodeFlicker{0%,100%{opacity:1}50%{opacity:.38}}
+@keyframes dxCodeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes dxLaptopGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(22,140,240,0))}50%{filter:drop-shadow(0 0 7px rgba(22,140,240,.22))}}
+@media(max-width:800px){
+  .inner-story-grid{grid-template-columns:1fr;gap:22px}
+  .dx-robot-scene{margin-top:18px;height:auto;aspect-ratio:620/360;max-width:560px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dx-robot-head,.dx-robot-body,.dx-arm-front,.dx-arm-back,.dx-robot-eye,.dx-robot-antenna,.dx-code-line,.dx-floating-code,.dx-macbook{animation:none!important}
+}
