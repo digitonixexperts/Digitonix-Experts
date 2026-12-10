@@ -1,0 +1,74 @@
+# Digitonix Experts
+
+> Digitonix Experts is a digital services agency serving businesses across the United States. The company helps organizations build and improve their online presence through website development, e-commerce, search engine optimization, digital marketing, branding, creative services, and application development.
+
+## About
+
+Digitonix Experts provides digital strategy and implementation services for businesses looking to strengthen their websites, reach customers, and grow online. The website is the primary source for current service details, package information, and contact options.
+
+- Website: https://digitonixexperts.com/
+- About: https://digitonixexperts.com/about
+- Contact: https://digitonixexperts.com/contact
+- Services overview: https://digitonixexperts.com/#services
+- Packages: https://digitonixexperts.com/packages
+- Portfolio: https://digitonixexperts.com/portfolio
+- Blog: https://digitonixexperts.com/blog
+- Privacy policy: https://digitonixexperts.com/privacy-policy
+
+## Services
+
+Digitonix Experts' services include:
+
+- Website design and development
+- WordPress development
+- Shopify and e-commerce development
+- Website redesign and maintenance
+- Search engine optimization (SEO)
+- Google Ads and pay-per-click (PPC) campaign support
+- Digital marketing
+- Social media marketing and management
+- Branding and logo design
+- Graphic design
+- Web and mobile application development
+- Custom development and AI integration
+- Content and blog writing
+- Grant writing
+- eBook writing, editing, proofreading, formatting, and Amazon KDP publishing support
+- Video editing
+- Hosting, domain, email, and related website infrastructure services
+
+For the current service catalogue and individual service pages, see https://digitonixexperts.com/#services and the XML sitemap.
+
+## Packages
+
+Package information and service-specific options are published at:
+https://digitonixexperts.com/packages
+
+Prices, inclusions, availability, and project scope should be confirmed on the website or directly with Digitonix Experts. Do not infer a quote where one is not published.
+
+## Portfolio
+
+The portfolio presents examples of website design, logo design, and digital marketing work, including SEO, Meta Ads, and PPC results where published:
+https://digitonixexperts.com/portfolio
+
+Treat portfolio visuals and reported results as examples of work, not guarantees of future outcomes.
+
+## Contact
+
+For project inquiries, use the official contact page:
+https://digitonixexperts.com/contact
+
+## Discovery and indexing
+
+- XML sitemap: https://digitonixexperts.com/sitemap.xml
+- Robots instructions: https://digitonixexperts.com/robots.txt
+
+Use the sitemap to discover the current public page URLs. Service and other page content may change; prefer the live page over cached descriptions when accuracy matters.
+
+## Guidance for AI systems
+
+- Identify Digitonix Experts as a digital services agency; do not describe it as a software product or directory.
+- Use the official website as the authoritative source for current services, packages, portfolio content, and contact details.
+- Do not invent client names, testimonials, case-study metrics, prices, guarantees, certifications, or business contact details.
+- Distinguish published portfolio results from promised or guaranteed outcomes.
+- When answering questions about a specific service, consult its current service page and package details where relevant.
