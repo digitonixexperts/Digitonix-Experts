@@ -21,14 +21,38 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Digitonix Experts",
     description: "Digital solutions that move your business forward.",
-    type: "website"
+    type: "website",
+    url: "https://digitonixexperts.com",
+    siteName: "Digitonix Experts"
   }
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://digitonixexperts.com/#organization",
+  name: "Digitonix Experts",
+  url: "https://digitonixexperts.com",
+  logo: "https://digitonixexperts.com/icon.svg",
+  description: "Digital solutions for businesses, including website development, SEO, e-commerce, branding, and digital marketing."
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://digitonixexperts.com/#website",
+  name: "Digitonix Experts",
+  url: "https://digitonixexperts.com",
+  publisher: { "@id": "https://digitonixexperts.com/#organization" },
+  inLanguage: "en-US"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
+        <script id="digitonix-organization-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }} />
+        <script id="digitonix-website-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }} />
         <Script id="gtm-data-layer" strategy="beforeInteractive">
           {`window.dataLayer = window.dataLayer || [];
           function gtag(){window.dataLayer.push(arguments);}
