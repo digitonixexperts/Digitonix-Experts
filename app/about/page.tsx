@@ -17,15 +17,22 @@ export default function AboutPage() {
               <div className="about-hero-points"><span><b>01</b> Strategy-led solutions</span><span><b>02</b> Growth & ROI focused</span><span><b>03</b> Built around your business</span></div>
             </div>
             <Link className="button button-blue" href="/contact">Let’s work together <span>↗</span></Link></div>
-          <div className="inner-hero-image dx-block-hero" role="img" aria-label="3D animated blue, cream and black blocks assembling the Digitonix Experts DX logo">
+          <div className="inner-hero-image dx-block-hero" role="img" aria-label="Square blue, black and white blocks falling inside a transparent glass chamber and assembling the Digitonix Experts name and DX mark">
             <div className="dx-block-stage">
-              <div className="dx-block-cube-field" aria-hidden="true">
-                <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
-              </div>
-              <div className="dx-block-logo-card">
-                <div className="dx-block-logo-wrap"><img src="/icon.svg" alt="DX"/></div>
-                <div className="dx-block-wordmark"><span>DIGITONIX</span><span>EXPERTS</span></div>
-                <div className="dx-block-caption">DIGITAL EXPERTISE. BUILT AROUND YOU.</div>
+              <div className="dx-glass-chamber">
+                <div className="dx-glass-edge dx-glass-edge-top"/>
+                <div className="dx-block-cube-field" aria-hidden="true">
+                  <i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/>
+                </div>
+                <div className="dx-assembled-words" aria-hidden="true">
+                  <span className="dx-word-experts">EXPERTS</span>
+                  <span className="dx-word-digitonix">DIGITONIX</span>
+                </div>
+                <div className="dx-pixel-mark" aria-hidden="true">
+                  {["1111010001","1000110101","1000100101","1000100101","1000100101","1000110101","1111010001"].map((line,row)=>line.split("").map((bit,col)=><i key={row+"-"+col} className={bit==="1"?"is-filled":""}/>))}
+                </div>
+                <div className="dx-glass-floor"/>
+                <div className="dx-glass-edge dx-glass-edge-bottom"/>
               </div>
               <div className="dx-block-floor" aria-hidden="true"/>
             </div>
