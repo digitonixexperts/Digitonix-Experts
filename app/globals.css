@@ -3303,87 +3303,33 @@ main p{overflow-wrap:break-word}
 }
 
 
-/* Twin infinite marquee bands directly below the homepage hero */
-.dx-marquee-stack{
-  position:relative;
-  width:100%;
-  overflow:hidden;
-  box-shadow:none;
-}
-.dx-welcome-marquee,
-.dx-services-marquee{
-  width:100%;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  white-space:nowrap;
-}
-.dx-welcome-marquee{
-  min-height:58px;
-  background:#05070c;
-  color:#fff;
-  border:0;
-}
-.dx-services-marquee{
-  min-height:66px;
-  background:#071d49;
-  color:#fff;
-  border-top:1px solid rgba(40,145,255,.5);
-  border-bottom:1px solid rgba(40,145,255,.5);
-}
-.dx-marquee-track{
-  display:flex;
-  align-items:center;
-  flex:0 0 max-content;
-  width:max-content;
-  white-space:nowrap;
-  will-change:transform;
-}
-.dx-welcome-track{
-  gap:30px;
-  animation:dxWelcomeScroll 30s linear infinite;
-}
-.dx-services-track{
-  gap:25px;
-  animation:dxServicesScroll 52s linear infinite;
-}
-.dx-marquee-track span{
-  display:inline-block;
-  font-family:var(--display);
-  font-weight:800;
-  letter-spacing:1.8px;
-}
-.dx-welcome-track span{
-  font-size:clamp(13px,1.35vw,17px);
-}
-.dx-services-track span{
-  font-size:clamp(11px,1.05vw,14px);
-  letter-spacing:1.35px;
-}
-.dx-marquee-track i{
-  flex:0 0 auto;
-  color:#168cf0;
-  font-style:normal;
-  font-size:19px;
-}
-@keyframes dxWelcomeScroll{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-@keyframes dxServicesScroll{
-  from{transform:translateX(-50%)}
-  to{transform:translateX(0)}
-}
-.dx-marquee-stack:hover .dx-marquee-track{
-  animation-play-state:paused;
-}
+
+/* Refined right-moving welcome and colorful services marquees */
+.dx-marquee-stack{position:relative;width:100%;overflow:hidden;box-shadow:none}
+.dx-welcome-marquee,.dx-services-marquee{width:100%;overflow:hidden;display:flex;align-items:center;white-space:nowrap}
+.dx-welcome-marquee{min-height:60px;background:#05070c;color:#fff;border:0}
+.dx-services-marquee{min-height:68px;background:#0b2b58;color:#fff;border-top:1px solid rgba(40,145,255,.45);border-bottom:1px solid rgba(40,145,255,.45)}
+.dx-marquee-track{display:flex;align-items:center;flex:0 0 max-content;width:max-content;white-space:nowrap;will-change:transform}
+.dx-welcome-track{gap:72px;animation:dxWelcomeRight 34s linear infinite}
+.dx-welcome-track span{display:inline-block;font-family:var(--display);font-size:clamp(16px,1.7vw,21px);font-weight:800;letter-spacing:2.2px;color:#fff;text-shadow:0 0 18px rgba(55,151,255,.22)}
+.dx-services-track{gap:0;animation:dxServicesRight 62s linear infinite}
+.dx-services-group{display:flex;align-items:center;flex:0 0 auto;gap:34px;padding-right:34px}
+.dx-service-chip{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:clamp(11px,1.05vw,14px);font-weight:800;letter-spacing:1.05px;color:#fff}
+.dx-service-chip i{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-style:normal;font-size:18px;animation:dxIconFloat 2.8s ease-in-out infinite;box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.dx-service-chip:nth-child(3n) i{animation-delay:.35s}
+.dx-service-chip:nth-child(3n + 1) i{animation-delay:.7s}
+@keyframes dxWelcomeRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes dxServicesRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes dxIconFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+.dx-marquee-stack:hover .dx-marquee-track{animation-play-state:paused}
 @media(max-width:680px){
-  .dx-welcome-marquee{min-height:48px}
-  .dx-services-marquee{min-height:55px}
-  .dx-welcome-track{gap:20px;animation-duration:23s}
-  .dx-services-track{gap:18px;animation-duration:42s}
-  .dx-marquee-track i{font-size:15px}
+ .dx-welcome-marquee{min-height:50px}
+ .dx-services-marquee{min-height:58px}
+ .dx-welcome-track{gap:38px;animation-duration:27s}
+ .dx-welcome-track span{font-size:14px;letter-spacing:1.3px}
+ .dx-services-track{animation-duration:48s}
+ .dx-services-group{gap:20px;padding-right:20px}
+ .dx-service-chip{font-size:10px;gap:7px}
+ .dx-service-chip i{width:27px;height:27px;flex-basis:27px;font-size:15px;border-radius:8px}
 }
-@media(prefers-reduced-motion:reduce){
-  .dx-marquee-track{animation:none!important;transform:none!important}
-}
+@media(prefers-reduced-motion:reduce){.dx-marquee-track,.dx-service-chip i{animation:none!important;transform:none!important}}
