@@ -69,7 +69,7 @@ export default function AboutPage() {
                   <filter id="dxShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
                 </defs>
                 <ellipse cx="322" cy="330" rx="250" ry="13" fill="#dfe5eb" opacity=".7" filter="url(#dxShadow)"/>
-                <!-- unmistakable wooden chair: tall back, seat, legs and crossbar -->
+                {/*unmistakable wooden chair: tall back, seat, legs and crossbar*/}
                 <g className="dx-chair">
                   <path d="M92 83 Q92 70 106 70 H203 Q218 70 218 85 V237 H92Z" fill="url(#dxWood)" stroke="#704426" strokeWidth="4"/>
                   <path d="M108 91 H202 V218 H108Z" fill="#9a653f" stroke="#d0a078" strokeWidth="3"/>
@@ -79,13 +79,13 @@ export default function AboutPage() {
                   <path d="M85 323 H103 M216 323 H236" stroke="#75492b" strokeWidth="9" strokeLinecap="round"/>
                   <path d="M96 235 Q155 251 215 235 L215 251 Q155 268 96 251Z" fill="#87552f"/>
                 </g>
-                <!-- robot seated naturally, facing the laptop on the right -->
+                {/*robot seated naturally, facing the laptop on the right*/}
                 <g className="dx-robot-body">
                   <path d="M183 206 Q195 187 228 187 H267 Q292 191 304 220 L292 267 H217 Q194 249 183 206Z" fill="url(#dxMetal)" stroke="#788c9c" strokeWidth="4"/>
                   <path d="M209 212 Q241 198 273 214" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".9"/>
                   <circle cx="248" cy="235" r="8" fill="#168cf0" opacity=".9"/>
                   <path d="M221 261 Q248 278 282 260" fill="none" stroke="#8397a7" strokeWidth="4" strokeLinecap="round"/>
-                  <!-- bent seated legs -->
+                  {/*bent seated legs*/}
                   <path d="M222 263 Q247 274 272 284 L305 307" fill="none" stroke="#a9bac7" strokeWidth="25" strokeLinecap="round"/>
                   <circle cx="275" cy="286" r="14" fill="#dce5ec" stroke="#718697" strokeWidth="4"/>
                   <path d="M304 306 L345 307 L353 320 H297Z" fill="#34495c" stroke="#718697" strokeWidth="3" strokeLinejoin="round"/>
@@ -93,7 +93,7 @@ export default function AboutPage() {
                   <circle cx="171" cy="298" r="12" fill="#dce5ec" stroke="#718697" strokeWidth="4"/>
                   <path d="M146 303 L121 313 L112 323 H164 L173 312Z" fill="#34495c"/>
                 </g>
-                <!-- rounded, complete robot head in clear side profile -->
+                {/*rounded, complete robot head in clear side profile*/}
                 <g className="dx-robot-head">
                   <path d="M218 99 Q218 65 252 57 Q293 48 316 76 Q329 93 323 124 Q318 153 286 164 L249 158 Q219 148 218 119Z" fill="url(#dxMetal)" stroke="#718596" strokeWidth="4"/>
                   <path d="M237 92 Q270 70 310 91 L310 122 Q280 142 241 126Z" fill="url(#dxVisor)" stroke="#4d657a" strokeWidth="3"/>
@@ -104,7 +104,7 @@ export default function AboutPage() {
                   <circle cx="271" cy="39" r="8" fill="#168cf0" className="dx-robot-antenna"/>
                   <circle cx="220" cy="116" r="11" fill="#c4d1db" stroke="#718596" strokeWidth="3"/>
                 </g>
-                <!-- two complete articulated arms, hands resting on keyboard -->
+                {/*two complete articulated arms, hands resting on keyboard*/}
                 <g className="dx-arm-back">
                   <path d="M291 185 Q322 194 337 220 L382 231" fill="none" stroke="#aebdca" strokeWidth="20" strokeLinecap="round"/>
                   <circle cx="337" cy="220" r="12" fill="#dce5ec" stroke="#718697" strokeWidth="4"/>
@@ -117,14 +117,14 @@ export default function AboutPage() {
                   <path d="M363 242 L405 245" stroke="#cbd6df" strokeWidth="15" strokeLinecap="round"/>
                   <path d="M402 244 L416 238 M402 248 L418 251" stroke="#718697" strokeWidth="4" strokeLinecap="round"/>
                 </g>
-                <!-- solid wooden desk -->
+                {/*solid wooden desk*/}
                 <g className="dx-desk">
                   <path d="M348 197 H596 V219 H348Z" fill="url(#dxWood)" stroke="#704426" strokeWidth="3"/>
                   <path d="M359 219 L367 326 M577 219 L568 326" stroke="#75492b" strokeWidth="14" strokeLinecap="round"/>
                   <path d="M352 205 H592" stroke="#dfb184" strokeWidth="3" opacity=".8"/>
                   <path d="M368 326 H390 M545 326 H576" stroke="#75492b" strokeWidth="9" strokeLinecap="round"/>
                 </g>
-                <!-- open MacBook, with recognizable Apple mark on the lid -->
+                {/*open MacBook, with recognizable Apple mark on the lid*/}
                 <g className="dx-macbook">
                   <path d="M428 80 Q428 72 437 72 H535 Q544 72 544 81 V193 H428Z" fill="#aebbc5" stroke="#687d8e" strokeWidth="4"/>
                   <path d="M437 81 H535 V184 H437Z" fill="#132d47"/>
