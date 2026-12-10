@@ -1,69 +1,37 @@
 import type { MetadataRoute } from "next";
+import { readdirSync, existsSync } from "node:fs";
+import path from "node:path";
+import { generateStaticParams as getServiceParams } from "./services/[slug]/page";
 
 const siteUrl = "https://digitonixexperts.com";
+const appDirectory = path.join(process.cwd(), "app");
 
-const routes = [
-  "",
-  "/about",
-  "/contact",
-  "/services",
-  "/packages",
-  "/portfolio",
-  "/privacy-policy",
-  "/blog",
-  "/services/website-development",
-  "/services/wordpress-development",
-  "/services/shopify-development",
-  "/services/seo",
-  "/services/google-ads",
-  "/services/digital-marketing",
-  "/services/graphic-design",
-  "/services/branding",
-  "/services/app-development",
-  "/services/logo-design",
-  "/services/web-design",
-  "/services/cms-development",
-  "/services/ecommerce-development",
-  "/services/wix-development",
-  "/services/squarespace-development",
-  "/services/website-redesign",
-  "/services/website-maintenance",
-  "/services/webflow-development",
-  "/services/social-media-marketing",
-  "/services/social-media-management",
-  "/services/custom-development",
-  "/services/frontend-development",
-  "/services/backend-development",
-  "/services/ai-integration",
-  "/services/mern-stack-development",
-  "/services/lamp-stack-development",
-  "/services/mobile-app-development",
-  "/services/web-app-development",
-  "/services/hosting-domain-services",
-  "/services/brand-identity",
-  "/services/content-writing",
-  "/services/domain-registration",
-  "/services/domain-transfer",
-  "/services/managed-web-hosting",
-  "/services/website-migration",
-  "/services/vps-dedicated-servers",
-  "/services/email-hosting",
-  "/services/ssl-certificates",
-  "/services/server-management",
-  "/services/devops-services",
-  "/services/brand-strategy",
-  "/services/brand-voice",
-  "/services/website-content",
-  "/services/blog-writing",
-  "/services/grant-writing",
-  "/services/ebook-writing",
-  "/services/video-editing",
-  "/blog/best-logo-design-agency-in-us",
-  "/blog/best-seo-agency-in-us",
-  "/blog/best-web-design-agency-in-us"
-];
+function discoverStaticRoutes(directory = appDirectory, segments: string[] = []): string[] {
+  if (!existsSync(directory)) return [];
+
+  const entries = readdirSync(directory, { withFileTypes: true });
+  const routes: string[] = [];
+
+  if (entries.some((entry) => entry.isFile() && /^page\.(tsx|ts|jsx|js)$/.test(entry.name))) {
+    const isDynamic = segments.some((segment) => segment.startsWith("[") && segment.endsWith("]"));
+    if (!isDynamic && !segments.includes("api")) {
+      routes.push(segments.length ? `/${segments.join("/")}` : "");
+    }
+  }
+
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name.startsWith("_") || entry.name === "api") continue;
+    routes.push(...discoverStaticRoutes(path.join(directory, entry.name), [...segments, entry.name]));
+  }
+
+  return routes;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const staticRoutes = discoverStaticRoutes();
+  const serviceRoutes = getServiceParams().map(({ slug }) => `/services/${slug}`);
+  const routes = [...new Set([...staticRoutes, ...serviceRoutes])];
+
   return routes.map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified: new Date(),
