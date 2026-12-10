@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { headers } from "next/headers";
 import "./globals.css";
 import SiteFooter from "./components/SiteFooter";
 import MagneticGlowCursor from "./components/MagneticGlowCursor";
 import SitePreloader from "./components/SitePreloader";
 import DXChatbot from "./components/DXChatbot";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pathname = headers().get("x-pathname") || "/";
+  return {
   title: "Digitonix Experts | Digital Solutions That Move Business Forward",
   description: "Digitonix Experts helps ambitious US businesses grow with website development, WordPress, Shopify, SEO, digital marketing, branding, graphic design, and app development.",
   metadataBase: new URL("https://digitonixexperts.com"),
+  alternates: { canonical: pathname },
   verification: {
     google: "ucXbs6qJ_Xd3Byj2IBeyNOPej7pNQ5yW6aLYadUjcrY"
   },
@@ -25,7 +29,8 @@ export const metadata: Metadata = {
     url: "https://digitonixexperts.com",
     siteName: "Digitonix Experts"
   }
-};
+  };
+}
 
 const organizationSchema = {
   "@context": "https://schema.org",
