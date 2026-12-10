@@ -3104,39 +3104,55 @@ main p{overflow-wrap:break-word}
 }
 
 
-/* Refined DX orbit: a true circular path with equal-speed, upright capability cards */
+/* Compact DX orbit: keep all four capability panels close to the central brand mark */
 .how-about-section .how-artwork{
   min-height:430px;
-  overflow:visible;
+  overflow:hidden;
 }
 .how-about-section .how-art-wheel{
   position:absolute;
-  width:390px;
-  height:390px;
+  width:320px;
+  height:320px;
   left:50%;
   top:50%;
+  right:auto;
+  bottom:auto;
   inset:auto;
   margin:0;
   transform:translate(-50%,-50%);
-  transform-origin:center center;
+  transform-origin:50% 50%;
   animation:howWheelRevolve 30s linear infinite;
+  will-change:transform;
 }
 .how-about-section .how-art-wheel:before{
+  content:"";
+  position:absolute;
   width:100%;
   height:100%;
   left:50%;
   top:50%;
-  border:1px dashed rgba(8,102,198,.24);
+  border:1px dashed rgba(8,102,198,.22);
   border-radius:50%;
   transform:translate(-50%,-50%);
-  box-shadow:0 0 0 10px rgba(8,102,198,.018);
+  box-shadow:0 0 0 7px rgba(8,102,198,.015);
+}
+@keyframes howWheelRevolve{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
 }
 .how-about-section .how-art-wheel .how-art-panel{
-  width:174px;
-  min-width:174px;
+  position:absolute;
+  width:112px;
+  min-width:112px;
+  padding:10px 9px;
+  gap:7px;
   animation:howWheelCounter 30s linear infinite;
   transform-origin:center center;
-  transition:box-shadow .3s ease;
+  will-change:transform;
+}
+@keyframes howWheelCounter{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(-360deg)}
 }
 .how-about-section .how-art-wheel .how-art-panel-design{
   left:50%;
@@ -3158,10 +3174,6 @@ main p{overflow-wrap:break-word}
   top:50%;
   transform:translate(-50%,-50%);
 }
-@keyframes howWheelCounter{
-  from{transform:translate(-50%,-50%) rotate(0deg)}
-  to{transform:translate(-50%,-50%) rotate(-360deg)}
-}
 .how-about-section .how-artwork:hover .how-art-wheel,
 .how-about-section .how-artwork:hover .how-art-wheel .how-art-panel{
   animation-play-state:running;
@@ -3169,38 +3181,35 @@ main p{overflow-wrap:break-word}
 @media(max-width:720px){
   .how-about-section .how-artwork{
     min-height:390px;
-    transform:none;
     width:100%;
     margin:0;
+    transform:none;
   }
   .how-about-section .how-art-wheel{
-    width:350px;
-    height:350px;
+    width:316px;
+    height:316px;
     max-width:none;
   }
   .how-about-section .how-art-wheel .how-art-panel{
-    width:154px;
-    min-width:154px;
-    padding:9px 10px;
-    gap:8px;
+    width:96px;
+    min-width:96px;
+    padding:8px 7px;
+    gap:6px;
   }
 }
 @media(max-width:460px){
   .how-about-section .how-artwork{
-    min-height:365px;
-    transform:none;
-    width:100%;
-    margin:0;
+    min-height:375px;
   }
   .how-about-section .how-art-wheel{
-    width:330px;
-    height:330px;
+    width:304px;
+    height:304px;
   }
   .how-about-section .how-art-wheel .how-art-panel{
-    width:146px;
-    min-width:146px;
-    padding:8px 9px;
-    gap:7px;
+    width:92px;
+    min-width:92px;
+    padding:7px 6px;
+    gap:5px;
   }
 }
 @media(prefers-reduced-motion:reduce){
