@@ -2978,3 +2978,36 @@ main p{overflow-wrap:break-word}
   border-color:rgba(255,255,255,.5);
   box-shadow:0 22px 48px rgba(4,16,36,.32);
 }
+
+
+/* Dimensional DX strategy artwork */
+.how-artwork{perspective:1000px;transform-style:preserve-3d;overflow:visible}
+.how-art-orbit-a{width:360px;height:360px;border-color:rgba(8,102,198,.16);box-shadow:0 0 55px rgba(8,102,198,.035)}
+.how-art-orbit-b{width:278px;height:278px;border-style:dashed;border-color:rgba(8,102,198,.24);animation:howOrbit 22s linear infinite}
+.how-art-orbit-c{position:absolute;left:50%;top:50%;width:220px;height:220px;border:1px solid rgba(70,166,239,.2);border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);animation:howOrbitTilt 14s linear infinite;pointer-events:none}
+@keyframes howOrbitTilt{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
+.how-art-core{transform:translateZ(35px);width:205px;min-height:178px;border-radius:26px;box-shadow:0 30px 65px rgba(7,29,73,.18),inset 0 1px 0 rgba(255,255,255,.95),0 0 60px rgba(8,102,198,.12);animation:howCoreFloat 5.5s ease-in-out infinite}
+@keyframes howCoreFloat{0%,100%{transform:translateY(0) rotateX(0) rotateY(0)}50%{transform:translateY(-9px) rotateX(3deg) rotateY(-3deg)}}
+.how-art-core-mark{width:58px;height:58px;padding:8px;border-radius:17px;background:linear-gradient(145deg,#fff,#e8f3ff);box-shadow:0 12px 24px rgba(8,102,198,.22),inset 0 1px 2px #fff}
+.how-art-core-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(4,53,115,.18))}
+.how-art-panel{backdrop-filter:blur(12px);transform:translateZ(25px);transition:transform .35s ease,box-shadow .35s ease}
+.how-art-panel:hover{transform:translateY(-8px) translateZ(45px) rotateX(4deg);box-shadow:0 22px 42px rgba(7,29,73,.17)}
+.how-art-panel-design{animation:howPanelDrift 5s ease-in-out infinite,howPanelTilt 7s ease-in-out infinite}
+.how-art-panel-dev{animation:howPanelDrift 5.8s ease-in-out infinite -1.4s,howPanelTilt 8s ease-in-out infinite -2s}
+.how-art-panel-marketing{animation:howPanelDrift 5.4s ease-in-out infinite -2.5s,howPanelTilt 7.5s ease-in-out infinite -3s}
+.how-art-panel-analytics{animation:howPanelDrift 6s ease-in-out infinite -.8s,howPanelTilt 8.5s ease-in-out infinite -1s}
+@keyframes howPanelTilt{0%,100%{rotate:0deg}50%{rotate:1.2deg}}
+.how-art-3d-cube{position:absolute;z-index:1;width:30px;height:30px;border:1px solid rgba(8,102,198,.24);border-radius:7px;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(123,190,245,.45));box-shadow:inset -7px -7px 12px rgba(8,102,198,.12),0 15px 30px rgba(8,102,198,.12);transform:rotate(35deg) skew(-8deg,-8deg);animation:howCubeFloat 7s ease-in-out infinite}
+.how-art-cube-one{left:13%;top:26%;width:34px;height:34px}
+.how-art-cube-two{right:14%;bottom:23%;width:22px;height:22px;animation-delay:-3.5s}
+@keyframes howCubeFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:8px -16px;rotate:22deg}}
+.how-art-3d-sphere{position:absolute;z-index:1;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 7%,#9bd5ff 25%,#2789dc 68%,#0754a5 100%);box-shadow:inset -4px -5px 9px rgba(3,45,103,.22),0 12px 24px rgba(8,102,198,.2);animation:howSphereFloat 6s ease-in-out infinite}
+.how-art-sphere-one{right:22%;top:22%;width:17px;height:17px}
+.how-art-sphere-two{left:22%;bottom:19%;width:12px;height:12px;animation-delay:-2.8s}
+@keyframes howSphereFloat{0%,100%{translate:0 0}50%{translate:-8px -14px}}
+.how-art-spark{position:absolute;z-index:4;color:#1682d5;text-shadow:0 4px 12px rgba(8,102,198,.24);animation:howSparkPulse 3s ease-in-out infinite}
+.how-art-spark-one{left:29%;top:8%;font-size:20px}
+.how-art-spark-two{right:27%;bottom:12%;font-size:17px;animation-delay:-1.4s}
+@keyframes howSparkPulse{0%,100%{opacity:.45;scale:.8;rotate:0deg}50%{opacity:1;scale:1.2;rotate:45deg}}
+@media(max-width:720px){.how-art-orbit-a{width:280px;height:280px}.how-art-orbit-b{width:225px;height:225px}.how-art-orbit-c{width:185px;height:185px}.how-art-3d-cube-one{left:8%}.how-art-3d-cube-two{right:8%}}
+@media(prefers-reduced-motion:reduce){.how-art-orbit-b,.how-art-orbit-c,.how-art-core,.how-art-panel,.how-art-3d-cube,.how-art-3d-sphere,.how-art-spark{animation:none!important}}
