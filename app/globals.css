@@ -3202,3 +3202,14 @@ main p{overflow-wrap:break-word}
   .how-about-section .how-art-wheel,
   .how-about-section .how-art-core{top:calc(50% + 20px)}
 }
+
+
+/* Nudge the complete DX orbit slightly to the right without separating its center card */
+.how-about-section .how-art-wheel,
+.how-about-section .how-art-core{
+  left:calc(50% + 24px);
+}
+@media(max-width:720px){
+  .how-about-section .how-art-wheel,
+  .how-about-section .how-art-core{left:calc(50% + 14px)}
+}
