@@ -3011,3 +3011,38 @@ main p{overflow-wrap:break-word}
 @keyframes howSparkPulse{0%,100%{opacity:.45;scale:.8;rotate:0deg}50%{opacity:1;scale:1.2;rotate:45deg}}
 @media(max-width:720px){.how-art-orbit-a{width:280px;height:280px}.how-art-orbit-b{width:225px;height:225px}.how-art-orbit-c{width:185px;height:185px}.how-art-3d-cube-one{left:8%}.how-art-3d-cube-two{right:8%}}
 @media(prefers-reduced-motion:reduce){.how-art-orbit-b,.how-art-orbit-c,.how-art-core,.how-art-panel,.how-art-3d-cube,.how-art-3d-sphere,.how-art-spark{animation:none!important}}
+
+
+/* DX orbital wheel: four capability panels continuously revolve around the logo */
+.how-artwork{overflow:visible}
+.how-art-wheel{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  transform-origin:50% 50%;
+  animation:howWheelRevolve 30s linear infinite;
+}
+.how-art-wheel:before{
+  content:"";position:absolute;left:50%;top:50%;width:278px;height:278px;
+  border:1px dashed rgba(8,102,198,.22);border-radius:50%;
+  transform:translate(-50%,-50%);box-shadow:0 0 0 12px rgba(8,102,198,.018);
+}
+@keyframes howWheelRevolve{to{transform:rotate(360deg)}}
+.how-art-wheel .how-art-panel{
+  pointer-events:auto;position:absolute;width:174px;min-width:174px;
+  animation:howWheelCounter 30s linear infinite,howPanelDrift 5.4s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes howWheelCounter{to{rotate:-360deg}}
+.how-art-wheel .how-art-panel-design{left:50%;top:calc(50% - 145px);transform:translate(-50%,-50%)}
+.how-art-wheel .how-art-panel-dev{left:calc(50% + 145px);top:50%;transform:translate(-50%,-50%)}
+.how-art-wheel .how-art-panel-marketing{left:50%;top:calc(50% + 145px);transform:translate(-50%,-50%)}
+.how-art-wheel .how-art-panel-analytics{left:calc(50% - 145px);top:50%;transform:translate(-50%,-50%)}
+.how-artwork:hover .how-art-wheel,.how-artwork:hover .how-art-wheel .how-art-panel{animation-play-state:paused}
+@media(max-width:720px){
+  .how-art-wheel:before{width:228px;height:228px}
+  .how-art-wheel .how-art-panel{width:158px;min-width:158px;padding:9px 10px;gap:8px}
+  .how-art-wheel .how-art-panel-design{top:calc(50% - 122px)}
+  .how-art-wheel .how-art-panel-dev{left:calc(50% + 122px)}
+  .how-art-wheel .how-art-panel-marketing{top:calc(50% + 122px)}
+  .how-art-wheel .how-art-panel-analytics{left:calc(50% - 122px)}
+}
+@media(prefers-reduced-motion:reduce){.how-art-wheel,.how-art-wheel .how-art-panel{animation:none!important}}
