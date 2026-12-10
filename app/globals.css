@@ -3104,15 +3104,43 @@ main p{overflow-wrap:break-word}
 }
 
 
-/* Compact DX orbit: keep all four capability panels close to the central brand mark */
+/* DX core orbit: keep the four capability panels circling tightly around the central DX strategy card */
 .how-about-section .how-artwork{
   min-height:430px;
   overflow:hidden;
 }
+.how-about-section .how-art-orbit-a,
+.how-about-section .how-art-orbit-b,
+.how-about-section .how-art-orbit-c{
+  display:none;
+}
+.how-about-section .how-art-core{
+  position:relative;
+  z-index:5;
+  width:150px;
+  min-height:130px;
+  padding:15px 12px;
+  border-radius:20px;
+  transform:translateZ(35px);
+}
+.how-about-section .how-art-core-mark{
+  width:43px;
+  height:43px;
+  padding:6px;
+  border-radius:13px;
+}
+.how-about-section .how-art-core strong{
+  font-size:15px;
+  line-height:1.1;
+}
+.how-about-section .how-art-core small{
+  font-size:9px;
+}
 .how-about-section .how-art-wheel{
   position:absolute;
-  width:320px;
-  height:320px;
+  z-index:4;
+  width:240px;
+  height:240px;
   left:50%;
   top:50%;
   right:auto;
@@ -3121,7 +3149,7 @@ main p{overflow-wrap:break-word}
   margin:0;
   transform:translate(-50%,-50%);
   transform-origin:50% 50%;
-  animation:howWheelRevolve 30s linear infinite;
+  animation:howWheelRevolve 28s linear infinite;
   will-change:transform;
 }
 .how-about-section .how-art-wheel:before{
@@ -3131,10 +3159,10 @@ main p{overflow-wrap:break-word}
   height:100%;
   left:50%;
   top:50%;
-  border:1px dashed rgba(8,102,198,.22);
+  border:1px dashed rgba(8,102,198,.26);
   border-radius:50%;
   transform:translate(-50%,-50%);
-  box-shadow:0 0 0 7px rgba(8,102,198,.015);
+  box-shadow:0 0 0 5px rgba(8,102,198,.018);
 }
 @keyframes howWheelRevolve{
   from{transform:translate(-50%,-50%) rotate(0deg)}
@@ -3142,13 +3170,26 @@ main p{overflow-wrap:break-word}
 }
 .how-about-section .how-art-wheel .how-art-panel{
   position:absolute;
-  width:112px;
-  min-width:112px;
-  padding:10px 9px;
-  gap:7px;
-  animation:howWheelCounter 30s linear infinite;
+  width:94px;
+  min-width:94px;
+  min-height:66px;
+  padding:8px 7px;
+  gap:5px;
+  border-radius:12px;
+  animation:howWheelCounter 28s linear infinite;
   transform-origin:center center;
   will-change:transform;
+}
+.how-about-section .how-art-wheel .how-art-panel b{
+  font-size:9px;
+  line-height:1.15;
+}
+.how-about-section .how-art-wheel .how-art-panel small{
+  font-size:7px;
+  line-height:1.2;
+}
+.how-about-section .how-art-wheel .how-art-panel-icon{
+  font-size:16px;
 }
 @keyframes howWheelCounter{
   from{transform:translate(-50%,-50%) rotate(0deg)}
@@ -3180,36 +3221,46 @@ main p{overflow-wrap:break-word}
 }
 @media(max-width:720px){
   .how-about-section .how-artwork{
-    min-height:390px;
+    min-height:370px;
     width:100%;
     margin:0;
     transform:none;
   }
+  .how-about-section .how-art-core{
+    width:140px;
+    min-height:124px;
+    padding:13px 10px;
+  }
   .how-about-section .how-art-wheel{
-    width:316px;
-    height:316px;
+    width:228px;
+    height:228px;
     max-width:none;
   }
   .how-about-section .how-art-wheel .how-art-panel{
-    width:96px;
-    min-width:96px;
-    padding:8px 7px;
-    gap:6px;
+    width:88px;
+    min-width:88px;
+    min-height:62px;
+    padding:7px 6px;
+    gap:4px;
   }
 }
 @media(max-width:460px){
   .how-about-section .how-artwork{
-    min-height:375px;
+    min-height:350px;
+  }
+  .how-about-section .how-art-core{
+    width:132px;
+    min-height:118px;
   }
   .how-about-section .how-art-wheel{
-    width:304px;
-    height:304px;
+    width:216px;
+    height:216px;
   }
   .how-about-section .how-art-wheel .how-art-panel{
-    width:92px;
-    min-width:92px;
-    padding:7px 6px;
-    gap:5px;
+    width:84px;
+    min-width:84px;
+    min-height:60px;
+    padding:6px 5px;
   }
 }
 @media(prefers-reduced-motion:reduce){
