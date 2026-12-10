@@ -3627,3 +3627,22 @@ main p{overflow-wrap:break-word}
  .dx-block-cube-field i{animation:none!important;opacity:1;transform:translateY(300px)}
  .dx-word-experts,.dx-word-digitonix,.dx-exact-mark{animation:none!important;opacity:1;transform:none;filter:none}
 }
+
+
+/* A permanent bed of settled cubes keeps the chamber visibly filled */
+.dx-block-settled-pile{
+ position:absolute;z-index:4;left:7%;right:7%;bottom:8px;height:43px;
+ display:flex;align-items:flex-end;justify-content:space-between;gap:4px;
+ pointer-events:none;perspective:500px;
+}
+.dx-block-settled-pile i{
+ display:block;flex:0 0 clamp(10px,1.8vw,17px);height:clamp(10px,1.8vw,17px);
+ border:1px solid rgba(255,255,255,.72);border-radius:2px;
+ background:linear-gradient(145deg,#fff 0%,#dce8f4 50%,#9fb6cd 100%);
+ box-shadow:3px 4px 7px rgba(17,53,83,.2),inset 1px 1px 2px #fff;
+ transform:rotate(35deg) translateY(-2px);
+}
+.dx-block-settled-pile i:nth-child(3n){background:linear-gradient(145deg,#8bd5ff,#0879dc 60%,#06417f)}
+.dx-block-settled-pile i:nth-child(4n){transform:rotate(-28deg) translateY(-7px)}
+.dx-block-settled-pile i:nth-child(5n){background:linear-gradient(145deg,#e5edf6,#8fa5bc 60%,#526b86)}
+@media(max-width:480px){.dx-block-settled-pile{left:5%;right:5%;height:34px}.dx-block-settled-pile i{flex-basis:10px;height:10px}}
