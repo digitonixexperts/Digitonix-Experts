@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SiteHeader from "./components/SiteHeader";
+import HowWeWork from "./components/HowWeWork";
 
 const services = [
   { slug: "website-development", number: "01", title: "Website Development", text: "Fast, responsive websites designed to turn visitors into customers.", tag: "Web experiences", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" },
@@ -154,6 +155,8 @@ export default function Home() {
           <div className="automation-bottom"><span>BUILT AROUND YOUR BUSINESS — NOT A ONE-SIZE-FITS-ALL TEMPLATE</span><a href="#contact">Explore AI automation <Arrow diagonal /></a></div>
         </div>
       </section>
+
+      <HowWeWork variant="home" />
 
       <section className="work-section section">
         <div className="container">
