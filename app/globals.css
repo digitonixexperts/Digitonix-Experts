@@ -3321,7 +3321,7 @@ main p{overflow-wrap:break-word}
 @keyframes dxWelcomeRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes dxServicesRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes dxIconFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
-.dx-marquee-stack:hover .dx-marquee-track{animation-play-state:paused}
+/* Marquees keep moving continuously even while the cursor is over them. */
 @media(max-width:680px){
  .dx-welcome-marquee{min-height:50px}
  .dx-services-marquee{min-height:58px}
