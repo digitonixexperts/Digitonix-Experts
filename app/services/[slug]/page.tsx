@@ -151,7 +151,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const service = services.find((item) => item.slug === params.slug);
   if (!service) return { title: "Service not found | Digitonix Experts" };
-  return { title: service.title + " | Digitonix Experts", description: service.summary };
+  return {
+    title: service.title + " | Digitonix Experts",
+    description: service.summary,
+    alternates: { canonical: `https://digitonixexperts.com/services/${service.slug}` },
+    openGraph: { title: `${service.title} | Digitonix Experts`, description: service.summary, url: `https://digitonixexperts.com/services/${service.slug}`, type: "website" }
+  };
 }
 
 export default function ServicePage({ params }: { params: { slug: string } }) {
