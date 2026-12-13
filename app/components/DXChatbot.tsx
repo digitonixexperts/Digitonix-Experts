@@ -15,6 +15,7 @@ export default function DXChatbot() {
   const [showWelcome, setShowWelcome] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [leadNotified, setLeadNotified] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
@@ -67,7 +68,7 @@ export default function DXChatbot() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextMessages.slice(-12) })
+        body: JSON.stringify({ messages: nextMessages.slice(-12), leadNotified })
       });
       const data = await response.json();
 
@@ -76,6 +77,7 @@ export default function DXChatbot() {
       }
 
       setMessages((current) => [...current, { role: "assistant", content: data.reply }]);
+      if (data.leadNotified === true) setLeadNotified(true);
     } catch {
       setMessages((current) => [
         ...current,
