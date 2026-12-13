@@ -134,7 +134,7 @@ export async function POST(request: Request) {
     if (!leadNotified) {
       try {
         const lead = await detectInquiry(messages, apiKey);
-        const validEmail = typeof lead.email === "string" && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(lead.email);
+        const validEmail = typeof lead.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
         const required = [lead.name, lead.service, lead.projectDetails].every((value: unknown) => typeof value === "string" && value.trim());
         if (lead.isQualifiedInquiry && validEmail && required) {
           const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD } = process.env;
@@ -153,7 +153,7 @@ export async function POST(request: Request) {
               replyTo: { name: lead.name.trim(), address: lead.email.trim() },
               subject: `New DX AI inquiry: ${lead.service.trim()}`,
               text: `New visitor inquiry from the DX AI Assistant\\n\\nName: ${lead.name.trim()}\\nEmail: ${lead.email.trim()}\\nPhone: ${phone}\\nService: ${lead.service.trim()}\\nProject details: ${lead.projectDetails.trim()}\\nReceived: ${submittedAt}`,
-              html: `<h2>New visitor inquiry</h2><p><strong>Source:</strong> DX AI Assistant</p><p><strong>Name:</strong> ${escapeHtml(lead.name.trim())}</p><p><strong>Email:</strong> ${escapeHtml(lead.email.trim())}</p><p><strong>Phone:</strong> ${escapeHtml(phone)}</p><p><strong>Service:</strong> ${escapeHtml(lead.service.trim())}</p><p><strong>Project details:</strong></p><p>${escapeHtml(lead.projectDetails.trim()).replace(/\\n/g, "<br>")}</p><p><strong>Received:</strong> ${escapeHtml(submittedAt)}</p>`
+              html: `<h2>New visitor inquiry</h2><p><strong>Source:</strong> DX AI Assistant</p><p><strong>Name:</strong> ${escapeHtml(lead.name.trim())}</p><p><strong>Email:</strong> ${escapeHtml(lead.email.trim())}</p><p><strong>Phone:</strong> ${escapeHtml(phone)}</p><p><strong>Service:</strong> ${escapeHtml(lead.service.trim())}</p><p><strong>Project details:</strong></p><p>${escapeHtml(lead.projectDetails.trim()).replace(/\n/g, "<br>")}</p><p><strong>Received:</strong> ${escapeHtml(submittedAt)}</p>`
             });
             leadNotified = true;
           } else {
