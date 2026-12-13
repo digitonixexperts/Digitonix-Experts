@@ -3683,3 +3683,14 @@ main p{overflow-wrap:break-word}
 .dx-block-settled-pile i:nth-child(4n){transform:rotate(-28deg) translateY(-7px)}
 .dx-block-settled-pile i:nth-child(5n){background:linear-gradient(145deg,#e5edf6,#8fa5bc 60%,#526b86)}
 @media(max-width:480px){.dx-block-settled-pile{left:5%;right:5%;height:34px}.dx-block-settled-pile i{flex-basis:10px;height:10px}}
+
+
+/* Official brand colors for all footer social icons */
+.footer-social-links .social-facebook{color:#1877F2;background:#fff}
+.footer-social-links .social-instagram{color:#E4405F;background:#fff}
+.footer-social-links .social-linkedin{color:#0A66C2;background:#fff}
+.footer-social-links .social-pinterest{color:#BD081C;background:#fff}
+.footer-social-links .social-x{color:#000;background:#fff}
+.footer-social-links .social-tiktok{color:#111;background:#fff}
+.footer-social-links .social-icon svg{width:22px;height:22px}
+.footer-social-links .social-x svg{filter:drop-shadow(1px 0 #25F4EE) drop-shadow(-1px 0 #FE2C55)}
