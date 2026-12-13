@@ -5,7 +5,6 @@ import "./globals.css";
 import SiteFooter from "./components/SiteFooter";
 import MagneticGlowCursor from "./components/MagneticGlowCursor";
 import SitePreloader from "./components/SitePreloader";
-import DXChatbot from "./components/DXChatbot";
 
 export async function generateMetadata(): Promise<Metadata> {
   const pathname = headers().get("x-pathname") || "/";
@@ -71,7 +70,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         {children}
-        <DXChatbot />
+        <Script id="tawk-to-chat" strategy="afterInteractive">
+          {`var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+          (function () {
+            var s1 = document.createElement("script");
+            var s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = "https://embed.tawk.to/6b1edc1c59572944033a0f56/1k9o8nleu";
+            s1.charset = "UTF-8";
+            s1.setAttribute("crossorigin", "*");
+            s0.parentNode.insertBefore(s1, s0);
+          })();`}
+        </Script>
         <SiteFooter />
         <MagneticGlowCursor />
         <SitePreloader />
