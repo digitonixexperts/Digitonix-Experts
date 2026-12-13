@@ -3694,3 +3694,12 @@ main p{overflow-wrap:break-word}
 .footer-social-links .social-tiktok{color:#111;background:#fff}
 .footer-social-links .social-icon svg{width:22px;height:22px}
 .footer-social-links .social-x svg{filter:drop-shadow(1px 0 #25F4EE) drop-shadow(-1px 0 #FE2C55)}
+
+
+/* Contact page social links: complete set with official brand colors */
+.contact-social-actions{flex-wrap:wrap;max-width:620px}
+.contact-linkedin svg{color:#0A66C2}
+.contact-pinterest svg{color:#BD081C}
+.contact-x svg{color:#000;filter:drop-shadow(1px 0 #25F4EE) drop-shadow(-1px 0 #FE2C55)}
+.contact-tiktok svg{color:#111;filter:drop-shadow(1px 0 #25F4EE) drop-shadow(-1px 0 #FE2C55)}
+@media(max-width:900px){.contact-social-actions{max-width:100%}}
