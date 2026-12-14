@@ -3705,17 +3705,17 @@ main p{overflow-wrap:break-word}
 @media(max-width:900px){.contact-social-actions{max-width:100%}}
 
 
-/* Floating pill-shaped white site header */
+/* Floating white pill navbar; outside area stays transparent and follows each page background */
 .site-header{
   width:min(1228px,calc(100% - 48px));
   height:72px;
   margin:12px auto 0;
   top:12px;
-  border:1px solid #e8edf2 !important;
-  border-bottom:1px solid #e8edf2 !important;
+  border:0 !important;
+  border-bottom:0 !important;
   border-radius:999px;
-  background:#fff !important;
-  box-shadow:0 8px 26px rgba(12,35,64,.09) !important;
+  background:transparent !important;
+  box-shadow:none !important;
 }
 .site-header .nav-wrap{
   width:100%;
@@ -3723,7 +3723,10 @@ main p{overflow-wrap:break-word}
   height:100%;
   margin:0 auto;
   padding:0 24px;
-  border-radius:inherit;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid #e8edf2;
+  box-shadow:0 8px 26px rgba(12,35,64,.09);
 }
 @media(max-width:680px){
   .site-header{
