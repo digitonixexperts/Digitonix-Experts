@@ -5,7 +5,6 @@ import "./globals.css";
 import SiteFooter from "./components/SiteFooter";
 import MagneticGlowCursor from "./components/MagneticGlowCursor";
 import SitePreloader from "./components/SitePreloader";
-import TawkRobotLauncher from "./components/TawkRobotLauncher";
 
 export async function generateMetadata(): Promise<Metadata> {
   const pathname = headers().get("x-pathname") || "/";
@@ -55,7 +54,7 @@ const websiteSchema = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <head>\n        <style>{`#tawk-bubble-container{visibility:hidden!important;opacity:0!important;pointer-events:none!important}`}</style>
+      <head>
         <script id="digitonix-organization-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }} />
         <script id="digitonix-website-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }} />
         <Script id="gtm-data-layer" strategy="beforeInteractive">
@@ -71,10 +70,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         {children}
-        <TawkRobotLauncher />
         <Script id="tawk-to-chat" strategy="afterInteractive">
           {`var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-          Tawk_API.onLoad = function () { if (typeof Tawk_API.hideWidget === "function") Tawk_API.hideWidget(); };
           (function () {
             var s1 = document.createElement("script");
             var s0 = document.getElementsByTagName("script")[0];
