@@ -3705,42 +3705,38 @@ main p{overflow-wrap:break-word}
 @media(max-width:900px){.contact-social-actions{max-width:100%}}
 
 
-/* Floating white pill navbar: original rounded style, pinned at the top while scrolling */
+/* Transparent full-width header shell; keep the original white pill nav unchanged. */
 .site-header{
   position:sticky !important;
-  width:min(1228px,calc(100% - 48px));
-  height:72px;
-  margin:12px auto 0;
-  top:12px;
+  top:0;
   z-index:1000;
-  border:1px solid #e8edf2 !important;
-  border-bottom:1px solid #e8edf2 !important;
-  border-radius:999px;
-  background:#fff !important;
-  box-shadow:0 8px 26px rgba(12,35,64,.09) !important;
+  width:100%;
+  height:96px;
+  margin:0;
+  padding:0;
+  border:0 !important;
+  border-bottom:0 !important;
+  border-radius:0;
+  background:transparent !important;
+  box-shadow:none !important;
 }
 .site-header .nav-wrap{
-  width:100%;
-  max-width:1180px;
-  height:100%;
-  margin:0 auto;
+  width:min(1228px,calc(100% - 48px));
+  max-width:1228px;
+  height:72px;
+  margin:12px auto 0;
   padding:0 24px;
-  border-radius:inherit;
-  background:transparent;
-  border:0;
-  box-shadow:none;
+  border:1px solid #e8edf2;
+  border-radius:999px;
+  background:#fff;
+  box-shadow:0 8px 26px rgba(12,35,64,.09);
 }
 @media(max-width:680px){
-  .site-header{
+  .site-header{height:90px}
+  .site-header .nav-wrap{
     width:calc(100% - 20px);
     height:70px;
     margin:10px auto 0;
-    top:10px;
-    border-radius:999px;
-  }
-  .site-header .nav-wrap{
-    width:100%;
-    height:70px;
     padding:0 14px;
   }
   .site-header .nav-links.nav-open{
@@ -3751,6 +3747,5 @@ main p{overflow-wrap:break-word}
   }
 }
 
-
-/* Keep the area behind the floating pill navbar dark; the pill itself stays unchanged. */
-body{background:#071D49 !important}
+/* The space around the pill is black, not a full-width white strip. */
+body{background:#050505 !important}
