@@ -3750,3 +3750,7 @@ main p{overflow-wrap:break-word}
     border-radius:18px;
   }
 }
+
+
+/* Keep the area behind the floating pill navbar dark; the pill itself stays unchanged. */
+body{background:#071D49 !important}
