@@ -5,6 +5,7 @@ import "./globals.css";
 import SiteFooter from "./components/SiteFooter";
 import MagneticGlowCursor from "./components/MagneticGlowCursor";
 import SitePreloader from "./components/SitePreloader";
+import TawkRobotLauncher from "./components/TawkRobotLauncher";
 
 export async function generateMetadata(): Promise<Metadata> {
   const pathname = headers().get("x-pathname") || "/";
@@ -70,8 +71,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         {children}
+        <TawkRobotLauncher />
         <Script id="tawk-to-chat" strategy="afterInteractive">
           {`var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+          Tawk_API.onLoad = function () { if (typeof Tawk_API.hideWidget === "function") Tawk_API.hideWidget(); };
           (function () {
             var s1 = document.createElement("script");
             var s0 = document.getElementsByTagName("script")[0];
