@@ -55,7 +55,7 @@ const websiteSchema = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <head>
+      <head>\n        <style>{`#tawk-bubble-container{visibility:hidden!important;opacity:0!important;pointer-events:none!important}`}</style>
         <script id="digitonix-organization-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }} />
         <script id="digitonix-website-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }} />
         <Script id="gtm-data-layer" strategy="beforeInteractive">
