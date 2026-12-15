@@ -13,7 +13,6 @@ const posts = [
 ];
 export default function BlogPage() {
  return <main className="dx-blog-page dx-blog-index">
-  <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
   <SiteHeader />
   <section className="dx-blog-listing"><div className="container">
    <div className="eyebrow"><span className="eyebrow-line" /> THE DIGITONIX JOURNAL</div>
