@@ -3704,3 +3704,32 @@ main p{overflow-wrap:break-word}
 .contact-tiktok svg{color:#111;filter:drop-shadow(1px 0 #25F4EE) drop-shadow(-1px 0 #FE2C55)}
 @media(max-width:900px){.contact-social-actions{max-width:100%}}
 
+
+
+/* Contact hero: bring its height in line with the more compact Portfolio hero */
+.contact-page-hero{
+  padding:34px 0 26px!important;
+  background-position:center!important;
+  background-size:cover!important;
+}
+.contact-page-hero .contact-page-hero-grid{
+  grid-template-columns:1fr!important;
+  padding:26px 0 30px!important;
+  gap:24px!important;
+}
+.contact-page-hero h1{
+  font-size:clamp(40px,5.2vw,64px)!important;
+  margin:10px 0 14px!important;
+}
+.contact-page-hero .service-intro{
+  font-size:16px!important;
+  line-height:1.65!important;
+  margin:0 0 12px!important;
+  max-width:760px!important;
+}
+.contact-page-hero .hero-actions{margin-top:16px!important}
+@media(max-width:760px){
+  .contact-page-hero{padding:24px 0 18px!important}
+  .contact-page-hero .contact-page-hero-grid{padding:22px 0 24px!important}
+  .contact-page-hero .service-intro{font-size:15px!important;line-height:1.6!important}
+}
