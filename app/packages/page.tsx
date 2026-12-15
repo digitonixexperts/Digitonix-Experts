@@ -75,7 +75,6 @@ export default function PackagesPage() {
   const displayedName = selectedSubcategory ? selectedSubcategory.name : category.name;
   const displayedNote = selectedSubcategory ? selectedSubcategory.note : category.note;
   return <main className="pricing-page">
-    <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
     <SiteHeader />
     <section className="pricing-hero"><div className="container pricing-hero-layout">
       <div className="pricing-hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> STRAIGHTFORWARD OPTIONS. THOUGHTFUL WORK.</div>
