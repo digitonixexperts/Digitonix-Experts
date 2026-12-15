@@ -9,7 +9,7 @@ type PageData = {
 };
 export default function SectionLanding({data}:{data:PageData}) {
   return <main className="section-landing">
-    <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
+    
     <SiteHeader />
     <section className="section-landing-hero"><div className="container">
       <div className="eyebrow"><span className="eyebrow-line" /> {data.eyebrow}</div>
