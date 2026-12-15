@@ -76,7 +76,8 @@ export default function SiteHeader() {
     setServicesOpen(false);
   };
   return (
-    <header className="site-header">
+    <div className="site-header-slot">
+    <header className={floatingVisible ? "site-header is-floating" : "site-header"}>
       <div className="container nav-wrap">
         <Link className="brand" href="/" aria-label="Digitonix Experts home" onClick={close}>
           <img className="brand-logo" src="/digitonix-logo.svg" alt="Digitonix Experts" />
@@ -114,5 +115,6 @@ export default function SiteHeader() {
         <Link className="button button-dark nav-cta" href="/contact">Contact Us <span aria-hidden="true">↗</span></Link>
       </div>
     </header>
+    </div>
   );
 }
