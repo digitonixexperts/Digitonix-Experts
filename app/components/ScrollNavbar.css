@@ -168,3 +168,13 @@
   border:1px solid #e8edf4!important;
   box-shadow:0 8px 24px rgba(7,29,73,.08)!important;
 }
+
+
+/* Subtle dark outline to define the capsule navbar shape */
+.site-header-slot>.site-header:not(.is-floating),
+.site-header-slot>.site-header.is-floating,
+.site-header:not(.is-floating),
+.site-header.is-floating{
+  border:1px solid rgba(0,0,0,.28)!important;
+  border-radius:999px!important;
+}
