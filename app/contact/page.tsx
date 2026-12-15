@@ -1,7 +1,6 @@
 "use client";
 
 import SiteHeader from "../components/SiteHeader";
-import SiteAnnouncement from "../components/SiteAnnouncement";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 
@@ -38,7 +37,6 @@ export default function ContactPage() {
   }
 
   return <main className="service-page">
-    <SiteAnnouncement />
     <SiteHeader />
     <section className="service-hero contact-page-hero contact-page-hero-photo" style={{ backgroundImage: "linear-gradient(90deg, rgba(4, 17, 43, .88) 0%, rgba(5, 25, 59, .74) 54%, rgba(5, 25, 59, .48) 100%), url('https://images.pexels.com/photos/36733315/pexels-photo-36733315.jpeg?auto=compress&cs=tinysrgb&w=2400')" }}><div className="container">
       <div className="service-hero-grid contact-page-hero-grid"><div>
