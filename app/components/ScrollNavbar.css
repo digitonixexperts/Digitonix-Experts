@@ -1,0 +1,27 @@
+.site-header-slot{height:88px;position:relative;z-index:60}
+.site-header{position:relative;top:auto;z-index:60;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .32s ease,box-shadow .32s ease}
+.site-header.is-floating{position:fixed;top:14px;left:50%;width:calc(100% - 44px);max-width:1540px;height:76px;transform:translate(-50%,0);border:1px solid rgba(7,29,73,.10);border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 14px 38px rgba(7,29,73,.13);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:visible}
+.site-header:not(.is-floating){transform:none}
+.site-header-slot .site-header.is-floating .nav-wrap{width:100%;max-width:none;padding:0 26px;height:100%}
+.site-header.is-floating .brand{flex-basis:235px}
+.site-header.is-floating .brand-logo{width:225px;height:66px}
+.site-header.is-floating .nav-links{gap:clamp(15px,2.1vw,32px)}
+.site-header.is-floating .nav-cta{border-radius:999px;min-height:44px;padding:0 22px;background:#0866C6;box-shadow:0 7px 18px rgba(8,102,198,.18)}
+.site-header.is-floating .menu-toggle{width:44px;height:44px;border:1px solid #dce5f0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin-left:12px;background:#fff}
+.site-header.is-floating .menu-toggle span{display:block;width:16px;height:1.5px;background:#071D49;border-radius:2px}
+@media(max-width:900px){
+ .site-header-slot{height:78px}
+ .site-header.is-floating{top:10px;width:calc(100% - 24px);height:68px;border-radius:24px}
+ .site-header-slot .site-header.is-floating .nav-wrap{padding:0 16px}
+ .site-header.is-floating .brand{flex-basis:auto}
+ .site-header.is-floating .brand-logo{width:190px;height:58px}
+ .site-header.is-floating .menu-toggle{display:flex}
+ .site-header.is-floating .nav-links{top:calc(100% + 10px);left:0;right:0;width:100%;border:1px solid #e2eaf3;border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(7,29,73,.14);padding:18px}
+}
+@media(max-width:520px){
+ .site-header.is-floating{height:64px;width:calc(100% - 18px);top:8px}
+ .site-header-slot .site-header.is-floating .nav-wrap{padding:0 12px}
+ .site-header.is-floating .brand-logo{width:160px;height:52px}
+ .site-header.is-floating .nav-cta{display:none}
+}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
