@@ -16,7 +16,7 @@ const faqs = [
 ];
 export default function SeoAgencyBlogPage() {
  return <main className="dx-blog-page">
-  <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
+  
   <SiteHeader />
   <article className="dx-blog-article"><div className="container dx-blog-container">
    <div className="eyebrow"><span className="eyebrow-line" /> SEARCH ENGINE OPTIMIZATION INSIGHTS</div>
