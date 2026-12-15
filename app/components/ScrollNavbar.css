@@ -122,3 +122,19 @@
 .site-header:not(.is-floating){margin-top:0!important;background:rgba(255,255,255,.58)!important;border:0!important;border-top:0!important;border-bottom:0!important;box-shadow:0 10px 32px rgba(7,29,73,.075),inset 0 1px 0 rgba(255,255,255,.8)!important}
 @media(max-width:900px){.site-header:not(.is-floating){margin-top:0!important}}
 @media(max-width:520px){.site-header:not(.is-floating){margin-top:0!important}}
+
+
+/* Keep the announcement directly against the hero; let the pill overlay the hero instead of reserving a white header band */
+.site-header-slot{
+  height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+.site-header-slot>.site-header:not(.is-floating){
+  position:relative!important;
+  top:0!important;
+  margin:0 auto!important;
+  background:rgba(255,255,255,.58)!important;
+}
