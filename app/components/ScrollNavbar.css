@@ -154,3 +154,17 @@
 .site-header.is-floating{
   box-shadow:0 12px 30px rgba(7,29,73,.12)!important;
 }
+
+
+/* FINAL OVERRIDE: opaque white navbar on every route and in every scroll state; no glass */
+.site-header-slot>.site-header:not(.is-floating),
+.site-header-slot>.site-header.is-floating,
+.site-header:not(.is-floating),
+.site-header.is-floating{
+  background:#fff!important;
+  background-color:#fff!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:1px solid #e8edf4!important;
+  box-shadow:0 8px 24px rgba(7,29,73,.08)!important;
+}
