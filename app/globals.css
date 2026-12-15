@@ -3746,3 +3746,12 @@ main p{overflow-wrap:break-word}
     padding-bottom:24px!important;
   }
 }
+
+
+/* Contact Us hero: realistic Pexels business-meeting video background */
+.contact-page-hero-video{position:relative;isolation:isolate;overflow:hidden;background:#071d49!important}
+.contact-page-hero-video .contact-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%;z-index:-2}
+.contact-page-hero-video .contact-hero-video-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,17,43,.88) 0%,rgba(5,25,59,.76) 54%,rgba(5,25,59,.52) 100%)}
+.contact-page-hero-video .container{position:relative;z-index:1}
+@media(max-width:760px){.contact-page-hero-video .contact-hero-video{object-position:56% center}.contact-page-hero-video .contact-hero-video-overlay{background:linear-gradient(90deg,rgba(4,17,43,.82),rgba(5,25,59,.68))}}
+@media(prefers-reduced-motion:reduce){.contact-page-hero-video .contact-hero-video{display:none}}
