@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import SiteHeader from "./components/SiteHeader";
-import SiteAnnouncement from "./components/SiteAnnouncement";
 import HowWeWork from "./components/HowWeWork";
 
 const services = [
@@ -85,7 +84,6 @@ export default function Home() {
 
   return (
     <main id="top">
-      <SiteAnnouncement />
       <SiteHeader />
 
       <section className="hero">
