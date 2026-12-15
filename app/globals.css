@@ -3755,3 +3755,50 @@ main p{overflow-wrap:break-word}
 .contact-page-hero-video .container{position:relative;z-index:1}
 @media(max-width:760px){.contact-page-hero-video .contact-hero-video{object-position:56% center}.contact-page-hero-video .contact-hero-video-overlay{background:linear-gradient(90deg,rgba(4,17,43,.82),rgba(5,25,59,.68))}}
 @media(prefers-reduced-motion:reduce){.contact-page-hero-video .contact-hero-video{display:none}}
+
+
+/* Strictly preserve the original Contact Us hero dimensions and layout.
+   The video replaces only the background image; it must not affect sizing. */
+.contact-page-hero-video{
+  min-height:540px!important;
+  padding:34px 0 26px!important;
+  background-image:none!important;
+}
+.contact-page-hero-video .contact-hero-video{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center 43%!important;
+  z-index:0!important;
+  pointer-events:none!important;
+}
+.contact-page-hero-video .contact-hero-video-overlay{
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+.contact-page-hero-video .container{
+  position:relative!important;
+  z-index:2!important;
+}
+.contact-page-hero-video .contact-page-hero-grid{
+  padding-top:46px!important;
+  padding-bottom:30px!important;
+}
+@media(max-width:760px){
+  .contact-page-hero-video{
+    min-height:500px!important;
+    padding:24px 0 18px!important;
+  }
+  .contact-page-hero-video .contact-hero-video{object-position:56% center!important}
+  .contact-page-hero-video .contact-page-hero-grid{
+    padding-top:34px!important;
+    padding-bottom:24px!important;
+  }
+}
