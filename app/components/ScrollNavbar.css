@@ -108,3 +108,9 @@
  .site-header.is-floating .brand-logo{width:150px;height:42px}
  .site-header.is-floating .menu-toggle{width:36px;height:36px}
 }
+
+
+/* Remove the thin separator between the announcement strip and the navigation */
+.announcement{border-bottom:0!important;box-shadow:none!important}
+.site-header{border-top:0!important;border-bottom:0!important}
+.site-header:not(.is-floating){border-top:0!important}
