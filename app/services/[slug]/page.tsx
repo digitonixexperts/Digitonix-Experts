@@ -166,7 +166,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const packageCategory = categories.find((item) => item.name === servicePackageCategory[service.slug]);
 
   return <main className="service-page">
-    <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
+    
     <SiteHeader />
     <section className="service-hero service-hero-photo" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,12,23,.88) 0%, rgba(5,12,23,.66) 48%, rgba(5,12,23,.22) 100%), url(${serviceHeroImages[service.slug] || serviceHeroImages["website-development"]})` }}><div className="container service-photo-container"><div className="service-photo-copy"><div className="service-photo-eyebrow">DIGITONIX EXPERTS <span /> PROFESSIONAL DIGITAL SERVICES</div><h1>{service.title}</h1><p className="service-intro">{service.intro}</p><div className="service-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/#services">Services</Link><span>/</span><b>{service.title}</b></div></div></div></section>
     <section className="section service-overview"><div className="container service-two-col"><div><div className="eyebrow"><span className="eyebrow-line" /> THE RIGHT FOUNDATION</div><h2>Make every digital detail<br /><span>work harder for you.</span></h2></div><p>{service.summary} We shape the work around your priorities, keeping the experience useful for your customers and manageable for your team.</p></div><div className="container service-outcomes">{service.outcomes.map((item, index) => <article key={item}><span>0{index + 1}</span><p>{item}</p></article>)}</div></section>
