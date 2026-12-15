@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const serviceGroups = [
@@ -36,9 +36,35 @@ const serviceGroups = [
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [floatingVisible, setFloatingVisible] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < 100) {
+        setFloatingVisible(false);
+        if (scrollTimer.current) clearTimeout(scrollTimer.current);
+      } else if (currentY > previousY + 2) {
+        setFloatingVisible(true);
+        if (scrollTimer.current) clearTimeout(scrollTimer.current);
+        scrollTimer.current = setTimeout(() => setFloatingVisible(false), 1500);
+      } else if (currentY < previousY - 2) {
+        setFloatingVisible(false);
+        if (scrollTimer.current) clearTimeout(scrollTimer.current);
+      }
+      previousY = currentY;
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollTimer.current) clearTimeout(scrollTimer.current);
+    };
+  }, []);
   const cancelHoverClose = () => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
     hoverTimer.current = null;
