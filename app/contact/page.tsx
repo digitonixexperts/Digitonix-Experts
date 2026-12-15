@@ -38,7 +38,7 @@ export default function ContactPage() {
 
   return <main className="service-page">
     <SiteHeader />
-    <section className="service-hero contact-page-hero contact-page-hero-photo" style={{ backgroundImage: "linear-gradient(90deg, rgba(4, 17, 43, .88) 0%, rgba(5, 25, 59, .74) 54%, rgba(5, 25, 59, .48) 100%), url('https://images.pexels.com/photos/36733315/pexels-photo-36733315.jpeg?auto=compress&cs=tinysrgb&w=2400')" }}><div className="container">
+    <section className="service-hero contact-page-hero contact-page-hero-photo contact-page-hero-video" style={{ backgroundColor: "#071D49" }}><video className="contact-hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/photos/36733315/pexels-photo-36733315.jpeg?auto=compress&cs=tinysrgb&w=2400" aria-hidden="true"><source src="https://videos.pexels.com/video-files/3245306/3245306-hd_1920_1080_25fps.mp4" type="video/mp4" /></video><div className="contact-hero-video-overlay" aria-hidden="true" /><div className="container">
       <div className="service-hero-grid contact-page-hero-grid"><div>
         <h1>Contact <span>Us</span></h1>
         <p className="service-intro"><strong>You've Made It to the Right Place!</strong><br /><br />Your business deserves more than ordinary solutions. At Digitonix Experts, we're here to turn your ideas into opportunities, challenges into solutions, and ambitions into measurable growth. From building your digital presence to taking your business to the next level, we're ready to make it happen.</p>
