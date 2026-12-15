@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <main className="dx-blog-page">
-      <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
+      
       <SiteHeader />
       <article className="dx-blog-article">
         <div className="container dx-blog-container">
