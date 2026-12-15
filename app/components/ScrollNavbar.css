@@ -77,3 +77,34 @@
   }
   .site-header:not(.is-floating) .nav-wrap{padding:0 12px}
 }
+
+
+/* Slimmer pill proportions across every page; preserve scroll-trigger behavior and navigation */
+.site-header-slot{height:72px;margin-bottom:-72px}
+.site-header:not(.is-floating){height:62px;margin-top:5px}
+.site-header:not(.is-floating) .brand{flex-basis:220px}
+.site-header:not(.is-floating) .brand-logo{width:205px;height:54px}
+.site-header:not(.is-floating) .nav-links{gap:clamp(16px,1.8vw,28px);font-size:12.5px}
+.site-header:not(.is-floating) .nav-cta{min-height:40px;padding:0 18px;font-size:11.5px}
+.site-header.is-floating{height:60px;top:12px}
+.site-header.is-floating .brand{flex-basis:205px}
+.site-header.is-floating .brand-logo{width:195px;height:52px}
+.site-header.is-floating .nav-links{gap:clamp(15px,1.8vw,27px);font-size:12.5px}
+.site-header.is-floating .nav-cta{min-height:38px;padding:0 18px;font-size:11.5px}
+.site-header-slot .site-header.is-floating .nav-wrap{padding:0 22px}
+@media(max-width:900px){
+ .site-header-slot{height:66px;margin-bottom:-66px}
+ .site-header:not(.is-floating){height:58px;margin-top:4px}
+ .site-header:not(.is-floating) .brand-logo{width:178px;height:48px}
+ .site-header.is-floating{height:56px;top:9px}
+ .site-header.is-floating .brand-logo{width:174px;height:46px}
+ .site-header.is-floating .menu-toggle{width:38px;height:38px}
+}
+@media(max-width:520px){
+ .site-header-slot{height:62px;margin-bottom:-62px}
+ .site-header:not(.is-floating){height:54px;margin-top:4px}
+ .site-header:not(.is-floating) .brand-logo{width:154px;height:44px}
+ .site-header.is-floating{height:52px;top:7px}
+ .site-header.is-floating .brand-logo{width:150px;height:42px}
+ .site-header.is-floating .menu-toggle{width:36px;height:36px}
+}
