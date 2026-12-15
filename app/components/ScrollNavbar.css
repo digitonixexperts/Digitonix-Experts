@@ -25,3 +25,55 @@
  .site-header.is-floating .nav-cta{display:none}
 }
 @media(prefers-reduced-motion:reduce){.site-header{transition:none}}
+
+
+/* Seamless hero + top navigation: remove the full-width white strip and let the hero flow behind a glass pill */
+.site-header-slot{
+  height:88px;
+  margin-bottom:-88px;
+  position:relative;
+  z-index:60;
+  pointer-events:none;
+}
+.site-header:not(.is-floating){
+  pointer-events:auto;
+  width:calc(100% - 44px);
+  max-width:1540px;
+  height:76px;
+  margin:6px auto 0;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:999px;
+  background:rgba(255,255,255,.58);
+  box-shadow:0 10px 32px rgba(7,29,73,.075),inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter:blur(18px) saturate(1.18);
+  -webkit-backdrop-filter:blur(18px) saturate(1.18);
+  overflow:visible;
+}
+.site-header:not(.is-floating) .nav-wrap{
+  width:100%;
+  max-width:none;
+  height:100%;
+  padding:0 26px;
+}
+.site-header:not(.is-floating) .nav-links{color:#435875}
+.site-header:not(.is-floating) .nav-cta{border-radius:999px}
+@media(max-width:900px){
+  .site-header-slot{height:78px;margin-bottom:-78px}
+  .site-header:not(.is-floating){
+    width:calc(100% - 24px);
+    height:68px;
+    margin:5px auto 0;
+    border-radius:24px;
+  }
+  .site-header:not(.is-floating) .nav-wrap{padding:0 16px}
+}
+@media(max-width:520px){
+  .site-header-slot{height:72px;margin-bottom:-72px}
+  .site-header:not(.is-floating){
+    width:calc(100% - 18px);
+    height:64px;
+    margin:4px auto 0;
+    border-radius:22px;
+  }
+  .site-header:not(.is-floating) .nav-wrap{padding:0 12px}
+}
