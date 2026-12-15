@@ -5,7 +5,6 @@ import HowWeWork from "../components/HowWeWork";
 export default function AboutPage() {
   return (
     <main className="inner-page" id="top">
-      <div className="announcement"><span className="status-dot" /> DIGITAL PARTNERS FOR AMBITIOUS BUSINESSES <span className="announcement-right">SERVING CLIENTS ACROSS THE UNITED STATES</span></div>
       <SiteHeader />
       <section className="inner-hero about-page-hero">
         <div className="container inner-hero-grid">
