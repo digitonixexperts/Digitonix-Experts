@@ -3,6 +3,7 @@ import Script from "next/script";
 import { headers } from "next/headers";
 import "./globals.css";
 import "./components/ScrollNavbar.css";
+import SiteAnnouncement from "./components/SiteAnnouncement";
 import SiteFooter from "./components/SiteFooter";
 import MagneticGlowCursor from "./components/MagneticGlowCursor";
 import SitePreloader from "./components/SitePreloader";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
+        <SiteAnnouncement />
         {children}
         <Script id="tawk-to-chat" strategy="afterInteractive">
           {`var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
