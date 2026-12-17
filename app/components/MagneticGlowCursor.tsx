@@ -11,13 +11,10 @@ export default function MagneticGlowCursor() {
     const root = document.documentElement;
     const dot = document.querySelector<HTMLElement>(".dx-cursor-dot");
     const ring = document.querySelector<HTMLElement>(".dx-cursor-ring");
-    const trailOne = document.querySelector<HTMLElement>(".dx-cursor-trail-one");
-    const trailTwo = document.querySelector<HTMLElement>(".dx-cursor-trail-two");
-    if (!dot || !ring || !trailOne || !trailTwo) return;
+    if (!dot || !ring) return;
 
     let x = window.innerWidth / 2, y = window.innerHeight / 2;
-    let ringX = x, ringY = y, trailOneX = x, trailOneY = y, trailTwoX = x, trailTwoY = y;
-    let targetX = x, targetY = y;
+    let ringX = x, ringY = y, targetX = x, targetY = y;
     let frame = 0, activeMagnet: HTMLElement | null = null, hovered = "", visible = false;
 
     const setHover = (next: string) => {
@@ -63,14 +60,10 @@ export default function MagneticGlowCursor() {
     const onDown = () => ring.classList.add("dx-cursor-press");
     const onUp = () => ring.classList.remove("dx-cursor-press");
     const animate = () => {
-      x += (targetX - x) * 0.56; y += (targetY - y) * 0.56;
-      ringX += (targetX - ringX) * 0.19; ringY += (targetY - ringY) * 0.19;
-      trailOneX += (targetX - trailOneX) * 0.105; trailOneY += (targetY - trailOneY) * 0.105;
-      trailTwoX += (targetX - trailTwoX) * 0.065; trailTwoY += (targetY - trailTwoY) * 0.065;
+      x += (targetX - x) * 0.42; y += (targetY - y) * 0.42;
+      ringX += (targetX - ringX) * 0.17; ringY += (targetY - ringY) * 0.17;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      trailOne.style.transform = `translate3d(${trailOneX}px, ${trailOneY}px, 0) translate(-50%, -50%)`;
-      trailTwo.style.transform = `translate3d(${trailTwoX}px, ${trailTwoY}px, 0) translate(-50%, -50%)`;
       frame = requestAnimationFrame(animate);
     };
     document.addEventListener("pointermove", onMove, { passive: true });
@@ -92,5 +85,5 @@ export default function MagneticGlowCursor() {
       }
     };
   }, []);
-  return <div className="dx-custom-cursor" aria-hidden="true"><span className="dx-cursor-trail dx-cursor-trail-two" /><span className="dx-cursor-trail dx-cursor-trail-one" /><span className="dx-cursor-ring"><span className="dx-cursor-view">VIEW</span></span><span className="dx-cursor-dot" /></div>;
+  return <div className="dx-custom-cursor" aria-hidden="true"><span className="dx-cursor-ring"><span className="dx-cursor-view">VIEW</span></span><span className="dx-cursor-dot" /></div>;
 }
