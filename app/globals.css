@@ -3802,3 +3802,17 @@ main p{overflow-wrap:break-word}
     padding-bottom:24px!important;
   }
 }
+
+
+/* Fluid cursor trail enhancement — desktop fine pointers only */
+.dx-cursor-trail{
+  position:fixed;left:0;top:0;display:block;width:24px;height:24px;
+  border-radius:50%;pointer-events:none;will-change:transform;
+  background:radial-gradient(circle,rgba(8,102,198,.17) 0%,rgba(38,127,213,.10) 42%,rgba(38,127,213,0) 74%);
+  filter:blur(2px);mix-blend-mode:multiply;
+}
+.dx-cursor-trail-one{width:38px;height:38px;opacity:.72}
+.dx-cursor-trail-two{width:54px;height:54px;opacity:.48;filter:blur(5px)}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  .dx-cursor-trail{display:none!important}
+}
