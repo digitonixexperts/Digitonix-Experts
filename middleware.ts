@@ -1,17 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export function middleware(request: NextRequest) {
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-pathname", request.nextUrl.pathname);
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+const PRIMARY_DOMAIN = "https://digitonixexperts.com";
 
-  // Keep the Vercel project hostname out of search results without
-  // affecting indexing or delivery on the primary custom domain.
+export function middleware(request: NextRequest) {
+  // Permanently send visitors and search crawlers from the default Vercel
+  // hostname to the branded domain, preserving the page path and query.
   if (request.nextUrl.hostname === "digitonixexperts2026.vercel.app") {
-    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    const destination = new URL(
+      request.nextUrl.pathname + request.nextUrl.search,
+      PRIMARY_DOMAIN
+    );
+    return NextResponse.redirect(destination, 308);
   }
 
-  return response;
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-pathname", request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {
