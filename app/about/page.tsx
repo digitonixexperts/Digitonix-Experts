@@ -17,7 +17,7 @@ export default function AboutPage() {
             </div>
             <Link className="button button-blue" href="/contact">Let’s work together <span>↗</span></Link></div>
           <div className="inner-hero-image about-office-image">
-            <img src="/digitonix-office.webp" alt="Digitonix Experts office workspace" />
+            <img src="/digitonix-office-new.webp.png" alt="Digitonix Experts office workspace" />
           </div>
         </div>
       </section>
