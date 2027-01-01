@@ -57,7 +57,7 @@ export default function ContactPage() {
             <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
             <span className="contact-info-copy"><strong>Email Support</strong><small>info@digitonixexperts.com</small></span>
           </a>
-          <a className="contact-info-card" href="tel:+11234567890">
+          <a className="contact-info-card" href="tel:+17133255962">
             <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9.4 3l2 4.8-2.1 1.7a15 15 0 0 0 5.2 5.2l1.7-2.1 4.8 2-.5 2.8a2 2 0 0 1-2.2 1.6A16.5 16.5 0 0 1 5 5.7a2 2 0 0 1 1.6-2.2Z"/></svg></span>
             <span className="contact-info-copy"><strong>Let's Talk</strong><small>(123) 456-7890</small></span>
           </a>
