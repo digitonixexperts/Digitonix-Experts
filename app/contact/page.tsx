@@ -59,7 +59,7 @@ export default function ContactPage() {
           </a>
           <a className="contact-info-card" href="tel:+17133255962">
             <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9.4 3l2 4.8-2.1 1.7a15 15 0 0 0 5.2 5.2l1.7-2.1 4.8 2-.5 2.8a2 2 0 0 1-2.2 1.6A16.5 16.5 0 0 1 5 5.7a2 2 0 0 1 1.6-2.2Z"/></svg></span>
-            <span className="contact-info-copy"><strong>Let's Talk</strong><small>(123) 456-7890</small></span>
+            <span className="contact-info-copy"><strong>Let's Talk</strong><small>+1 (713) 325-5962</small></span>
           </a>
           <div className="contact-info-card">
             <span className="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
