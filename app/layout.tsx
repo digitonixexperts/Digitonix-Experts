@@ -11,8 +11,8 @@ import SitePreloader from "./components/SitePreloader";
 export async function generateMetadata(): Promise<Metadata> {
   const pathname = headers().get("x-pathname") || "/";
   return {
-  title: "Web Design & Digital Marketing Agency | Digitonix",
-  description: "Digitonix Experts helps US businesses grow with web design, website development, SEO, e-commerce, branding, and digital marketing services.",
+  title: "Web Design & Development Agency in the USA | Digitonix",
+  description: "Digitonix Experts helps US businesses grow with custom web design, website development, SEO, e-commerce, branding, and digital marketing solutions.",
   metadataBase: new URL("https://digitonixexperts.com"),
   alternates: { canonical: pathname },
   verification: {
@@ -24,8 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
     apple: [{ url: "/icon.svg", type: "image/svg+xml" }]
   },
   openGraph: {
-    title: "Web Design & Digital Marketing Agency | Digitonix",
-    description: "Web design, development, SEO, e-commerce, and digital marketing services for growing US businesses.",
+    title: "Web Design & Development Agency in the USA | Digitonix",
+    description: "Explore web design, website development, SEO, e-commerce, and digital marketing services for growing businesses across the United States.",
     type: "website",
     url: "https://digitonixexperts.com",
     siteName: "Digitonix Experts"
