@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import SiteHeader from "../components/SiteHeader";
 
 const websiteWork = [
@@ -35,12 +36,35 @@ function SectionHeading({ number, eyebrow, title, accent, text }: { number: stri
 }
 
 export default function Page() {
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      const source = video.querySelector("source[data-src]");
+      const videoUrl = source?.getAttribute("data-src");
+      if (source && videoUrl) {
+        source.setAttribute("src", videoUrl);
+        source.removeAttribute("data-src");
+        video.load();
+        void video.play().catch(() => {});
+      }
+      observer.disconnect();
+    }, { rootMargin: "200px" });
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="pf-page">
     <SiteHeader />
       <section className="pf-hero">
-        <video className="pf-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-          <source src="https://videos.pexels.com/video-files/6563904/6563904-hd_1920_1080_25fps.mp4" type="video/mp4" />
+        <video ref={heroVideoRef} className="pf-hero-video" muted loop playsInline preload="none" aria-hidden="true">
+          <source data-src="https://videos.pexels.com/video-files/6563904/6563904-hd_1920_1080_25fps.mp4" type="video/mp4" />
         </video>
         <div className="pf-hero-video-overlay" />
         <div className="pf-hero-glow" />
@@ -59,7 +83,7 @@ export default function Page() {
           <div className="pf-logo-grid">
             {logoWork.map((item, index) => <article className="pf-work-card pf-logo-card" key={item.name}>
               <div className="pf-card-meta"><span>LOGO & BRANDING</span><b>0{index + 1}</b></div>
-              <div className="pf-art pf-logo-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" /></div>
+              <div className="pf-art pf-logo-art"><img src={item.image} alt={item.name + " portfolio visual"} loading="lazy" decoding="async" width={1200} height={800} /></div>
               <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.note}</p></div></div>
             </article>)}
           </div>
@@ -89,7 +113,7 @@ export default function Page() {
             {digitalMarketingWork.map((item, index) => <article className="pf-work-card pf-marketing-card" key={item.name}>
               <div className="pf-card-meta"><span>{item.type}</span><b>0{index + 1}</b></div>
               <div className="pf-marketing-preview">
-                {item.image ? <img className="pf-report-image" src={item.image} alt={item.name + " original report screenshot"} /> : <div className="pf-ppc-placeholder"><strong>Google Ads Report</strong><span>Screenshot coming soon</span></div>}
+                {item.image ? <img className="pf-report-image" src={item.image} alt={item.name + " original report screenshot"} loading="lazy" decoding="async" width={1200} height={900} /> : <div className="pf-ppc-placeholder"><strong>Google Ads Report</strong><span>Screenshot coming soon</span></div>}
               </div>
               <div className="pf-card-copy"><div><h3>{item.name}</h3><p>{item.note}</p></div></div>
             </article>)}
