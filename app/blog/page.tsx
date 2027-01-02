@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 export const metadata: Metadata = {
- title: "Blog | Digital Marketing, Web Design & Branding Insights | Digitonix Experts",
- description: "Explore practical insights on web design, logo design, SEO, branding, and digital growth from Digitonix Experts.",
- alternates: { canonical: "/blog" },
+  title: "Digital Marketing & Web Design Blog | Digitonix",
+  description: "Read practical guides on web design, SEO, logo design, branding, and digital marketing to make informed decisions about your business growth.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Digital Marketing & Web Design Blog | Digitonix",
+    description: "Practical web design, SEO, branding, and digital marketing insights from Digitonix Experts.",
+    url: "https://digitonixexperts.com/blog",
+    type: "website",
+  },
 };
 const posts = [
  { category: "WEB DESIGN", title: "Best Web Design Agency in the US", excerpt: "What growing businesses should look for in a web design partner, from user experience and responsive design to SEO-ready development.", date: "December 6, 2026", read: "8 MIN READ", href: "/blog/best-web-design-agency-in-us", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85", alt: "Laptop displaying a modern web development workspace" },

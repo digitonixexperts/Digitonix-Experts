@@ -148,14 +148,207 @@ export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
 
+const serviceSeo: Record<string, { title: string; description: string }> = {
+  "website-development": {
+    "title": "Website Development Services | Digitonix",
+    "description": "Custom, responsive websites shaped around your goals, your audience, and the way your business works. Explore website development services for US businesses..."
+  },
+  "wordpress-development": {
+    "title": "WordPress Development Services | Digitonix",
+    "description": "Flexible WordPress websites built for easy content management, strong usability, and long-term growth. Explore wordpress development services for US..."
+  },
+  "shopify-development": {
+    "title": "Shopify Development Services | Digitonix",
+    "description": "Branded Shopify storefronts designed to make product discovery, shopping, and store management feel easier. Explore shopify development services for US..."
+  },
+  "seo": {
+    "title": "Search Engine Optimization Services | Digitonix",
+    "description": "Practical SEO that helps search engines understand your site and helps potential customers find relevant services. Explore search engine optimization..."
+  },
+  "google-ads": {
+    "title": "Google Ads & PPC Services | Digitonix",
+    "description": "Search and paid advertising campaigns built to attract qualified traffic and make your advertising budget more accountable. Explore google ads & ppc..."
+  },
+  "digital-marketing": {
+    "title": "Digital Marketing Services | Digitonix",
+    "description": "Audience-focused digital campaigns that build awareness, attract interest, and support your next stage of growth. Explore digital marketing services for US..."
+  },
+  "graphic-design": {
+    "title": "Graphic Design Services | Digitonix",
+    "description": "Purposeful graphic design that gives your business a recognizable and cohesive visual presence. Explore graphic design services for US businesses with..."
+  },
+  "branding": {
+    "title": "Branding Services | Digitonix",
+    "description": "A considered brand identity and direction built around your business, audience, and point of difference. Explore branding services for US businesses with..."
+  },
+  "app-development": {
+    "title": "App Development Services | Digitonix",
+    "description": "User-focused web and mobile application experiences planned around the problem your product needs to solve. Explore app development services for US..."
+  },
+  "logo-design": {
+    "title": "Logo Design Services | Digitonix",
+    "description": "Logo concepts, refinement, and practical exports for digital and print touchpoints. Explore logo design services for US businesses with Digitonix Experts."
+  },
+  "web-design": {
+    "title": "Web Design Services | Digitonix",
+    "description": "User-focused website design that makes your brand and message easy to understand. Explore web design services for US businesses with Digitonix Experts."
+  },
+  "cms-development": {
+    "title": "CMS Development Services | Digitonix",
+    "description": "Flexible content management websites that make updates and publishing more manageable. Explore cms development services for US businesses with Digitonix..."
+  },
+  "ecommerce-development": {
+    "title": "Ecommerce Development Services | Digitonix",
+    "description": "Ecommerce experiences built around product discovery, customer experience, and store operations. Explore ecommerce development services for US businesses..."
+  },
+  "wix-development": {
+    "title": "Wix Development Services | Digitonix",
+    "description": "Wix website design and setup tailored to your content, brand, and goals. Explore wix development services for US businesses with Digitonix Experts."
+  },
+  "squarespace-development": {
+    "title": "Squarespace Development Services | Digitonix",
+    "description": "Squarespace websites with thoughtful layouts, responsive styling, and manageable content. Explore squarespace development services for US businesses with..."
+  },
+  "website-redesign": {
+    "title": "Website Redesign Services | Digitonix",
+    "description": "Website refreshes focused on clarity, usability, and a stronger brand presentation. Explore website redesign services for US businesses with Digitonix Experts."
+  },
+  "website-maintenance": {
+    "title": "Website Maintenance Services | Digitonix",
+    "description": "Ongoing website care to help keep your site updated, stable, and ready for visitors. Explore website maintenance services for US businesses with Digitonix..."
+  },
+  "webflow-development": {
+    "title": "Webflow Development Services | Digitonix",
+    "description": "Webflow design and development for flexible, polished marketing websites. Explore webflow development services for US businesses with Digitonix Experts."
+  },
+  "social-media-marketing": {
+    "title": "Social Media Marketing Services | Digitonix",
+    "description": "Social media strategy, content direction, and campaign support for stronger audience connections. Explore social media marketing services for US businesses..."
+  },
+  "social-media-management": {
+    "title": "Social Media Management Services | Digitonix",
+    "description": "Ongoing social media management that keeps your brand active, organized, and connected with its audience. Explore social media management services for US..."
+  },
+  "custom-development": {
+    "title": "Custom Development Services | Digitonix",
+    "description": "Custom web solutions, integrations, and application features built around your business workflows. Explore custom development services for US businesses..."
+  },
+  "frontend-development": {
+    "title": "Frontend Development Services | Digitonix",
+    "description": "Frontend development focused on accessible interfaces, responsive behavior, and polished interactions. Explore frontend development services for US..."
+  },
+  "backend-development": {
+    "title": "Backend Development Services | Digitonix",
+    "description": "Backend systems and APIs designed around your application's data, workflows, and requirements. Explore backend development services for US businesses with..."
+  },
+  "ai-integration": {
+    "title": "AI Integration Services | Digitonix",
+    "description": "AI integrations scoped around useful automation, smarter workflows, and product capabilities. Explore ai integration services for US businesses with..."
+  },
+  "mern-stack-development": {
+    "title": "MERN Stack Development Services | Digitonix",
+    "description": "MERN stack application development from interface to server-side functionality. Explore mern stack development services for US businesses with Digitonix..."
+  },
+  "lamp-stack-development": {
+    "title": "LAMP Stack Development Services | Digitonix",
+    "description": "LAMP stack development for established web platforms, custom features, and integrations. Explore lamp stack development services for US businesses with..."
+  },
+  "mobile-app-development": {
+    "title": "Mobile App Development Services | Digitonix",
+    "description": "Mobile application planning and development for useful, intuitive customer experiences. Explore mobile app development services for US businesses with..."
+  },
+  "web-app-development": {
+    "title": "Web App Development Services | Digitonix",
+    "description": "Custom web applications designed around workflows, users, and business needs. Explore web app development services for US businesses with Digitonix Experts."
+  },
+  "hosting-domain-services": {
+    "title": "Hosting & Domain Services Services | Digitonix",
+    "description": "Hosting and domain setup support to help your website stay accessible and organized. Explore hosting & domain services services for US businesses with..."
+  },
+  "brand-identity": {
+    "title": "Brand Identity Services | Digitonix",
+    "description": "Brand identity systems that bring consistency to your website and customer touchpoints. Explore brand identity services for US businesses with Digitonix..."
+  },
+  "content-writing": {
+    "title": "Content Writing Services | Digitonix",
+    "description": "Website and marketing copy that helps explain your services and connect with the right audience. Explore content writing services for US businesses with..."
+  },
+  "domain-registration": {
+    "title": "Domain Registration Services | Digitonix",
+    "description": "Domain registration guidance and setup for a professional, easy-to-recognize web address. Explore domain registration services for US businesses with..."
+  },
+  "domain-transfer": {
+    "title": "Domain Transfer Services | Digitonix",
+    "description": "A coordinated domain transfer with attention to ownership, DNS records, and service continuity. Explore domain transfer services for US businesses with..."
+  },
+  "managed-web-hosting": {
+    "title": "Managed Web Hosting Services | Digitonix",
+    "description": "Managed hosting support focused on reliability, security basics, and day-to-day website operations. Explore managed web hosting services for US businesses..."
+  },
+  "website-migration": {
+    "title": "Website Migration Services | Digitonix",
+    "description": "Structured website migration planning to help protect content, functionality, and continuity. Explore website migration services for US businesses with..."
+  },
+  "vps-dedicated-servers": {
+    "title": "VPS & Dedicated Servers Services | Digitonix",
+    "description": "Server environment planning for businesses that need dedicated resources, flexibility, or greater control. Explore vps & dedicated servers services for US..."
+  },
+  "email-hosting": {
+    "title": "Email Hosting Services | Digitonix",
+    "description": "Business email setup and domain configuration for a consistent, professional communication experience. Explore email hosting services for US businesses with..."
+  },
+  "ssl-certificates": {
+    "title": "SSL Certificates Services | Digitonix",
+    "description": "SSL certificate setup and HTTPS configuration support for your website. Explore ssl certificates services for US businesses with Digitonix Experts."
+  },
+  "server-management": {
+    "title": "Server Management Services | Digitonix",
+    "description": "Practical server operations support for stability, maintenance, and day-to-day oversight. Explore server management services for US businesses with..."
+  },
+  "devops-services": {
+    "title": "DevOps Services Services | Digitonix",
+    "description": "DevOps planning and implementation support to improve delivery workflows and operational consistency. Explore devops services services for US businesses..."
+  },
+  "brand-strategy": {
+    "title": "Brand Strategy Services | Digitonix",
+    "description": "A focused brand strategy that connects your business goals with audience needs and a distinct market position. Explore brand strategy services for US..."
+  },
+  "brand-voice": {
+    "title": "Brand Voice Services | Digitonix",
+    "description": "Brand voice guidance and messaging principles for clear, consistent communication. Explore brand voice services for US businesses with Digitonix Experts."
+  },
+  "website-content": {
+    "title": "Website Content Services | Digitonix",
+    "description": "Website content planning and copywriting that makes your value clear and supports useful customer journeys. Explore website content services for US..."
+  },
+  "blog-writing": {
+    "title": "Blog Writing Services | Digitonix",
+    "description": "Blog content planning and writing shaped around your audience, expertise, and publishing goals. Explore blog writing services for US businesses with..."
+  },
+  "grant-writing": {
+    "title": "Grant Writing Services | Digitonix",
+    "description": "Research-led grant writing support that helps nonprofits, businesses, and community organizations present funding requests clearly and professionally...."
+  },
+  "ebook-writing": {
+    "title": "eBook Writing & Publishing Services | Digitonix",
+    "description": "End-to-end eBook creation and publishing support for authors, entrepreneurs, educators, and businesses. Explore ebook writing & publishing services for US..."
+  },
+  "video-editing": {
+    "title": "Video Editing Services | Digitonix",
+    "description": "Professional video editing that combines clear storytelling, polished pacing, and platform-ready delivery. Explore video editing services for US businesses..."
+  }
+};
+
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const service = services.find((item) => item.slug === params.slug);
-  if (!service) return { title: "Service not found | Digitonix Experts" };
+  const seo = serviceSeo[params.slug];
+  if (!service || !seo) return { title: "Service Not Found | Digitonix Experts", robots: { index: false, follow: false } };
+  const url = `https://digitonixexperts.com/services/${service.slug}`;
   return {
-    title: service.title + " | Digitonix Experts",
-    description: service.summary,
-    alternates: { canonical: `https://digitonixexperts.com/services/${service.slug}` },
-    openGraph: { title: `${service.title} | Digitonix Experts`, description: service.summary, url: `https://digitonixexperts.com/services/${service.slug}`, type: "website" }
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: url },
+    openGraph: { title: seo.title, description: seo.description, url, type: "website", siteName: "Digitonix Experts" }
   };
 }
 
