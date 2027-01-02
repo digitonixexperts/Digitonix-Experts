@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Website, SEO & Marketing Packages | Digitonix",
-  description: "Explore Digitonix Experts service packages for website development, WordPress, Shopify, SEO, social media, branding, and digital growth.",
+  description: "Compare Digitonix Experts packages for website development, SEO, social media marketing, and creative services. Find an option for your business goals.",
   alternates: { canonical: "/packages" },
   openGraph: {
-    title: "Website, SEO & Marketing Packages | Digitonix",
-    description: "Find a digital service package that fits your business goals and next stage of growth.",
+    title: "Digital Service Packages | Digitonix Experts",
+    description: "Explore website, SEO, social media, and creative service packages from Digitonix Experts.",
     url: "https://digitonixexperts.com/packages",
     type: "website",
   },
