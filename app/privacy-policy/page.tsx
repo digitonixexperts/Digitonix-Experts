@@ -3,7 +3,14 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Privacy Policy | Digitonix Experts",
-  description: "Learn how Digitonix Experts currently handles information on this website."
+  description: "Read the Digitonix Experts privacy policy to understand how information submitted through our website may be collected, used, and protected.",
+  alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    title: "Privacy Policy | Digitonix Experts",
+    description: "Learn about website information handling and privacy practices at Digitonix Experts.",
+    url: "https://digitonixexperts.com/privacy-policy",
+    type: "website",
+  },
 };
 
 export default function PrivacyPolicyPage() {
